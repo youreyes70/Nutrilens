@@ -1,0 +1,13 @@
+{
+  "name": "verdant-calorie-app",
+  "version": "1.0.0",
+  "description": "Verdant \u2014 Minimalist Calorie, Macro, Barcode & Gemini AI Meal Tracker",
+  "private": true,
+  "dependencies": {
+    "@capacitor/core": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/cli": "^6.1.2"
+  }
+}

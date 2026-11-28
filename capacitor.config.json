@@ -1,0 +1,8 @@
+{
+  "appId": "com.verdant.nutrition",
+  "appName": "Verdant",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": true
+  }
+}
