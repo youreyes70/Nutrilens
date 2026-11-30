@@ -65,9 +65,14 @@
       transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .glass-nav {
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: rgba(255, 255, 255, 0.96);
+    }
+    @media (min-width: 768px) {
+      .glass-nav {
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
     }
     .tab-active {
       color: var(--accent-700);
@@ -294,6 +299,89 @@
     .num-tabular {
       font-variant-numeric: tabular-nums;
     }
+    /* ---- AMOLED PURE BLACK MODE (#000000) ---- */
+    html.amoled body {
+      background: #000000 !important;
+      color: #f8fafc !important;
+    }
+    html.amoled .glass-nav {
+      background: rgba(0, 0, 0, 0.94) !important;
+      border-color: rgba(16, 185, 129, 0.22) !important;
+    }
+    html.amoled .surface-card,
+    html.amoled .modal-animate {
+      background: #09090b !important;
+      border-color: rgba(255, 255, 255, 0.09) !important;
+      color: #f8fafc !important;
+    }
+    html.amoled .bg-white,
+    html.amoled .bg-white\/80 {
+      background-color: #0c0c0f !important;
+    }
+    html.amoled .bg-slate-50,
+    html.amoled .bg-slate-50\/60,
+    html.amoled .bg-slate-50\/70,
+    html.amoled .bg-slate-100,
+    html.amoled .bg-slate-100\/80 {
+      background-color: #050507 !important;
+    }
+    html.amoled input,
+    html.amoled select {
+      background-color: #000000 !important;
+      color: #ffffff !important;
+      border-color: rgba(255, 255, 255, 0.14) !important;
+    }
+    html.amoled #calorie-ring-track,
+    html.amoled #macro-ring-track {
+      stroke: #18181b !important;
+    }
+    html.amoled #verdant-splash {
+      background: #000000 !important;
+    }
+
+    /* ---- PULL TO REFRESH PILL ---- */
+    #ptr-indicator {
+      position: fixed;
+      top: 68px;
+      left: 50%;
+      transform: translate(-50%, -60px);
+      z-index: 40;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    #ptr-indicator.ptr-visible {
+      opacity: 1;
+    }
+
+    /* ---- SWIPE LEFT TO DELETE ROW ---- */
+    .swipe-row-wrap {
+      position: relative;
+      overflow: hidden;
+      border-radius: 0.5rem;
+    }
+    .swipe-del-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent 40%, #e11d48 100%);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 0.9rem;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      pointer-events: none;
+    }
+    .swipe-row-fg {
+      position: relative;
+      z-index: 2;
+      background: var(--card-bg);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      touch-action: pan-y;
+    }
+    html.dark .swipe-row-fg { background: #101b17; }
+    html.amoled .swipe-row-fg { background: #09090b; }
     #barcode-reader video {
       border-radius: 0.75rem;
       width: 100% !important;
@@ -327,25 +415,28 @@
         </div>
         <div>
           <span class="font-bold text-slate-900 tracking-tight text-lg leading-none block">Verdant</span>
-          <span class="text-[11px] font-semibold accent-text tracking-wide uppercase">Nutrition AI</span>
+          <span class="text-[10px] font-semibold accent-text tracking-wide uppercase whitespace-nowrap">Nutrition AI</span>
         </div>
       </div>
 
       <!-- Desktop Navigation -->
       <nav class="hidden md:flex items-center gap-1 bg-slate-100/80 p-1 rounded-xl" aria-label="Main navigation">
-        <button data-nav="dashboard" class="nav-btn px-3 py-1.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5 tab-active">
+        <button data-nav="dashboard" class="nav-btn px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors flex items-center gap-1.5 tab-active">
           <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Today
         </button>
-        <button data-nav="ai-meal" class="nav-btn px-3 py-1.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5 tab-inactive">
+        <button data-nav="ai-meal" class="nav-btn px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors flex items-center gap-1.5 tab-inactive">
           <i data-lucide="camera" class="w-4 h-4"></i> AI Meal
         </button>
-        <button data-nav="barcode" class="nav-btn px-3 py-1.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5 tab-inactive">
+        <button data-nav="barcode" class="nav-btn px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors flex items-center gap-1.5 tab-inactive">
           <i data-lucide="scan-barcode" class="w-4 h-4"></i> Barcode
         </button>
-        <button data-nav="calculator" class="nav-btn px-3 py-1.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5 tab-inactive">
+        <button data-nav="reports" class="nav-btn px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors flex items-center gap-1.5 tab-inactive">
+          <i data-lucide="bar-chart-2" class="w-4 h-4"></i> Reports
+        </button>
+        <button data-nav="calculator" class="nav-btn px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors flex items-center gap-1.5 tab-inactive">
           <i data-lucide="calculator" class="w-4 h-4"></i> Calculator
         </button>
-        <button data-nav="profile" class="nav-btn px-3 py-1.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5 tab-inactive">
+        <button data-nav="profile" class="nav-btn px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors flex items-center gap-1.5 tab-inactive">
           <i data-lucide="user-round" class="w-4 h-4"></i> Profile
         </button>
       </nav>
@@ -355,18 +446,24 @@
         <button id="btn-header-dark" class="w-9 h-9 rounded-xl bg-white border border-slate-200 hover:border-emerald-300 flex items-center justify-center text-slate-600 transition-colors" title="Toggle Dark Emerald Mode" aria-label="Toggle Dark Mode">
           <i id="header-dark-icon" data-lucide="moon" class="w-4 h-4"></i>
         </button>
-        <button id="btn-open-settings" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium border transition-colors bg-white border-slate-200 hover:border-emerald-300 text-slate-700" title="Gemini API Settings">
+        <button id="btn-open-settings" class="flex items-center gap-1.5 px-2.5 py-1.5 whitespace-nowrap rounded-full text-xs font-medium border transition-colors bg-white border-slate-200 hover:border-emerald-300 text-slate-700" title="Gemini API Settings">
           <span id="api-status-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
           <span id="api-status-label" class="hidden sm:inline">Demo Mode</span>
           <i data-lucide="key-round" class="w-3.5 h-3.5 text-slate-500"></i>
         </button>
-        <button id="btn-quick-add-header" class="px-3.5 py-2 rounded-xl accent-bg text-white text-xs sm:text-sm font-semibold shadow-sm hover:opacity-95 transition-opacity flex items-center gap-1.5">
+        <button id="btn-quick-add-header" class="px-3 py-2 rounded-xl accent-bg text-white text-xs font-semibold shadow-sm hover:opacity-95 transition-opacity flex items-center gap-1 whitespace-nowrap">
           <i data-lucide="plus" class="w-4 h-4"></i>
           <span>Log Food</span>
         </button>
       </div>
     </div>
   </header>
+
+  <!-- Pull-to-Refresh Indicator Pill -->
+  <div id="ptr-indicator" class="px-3.5 py-1.5 rounded-full accent-bg text-white text-xs font-semibold shadow-lg flex items-center gap-1.5">
+    <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+    <span id="ptr-label">Pull to refresh</span>
+  </div>
 
   <!-- Main Content Container -->
   <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-6">
@@ -391,6 +488,7 @@
               <button id="btn-next-day" class="w-7 h-7 rounded-lg bg-white border border-slate-200 hover:border-emerald-300 flex items-center justify-center text-slate-600 transition-colors" aria-label="Next day">
                 <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
               </button>
+              <button id="btn-jump-today" class="hidden px-2 py-0.5 rounded-lg accent-soft border accent-border text-[11px] font-semibold">Today</button>
             </div>
           </div>
         </div>
@@ -454,9 +552,17 @@
                     <stop id="grad-stop-1" offset="0%" stop-color="#34d399" />
                     <stop id="grad-stop-2" offset="100%" stop-color="#059669" />
                   </linearGradient>
+                  <linearGradient id="cal-ring-half" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop id="half-stop-1" offset="0%" stop-color="#fbbf24" />
+                    <stop id="half-stop-2" offset="100%" stop-color="#f97316" />
+                  </linearGradient>
+                  <linearGradient id="cal-ring-good" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#34d399" />
+                    <stop offset="100%" stop-color="#059669" />
+                  </linearGradient>
                   <linearGradient id="cal-ring-over" x1="0%" y1="0%" x2="100%" y2="100%">
                     <stop offset="0%" stop-color="#fb7185" />
-                    <stop offset="100%" stop-color="#e11d48" />
+                    <stop offset="100%" stop-color="#dc2626" />
                   </linearGradient>
                 </defs>
                 <circle id="calorie-ring-track" cx="90" cy="90" r="74" fill="none" stroke="#eef2f6" stroke-width="15" />
@@ -764,6 +870,113 @@
       </div>
     </section>
 
+    <!-- ==================== VIEW: REPORTS & ACTIVITY GRAPHS ==================== -->
+    <section id="view-reports" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h1 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+            <i data-lucide="bar-chart-2" class="w-5 h-5 accent-text"></i> Activity &amp; Nutrition Reports
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Visual graphs of your calories, macros, workouts, hydration, and weight.</p>
+        </div>
+        <div class="inline-flex rounded-xl bg-slate-100 p-1 self-start text-xs font-semibold">
+          <button data-rep-range="7" class="rep-range-btn px-3 py-1 rounded-lg bg-white text-emerald-700 shadow-xs">7 Days</button>
+          <button data-rep-range="14" class="rep-range-btn px-3 py-1 rounded-lg text-slate-600">14 Days</button>
+          <button data-rep-range="30" class="rep-range-btn px-3 py-1 rounded-lg text-slate-600">30 Days</button>
+        </div>
+      </div>
+
+      <!-- Top Summary KPIs -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="surface-card rounded-2xl border border-slate-200/80 p-4 shadow-sm">
+          <p class="text-[11px] font-medium text-slate-400 uppercase">Avg Calories</p>
+          <p id="rep-kpi-cal" class="text-xl font-bold text-slate-900 num-tabular mt-1">0</p>
+          <p class="text-[11px] text-slate-500 mt-0.5">kcal / logged day</p>
+        </div>
+        <div class="surface-card rounded-2xl border border-slate-200/80 p-4 shadow-sm">
+          <p class="text-[11px] font-medium text-slate-400 uppercase">Avg Protein</p>
+          <p id="rep-kpi-prot" class="text-xl font-bold accent-text num-tabular mt-1">0g</p>
+          <p class="text-[11px] text-slate-500 mt-0.5">daily average</p>
+        </div>
+        <div class="surface-card rounded-2xl border border-slate-200/80 p-4 shadow-sm">
+          <p class="text-[11px] font-medium text-slate-400 uppercase">Total Burned</p>
+          <p id="rep-kpi-burn" class="text-xl font-bold text-amber-500 num-tabular mt-1">0</p>
+          <p id="rep-kpi-mins" class="text-[11px] text-slate-500 mt-0.5">0 active mins</p>
+        </div>
+        <div class="surface-card rounded-2xl border border-slate-200/80 p-4 shadow-sm">
+          <p class="text-[11px] font-medium text-slate-400 uppercase">Avg Hydration</p>
+          <p id="rep-kpi-water" class="text-xl font-bold text-sky-600 num-tabular mt-1">0 ml</p>
+          <p id="rep-kpi-days" class="text-[11px] text-slate-500 mt-0.5">0 days tracked</p>
+        </div>
+      </div>
+
+      <!-- Graph 1: Calorie Intake vs Goal Smooth Area Line Chart -->
+      <div class="surface-card rounded-2xl border border-slate-200/80 p-5 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h2 class="text-sm font-semibold text-slate-900">Calorie Intake vs Daily Goal</h2>
+            <p class="text-xs text-slate-500">Dashed line shows your daily calorie goal</p>
+          </div>
+          <span id="rep-goal-badge" class="text-xs font-semibold accent-soft px-2.5 py-1 rounded-full">Goal: 2,100</span>
+        </div>
+        <div id="rep-cal-chart" class="w-full h-48"></div>
+      </div>
+
+      <!-- Graph 2 & 3: Macro Split Stacked Bars & Exercise Burn Bars -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="surface-card rounded-2xl border border-slate-200/80 p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="text-sm font-semibold text-slate-900">Macro Balance by Day</h2>
+              <p class="text-xs text-slate-500">Protein, Carbs &amp; Fat calories stacked</p>
+            </div>
+            <div class="flex items-center gap-2 text-[10px] font-semibold">
+              <span class="text-emerald-600">● P</span>
+              <span class="text-cyan-600">● C</span>
+              <span class="text-amber-500">● F</span>
+            </div>
+          </div>
+          <div id="rep-macro-chart" class="w-full h-44"></div>
+        </div>
+
+        <div class="surface-card rounded-2xl border border-slate-200/80 p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="text-sm font-semibold text-slate-900">Activity &amp; Exercise Burn</h2>
+              <p class="text-xs text-slate-500">Daily workout calories burned</p>
+            </div>
+            <span class="text-xs font-semibold text-amber-600">kcal burned</span>
+          </div>
+          <div id="rep-exercise-chart" class="w-full h-44"></div>
+        </div>
+      </div>
+
+      <!-- Graph 4 & 5: Hydration Consistency & Weight Curve -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="surface-card rounded-2xl border border-slate-200/80 p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="text-sm font-semibold text-slate-900">Hydration Trend</h2>
+              <p class="text-xs text-slate-500">Daily water intake (ml)</p>
+            </div>
+            <span class="text-xs font-semibold text-sky-600">ml / day</span>
+          </div>
+          <div id="rep-water-chart" class="w-full h-40"></div>
+        </div>
+
+        <div class="surface-card rounded-2xl border border-slate-200/80 p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="text-sm font-semibold text-slate-900">Weight Progression</h2>
+              <p class="text-xs text-slate-500">Logged body weight over time (kg)</p>
+            </div>
+            <span id="rep-weight-range" class="text-xs font-semibold accent-text">—</span>
+          </div>
+          <div id="rep-weight-chart" class="w-full h-40"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== VIEW 2: AI MEAL PHOTO SCANNER ==================== -->
     <section id="view-ai-meal" class="hidden space-y-6">
       <div class="surface-card rounded-2xl border border-slate-200/80 p-6 shadow-sm">
@@ -782,20 +995,43 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div class="lg:col-span-6 space-y-4">
-            <label for="meal-photo-input" id="photo-dropzone" class="block border-2 border-dashed border-slate-200 hover:border-emerald-400 rounded-2xl p-6 text-center cursor-pointer transition-colors bg-slate-50/60 hover:bg-emerald-50/30">
-              <input id="meal-photo-input" type="file" accept="image/*" capture="environment" class="hidden" />
-              <div id="photo-placeholder" class="py-6">
-                <div class="w-12 h-12 rounded-2xl accent-soft flex items-center justify-center mx-auto mb-3">
-                  <i data-lucide="camera" class="w-6 h-6"></i>
+            <div class="space-y-3">
+              <!-- Live In-App Camera Viewfinder (hidden until opened) -->
+              <div id="ai-live-cam-wrap" class="hidden rounded-2xl border accent-border bg-slate-950 overflow-hidden relative">
+                <video id="ai-live-video" autoplay playsinline muted class="w-full max-h-64 object-cover"></video>
+                <div class="p-3 bg-slate-900/90 flex items-center justify-center gap-2">
+                  <button id="btn-capture-meal-frame" type="button" class="px-5 py-2 rounded-xl accent-bg text-white text-xs font-semibold flex items-center gap-1.5">
+                    <i data-lucide="aperture" class="w-4 h-4"></i> Capture Photo
+                  </button>
+                  <button id="btn-close-ai-cam" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 text-slate-200 text-xs font-semibold">Cancel</button>
                 </div>
-                <p class="text-sm font-semibold text-slate-800">Take a photo or upload meal image</p>
-                <p class="text-xs text-slate-500 mt-1">JPG, PNG or WebP — works with phone camera</p>
               </div>
-              <div id="photo-preview-wrap" class="hidden relative">
-                <img id="photo-preview-img" src="" alt="Meal preview" class="max-h-64 mx-auto rounded-xl object-cover shadow-sm" />
-                <span class="inline-block mt-2 text-xs font-medium accent-text">Tap to change photo</span>
+
+              <label for="meal-photo-input" id="photo-dropzone" class="block border-2 border-dashed border-slate-200 hover:border-emerald-400 rounded-2xl p-5 text-center cursor-pointer transition-colors bg-slate-50/60 hover:bg-emerald-50/30">
+                <input id="meal-photo-input" type="file" accept="image/*" class="hidden" />
+                <div id="photo-placeholder" class="py-4">
+                  <div class="w-12 h-12 rounded-2xl accent-soft flex items-center justify-center mx-auto mb-2.5">
+                    <i data-lucide="image-plus" class="w-6 h-6"></i>
+                  </div>
+                  <p class="text-sm font-semibold text-slate-800">Upload meal or nutrition label photo</p>
+                  <p class="text-xs text-slate-500 mt-1">Pick from Gallery or use Live Camera below</p>
+                </div>
+                <div id="photo-preview-wrap" class="hidden relative">
+                  <img id="photo-preview-img" src="" alt="Meal preview" class="max-h-64 mx-auto rounded-xl object-cover shadow-sm" />
+                  <span class="inline-block mt-2 text-xs font-medium accent-text">Tap to pick another image</span>
+                </div>
+              </label>
+
+              <div class="grid grid-cols-2 gap-2">
+                <button id="btn-open-ai-cam" type="button" class="py-2.5 rounded-xl bg-white border border-slate-200 hover:border-emerald-400 text-slate-700 text-xs font-semibold flex items-center justify-center gap-1.5">
+                  <i data-lucide="camera" class="w-4 h-4 accent-text"></i> Open Live Camera
+                </button>
+                <button id="btn-pick-ai-gallery" type="button" class="py-2.5 rounded-xl bg-white border border-slate-200 hover:border-emerald-400 text-slate-700 text-xs font-semibold flex items-center justify-center gap-1.5">
+                  <i data-lucide="folder-open" class="w-4 h-4 accent-text"></i> Choose Photo
+                </button>
               </div>
-            </label>
+              <p id="ai-cam-error" class="hidden text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-lg p-2.5"></p>
+            </div>
 
             <div class="grid grid-cols-2 gap-3">
               <div>
@@ -927,13 +1163,17 @@
                   <p class="text-xs font-medium text-slate-600">Camera scanner is paused</p>
                 </div>
               </div>
-              <div class="mt-3 flex gap-2">
+              <div class="mt-3 flex flex-wrap gap-2">
                 <button id="btn-start-scanner" class="flex-1 py-2.5 rounded-xl accent-bg text-white text-xs font-semibold hover:opacity-95 transition-opacity flex items-center justify-center gap-1.5">
-                  <i data-lucide="video" class="w-4 h-4"></i> Start Camera Scan
+                  <i data-lucide="video" class="w-4 h-4"></i> Live Camera Scan
                 </button>
                 <button id="btn-stop-scanner" class="hidden flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold transition-colors flex items-center justify-center gap-1.5">
                   <i data-lucide="square" class="w-3.5 h-3.5"></i> Stop Camera
                 </button>
+                <label for="barcode-photo-input" class="cursor-pointer px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-emerald-400 text-slate-700 text-xs font-semibold flex items-center justify-center gap-1.5">
+                  <i data-lucide="image" class="w-4 h-4 accent-text"></i> Scan Photo
+                  <input id="barcode-photo-input" type="file" accept="image/*" class="hidden" />
+                </label>
               </div>
               <p id="scanner-error-msg" class="hidden text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-lg p-2.5 mt-2"></p>
             </div>
@@ -1263,26 +1503,46 @@
               <p class="text-xs text-slate-500 mt-0.5">Switch accent palettes and background softness.</p>
             </div>
 
-            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5" id="theme-picker">
-              <button type="button" data-theme="emerald" class="theme-opt p-2.5 rounded-xl border-2 border-emerald-500 bg-white flex flex-col items-center gap-1.5 transition-all">
-                <span class="w-7 h-7 rounded-full" style="background: linear-gradient(135deg, #34d399, #059669)"></span>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2" id="theme-picker">
+              <button type="button" data-theme="emerald" class="theme-opt p-2 rounded-xl border-2 border-emerald-500 bg-white flex flex-col items-center gap-1 transition-all">
+                <span class="w-6 h-6 rounded-full" style="background: linear-gradient(135deg, #34d399, #059669)"></span>
                 <span class="text-[11px] font-semibold text-slate-700">Emerald</span>
               </button>
-              <button type="button" data-theme="mint" class="theme-opt p-2.5 rounded-xl border border-slate-200 bg-white flex flex-col items-center gap-1.5 transition-all">
-                <span class="w-7 h-7 rounded-full" style="background: linear-gradient(135deg, #5eead4, #0d9488)"></span>
+              <button type="button" data-theme="mint" class="theme-opt p-2 rounded-xl border border-slate-200 bg-white flex flex-col items-center gap-1 transition-all">
+                <span class="w-6 h-6 rounded-full" style="background: linear-gradient(135deg, #5eead4, #0d9488)"></span>
                 <span class="text-[11px] font-semibold text-slate-700">Mint</span>
               </button>
-              <button type="button" data-theme="sage" class="theme-opt p-2.5 rounded-xl border border-slate-200 bg-white flex flex-col items-center gap-1.5 transition-all">
-                <span class="w-7 h-7 rounded-full" style="background: linear-gradient(135deg, #4ade80, #15803d)"></span>
+              <button type="button" data-theme="sage" class="theme-opt p-2 rounded-xl border border-slate-200 bg-white flex flex-col items-center gap-1 transition-all">
+                <span class="w-6 h-6 rounded-full" style="background: linear-gradient(135deg, #4ade80, #15803d)"></span>
                 <span class="text-[11px] font-semibold text-slate-700">Sage</span>
               </button>
-              <button type="button" data-theme="ocean" class="theme-opt p-2.5 rounded-xl border border-slate-200 bg-white flex flex-col items-center gap-1.5 transition-all">
-                <span class="w-7 h-7 rounded-full" style="background: linear-gradient(135deg, #2dd4bf, #0284c7)"></span>
+              <button type="button" data-theme="ocean" class="theme-opt p-2 rounded-xl border border-slate-200 bg-white flex flex-col items-center gap-1 transition-all">
+                <span class="w-6 h-6 rounded-full" style="background: linear-gradient(135deg, #2dd4bf, #0284c7)"></span>
                 <span class="text-[11px] font-semibold text-slate-700">Ocean</span>
               </button>
-              <button type="button" data-theme="jade" class="theme-opt p-2.5 rounded-xl border border-slate-200 bg-white flex flex-col items-center gap-1.5 transition-all">
-                <span class="w-7 h-7 rounded-full" style="background: linear-gradient(135deg, #10b981, #0f766e)"></span>
+              <button type="button" data-theme="jade" class="theme-opt p-2 rounded-xl border border-slate-200 bg-white flex flex-col items-center gap-1 transition-all">
+                <span class="w-6 h-6 rounded-full" style="background: linear-gradient(135deg, #10b981, #0f766e)"></span>
                 <span class="text-[11px] font-semibold text-slate-700">Jade</span>
+              </button>
+              <button type="button" data-theme="amber" class="theme-opt p-2 rounded-xl border border-slate-200 bg-white flex flex-col items-center gap-1 transition-all">
+                <span class="w-6 h-6 rounded-full" style="background: linear-gradient(135deg, #facc15, #d97706)"></span>
+                <span class="text-[11px] font-semibold text-slate-700">Yellow</span>
+              </button>
+              <button type="button" data-theme="orange" class="theme-opt p-2 rounded-xl border border-slate-200 bg-white flex flex-col items-center gap-1 transition-all">
+                <span class="w-6 h-6 rounded-full" style="background: linear-gradient(135deg, #fb923c, #ea580c)"></span>
+                <span class="text-[11px] font-semibold text-slate-700">Orange</span>
+              </button>
+              <button type="button" data-theme="violet" class="theme-opt p-2 rounded-xl border border-slate-200 bg-white flex flex-col items-center gap-1 transition-all">
+                <span class="w-6 h-6 rounded-full" style="background: linear-gradient(135deg, #a78bfa, #7c3aed)"></span>
+                <span class="text-[11px] font-semibold text-slate-700">Violet</span>
+              </button>
+              <button type="button" data-theme="rose" class="theme-opt p-2 rounded-xl border border-slate-200 bg-white flex flex-col items-center gap-1 transition-all">
+                <span class="w-6 h-6 rounded-full" style="background: linear-gradient(135deg, #fb7185, #e11d48)"></span>
+                <span class="text-[11px] font-semibold text-slate-700">Rose</span>
+              </button>
+              <button type="button" data-theme="cobalt" class="theme-opt p-2 rounded-xl border border-slate-200 bg-white flex flex-col items-center gap-1 transition-all">
+                <span class="w-6 h-6 rounded-full" style="background: linear-gradient(135deg, #60a5fa, #2563eb)"></span>
+                <span class="text-[11px] font-semibold text-slate-700">Cobalt</span>
               </button>
             </div>
 
@@ -1319,6 +1579,26 @@
               </div>
               <button id="btn-toggle-dark" type="button" class="w-12 h-6 rounded-full bg-slate-200 relative transition-colors p-0.5" aria-label="Toggle Dark Emerald Mode">
                 <span id="dark-knob" class="block w-5 h-5 rounded-full bg-white shadow-sm transition-transform"></span>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+              <div>
+                <p class="text-xs font-semibold text-slate-800">AMOLED Pure Black</p>
+                <p class="text-[11px] text-slate-500">True #000000 black for OLED Android screens</p>
+              </div>
+              <button id="btn-toggle-amoled" type="button" class="w-12 h-6 rounded-full bg-slate-200 relative transition-colors p-0.5" aria-label="Toggle AMOLED Pure Black Mode">
+                <span id="amoled-knob" class="block w-5 h-5 rounded-full bg-white shadow-sm transition-transform"></span>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+              <div>
+                <p class="text-xs font-semibold text-slate-800">Subtle Sound Effects</p>
+                <p class="text-[11px] text-slate-500">Soft native clicks &amp; chimes on log and goal hits</p>
+              </div>
+              <button id="btn-toggle-sound" type="button" class="w-12 h-6 rounded-full bg-slate-200 relative transition-colors p-0.5" aria-label="Toggle Sound Effects">
+                <span id="sound-knob" class="block w-5 h-5 rounded-full bg-white shadow-sm transition-transform"></span>
               </button>
             </div>
 
@@ -1380,21 +1660,24 @@
     <i data-lucide="plus" class="w-6 h-6"></i>
   </button>
   <nav class="md:hidden fixed bottom-3 inset-x-3 z-30 glass-nav border border-slate-200/80 rounded-2xl shadow-xl shadow-slate-900/10 px-1.5 py-1.5 max-w-md mx-auto" aria-label="Mobile navigation">
-    <div class="grid grid-cols-5 gap-1">
-      <button data-nav="dashboard" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold tab-active">
-        <i data-lucide="layout-dashboard" class="w-4.5 h-4.5 mb-0.5"></i> Today
+    <div class="grid grid-cols-6 gap-0.5">
+      <button data-nav="dashboard" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[9.5px] font-semibold tab-active">
+        <i data-lucide="layout-dashboard" class="w-4 h-4 mb-0.5"></i> Today
       </button>
-      <button data-nav="ai-meal" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold tab-inactive">
-        <i data-lucide="camera" class="w-4.5 h-4.5 mb-0.5"></i> AI Meal
+      <button data-nav="reports" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[9.5px] font-semibold tab-inactive">
+        <i data-lucide="bar-chart-2" class="w-4 h-4 mb-0.5"></i> Reports
       </button>
-      <button data-nav="barcode" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold tab-inactive">
-        <i data-lucide="scan-barcode" class="w-4.5 h-4.5 mb-0.5"></i> Scan
+      <button data-nav="ai-meal" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[9.5px] font-semibold tab-inactive">
+        <i data-lucide="camera" class="w-4 h-4 mb-0.5"></i> AI
       </button>
-      <button data-nav="calculator" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold tab-inactive">
-        <i data-lucide="calculator" class="w-4.5 h-4.5 mb-0.5"></i> Calc
+      <button data-nav="barcode" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[9.5px] font-semibold tab-inactive">
+        <i data-lucide="scan-barcode" class="w-4 h-4 mb-0.5"></i> Scan
       </button>
-      <button data-nav="profile" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold tab-inactive">
-        <i data-lucide="user-round" class="w-4.5 h-4.5 mb-0.5"></i> Profile
+      <button data-nav="calculator" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[9.5px] font-semibold tab-inactive">
+        <i data-lucide="calculator" class="w-4 h-4 mb-0.5"></i> Calc
+      </button>
+      <button data-nav="profile" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[9.5px] font-semibold tab-inactive">
+        <i data-lucide="user-round" class="w-4 h-4 mb-0.5"></i> Profile
       </button>
     </div>
   </nav>
@@ -1433,11 +1716,13 @@
           </button>
         </div>
         <div id="food-cat-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-          <button type="button" data-fcat="all" class="fcat-btn shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold accent-soft border accent-border">All (65+)</button>
+          <button type="button" data-fcat="all" class="fcat-btn shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold accent-soft border accent-border">All (778+)</button>
           <button type="button" data-fcat="indian" class="fcat-btn shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">Indian Daily</button>
+          <button type="button" data-fcat="fastfood" class="fcat-btn shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">Street &amp; Fast Food</button>
+          <button type="button" data-fcat="dairy" class="fcat-btn shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">Milk &amp; Sweets</button>
           <button type="button" data-fcat="breakfast" class="fcat-btn shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">Breakfast</button>
           <button type="button" data-fcat="protein" class="fcat-btn shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">High Protein</button>
-          <button type="button" data-fcat="snacks" class="fcat-btn shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">Snacks &amp; Chai</button>
+          <button type="button" data-fcat="snacks" class="fcat-btn shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">Snacks</button>
         </div>
 
         <!-- Precision Serving / Grams Scaler -->
@@ -1614,6 +1899,31 @@
         a50: '#ecfdf5', a100: '#d1fae5', a200: '#99f6e4', a500: '#059669', a600: '#047857', a700: '#065f46',
         gradStart: '#10b981', gradEnd: '#0f766e',
         pageBg: 'radial-gradient(circle at 0% 0%, #e6fffa 0%, #f8fafc 50%, #ecfdf5 100%)'
+      },
+      amber: {
+        a50: '#fffbeb', a100: '#fef3c7', a200: '#fde68a', a500: '#f59e0b', a600: '#d97706', a700: '#b45309',
+        gradStart: '#facc15', gradEnd: '#d97706',
+        pageBg: 'radial-gradient(circle at 0% 0%, #fefce8 0%, #f8fafc 48%, #fffbeb 100%)'
+      },
+      orange: {
+        a50: '#fff7ed', a100: '#ffedd5', a200: '#fed7aa', a500: '#f97316', a600: '#ea580c', a700: '#c2410c',
+        gradStart: '#fb923c', gradEnd: '#ea580c',
+        pageBg: 'radial-gradient(circle at 0% 0%, #fff7ed 0%, #f8fafc 48%, #fef2f2 100%)'
+      },
+      violet: {
+        a50: '#f5f3ff', a100: '#ede9fe', a200: '#ddd6fe', a500: '#8b5cf6', a600: '#7c3aed', a700: '#6d28d9',
+        gradStart: '#a78bfa', gradEnd: '#7c3aed',
+        pageBg: 'radial-gradient(circle at 0% 0%, #f5f3ff 0%, #f8fafc 48%, #eef2ff 100%)'
+      },
+      rose: {
+        a50: '#fff1f2', a100: '#ffe4e6', a200: '#fecdd3', a500: '#f43f5e', a600: '#e11d48', a700: '#be123c',
+        gradStart: '#fb7185', gradEnd: '#e11d48',
+        pageBg: 'radial-gradient(circle at 0% 0%, #fff1f2 0%, #f8fafc 48%, #fdf2f8 100%)'
+      },
+      cobalt: {
+        a50: '#eff6ff', a100: '#dbeafe', a200: '#bfdbfe', a500: '#3b82f6', a600: '#2563eb', a700: '#1d4ed8',
+        gradStart: '#60a5fa', gradEnd: '#2563eb',
+        pageBg: 'radial-gradient(circle at 0% 0%, #eff6ff 0%, #f8fafc 48%, #f0f9ff 100%)'
       }
     };
 
@@ -1635,6 +1945,8 @@
         theme: 'emerald',
         font: 'Inter',
         darkMode: false,
+        amoledMode: false,
+        soundEnabled: true,
         softSurface: false,
         waterStep: 250
       },
@@ -1680,6 +1992,8 @@
         return {
           ...defaultState,
           ...parsed,
+          // ALWAYS open on today's actual local date (never stuck on an old date from days ago!)
+          currentDate: formatDateKey(new Date()),
           settings: { ...defaultState.settings, ...(parsed.settings || {}) },
           goals: { ...defaultState.goals, ...(parsed.goals || {}) },
           profile: { ...defaultState.profile, ...(parsed.profile || {}) },
@@ -1727,11 +2041,53 @@
       } catch (e) {}
     }
 
+    let uiAudioCtx = null;
+    function playUiSound(type = 'tap') {
+      if (!state.settings || state.settings.soundEnabled === false) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!uiAudioCtx) uiAudioCtx = new AudioCtx();
+        if (uiAudioCtx.state === 'suspended') uiAudioCtx.resume();
+        const now = uiAudioCtx.currentTime;
+
+        const playTone = (freq, startOffset, dur, gainPeak, wave = 'sine') => {
+          const osc = uiAudioCtx.createOscillator();
+          const gain = uiAudioCtx.createGain();
+          osc.type = wave;
+          osc.frequency.setValueAtTime(freq, now + startOffset);
+          gain.gain.setValueAtTime(0.0001, now + startOffset);
+          gain.gain.exponentialRampToValueAtTime(gainPeak, now + startOffset + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + startOffset + dur);
+          osc.connect(gain);
+          gain.connect(uiAudioCtx.destination);
+          osc.start(now + startOffset);
+          osc.stop(now + startOffset + dur + 0.02);
+        };
+
+        if (type === 'tap') {
+          playTone(540, 0, 0.045, 0.035, 'triangle');
+        } else if (type === 'log') {
+          playTone(587.33, 0, 0.08, 0.045, 'sine');
+          playTone(880, 0.055, 0.12, 0.05, 'sine');
+        } else if (type === 'chime') {
+          playTone(523.25, 0, 0.14, 0.05, 'sine');
+          playTone(659.25, 0.09, 0.16, 0.05, 'sine');
+          playTone(1046.5, 0.18, 0.28, 0.06, 'sine');
+        } else if (type === 'delete') {
+          playTone(320, 0, 0.08, 0.04, 'triangle');
+          playTone(210, 0.05, 0.1, 0.035, 'triangle');
+        }
+      } catch (e) {}
+    }
+
     let analyticsRangeDays = 7;
 
     function applyThemeSettings() {
-      const isDark = Boolean(state.settings.darkMode);
+      const isAmoled = Boolean(state.settings.amoledMode);
+      const isDark = Boolean(state.settings.darkMode) || isAmoled;
       document.documentElement.classList.toggle('dark', isDark);
+      document.documentElement.classList.toggle('amoled', isAmoled);
       const darkBtn = document.getElementById('btn-toggle-dark');
       const darkKnob = document.getElementById('dark-knob');
       const headerIcon = document.getElementById('header-dark-icon');
@@ -1742,6 +2098,19 @@
       }
       if (headerIcon) {
         headerIcon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+      }
+      const amoledBtn = document.getElementById('btn-toggle-amoled');
+      const amoledKnob = document.getElementById('amoled-knob');
+      if (amoledBtn && amoledKnob) {
+        amoledBtn.style.backgroundColor = isAmoled ? tCur.a600 : '#e2e8f0';
+        amoledKnob.style.transform = isAmoled ? 'translateX(24px)' : 'translateX(0px)';
+      }
+      const soundOn = state.settings.soundEnabled !== false;
+      const soundBtn = document.getElementById('btn-toggle-sound');
+      const soundKnob = document.getElementById('sound-knob');
+      if (soundBtn && soundKnob) {
+        soundBtn.style.backgroundColor = soundOn ? tCur.a600 : '#e2e8f0';
+        soundKnob.style.transform = soundOn ? 'translateX(24px)' : 'translateX(0px)';
       }
       const t = THEMES[state.settings.theme] || THEMES.emerald;
       const root = document.documentElement;
@@ -1798,92 +2167,12 @@
     }
 
     // ==================== BUILT-IN FOOD & SAMPLE DATABASES ====================
-    const FOOD_DATABASE = [
-      // ---- INDIAN ROTIS, PARATHAS & GRAINS ----
-      { name: 'Whole Wheat Roti / Phulka (1 medium)', tags: ['indian'], baseGrams: 35, serving: '1 roti (35g)', calories: 104, protein: 3.2, carbs: 20.6, fat: 1.1, fiber: 2.7, sugar: 0.5, saturatedFat: 0.2, sodium: 120, cholesterol: 0, potassium: 92 },
-      { name: 'Ghee Roti / Chapati (1 medium)', tags: ['indian'], baseGrams: 40, serving: '1 roti + 1 tsp ghee (40g)', calories: 149, protein: 3.2, carbs: 20.6, fat: 6.1, fiber: 2.7, sugar: 0.5, saturatedFat: 3.3, sodium: 120, cholesterol: 13, potassium: 92 },
-      { name: 'Plain Paratha (Tawa)', tags: ['indian', 'breakfast'], baseGrams: 60, serving: '1 paratha (60g)', calories: 195, protein: 4.5, carbs: 28.5, fat: 7.2, fiber: 3.4, sugar: 0.8, saturatedFat: 2.1, sodium: 185, cholesterol: 0, potassium: 120 },
-      { name: 'Aloo Paratha (1 medium)', tags: ['indian', 'breakfast'], baseGrams: 110, serving: '1 paratha (110g)', calories: 290, protein: 6.2, carbs: 43.0, fat: 10.5, fiber: 4.5, sugar: 1.8, saturatedFat: 3.2, sodium: 390, cholesterol: 8, potassium: 295 },
-      { name: 'Paneer Paratha (1 medium)', tags: ['indian', 'breakfast', 'protein'], baseGrams: 120, serving: '1 paratha (120g)', calories: 335, protein: 12.8, carbs: 36.0, fat: 15.2, fiber: 4.0, sugar: 1.9, saturatedFat: 6.8, sodium: 410, cholesterol: 28, potassium: 190 },
-      { name: 'Gobhi Paratha (1 medium)', tags: ['indian', 'breakfast'], baseGrams: 110, serving: '1 paratha (110g)', calories: 260, protein: 6.0, carbs: 38.5, fat: 9.2, fiber: 4.8, sugar: 2.0, saturatedFat: 2.8, sodium: 370, cholesterol: 6, potassium: 240 },
-      { name: 'Bajra Roti (Pearl Millet)', tags: ['indian'], baseGrams: 45, serving: '1 roti (45g)', calories: 118, protein: 3.6, carbs: 22.5, fat: 1.7, fiber: 3.8, sugar: 0.4, saturatedFat: 0.3, sodium: 95, cholesterol: 0, potassium: 130 },
-      { name: 'Jowar Roti (Sorghum)', tags: ['indian'], baseGrams: 45, serving: '1 roti (45g)', calories: 112, protein: 3.3, carbs: 23.0, fat: 1.0, fiber: 3.5, sugar: 0.4, saturatedFat: 0.2, sodium: 90, cholesterol: 0, potassium: 125 },
-      { name: 'Cooked Basmati / White Rice', tags: ['indian'], baseGrams: 158, serving: '1 cup cooked (158g)', calories: 205, protein: 4.3, carbs: 44.5, fat: 0.4, fiber: 0.6, sugar: 0.1, saturatedFat: 0.1, sodium: 2, cholesterol: 0, potassium: 55 },
-      { name: 'Jeera Rice (Cooked)', tags: ['indian'], baseGrams: 165, serving: '1 cup (165g)', calories: 245, protein: 4.4, carbs: 44.8, fat: 5.2, fiber: 0.9, sugar: 0.2, saturatedFat: 2.5, sodium: 260, cholesterol: 10, potassium: 68 },
-      { name: 'Moong Dal Khichdi', tags: ['indian'], baseGrams: 220, serving: '1 bowl (220g)', calories: 265, protein: 9.6, carbs: 44.0, fat: 5.4, fiber: 5.2, sugar: 1.4, saturatedFat: 2.4, sodium: 410, cholesterol: 8, potassium: 265 },
-      { name: 'Veg Pulao', tags: ['indian'], baseGrams: 200, serving: '1 bowl (200g)', calories: 285, protein: 6.0, carbs: 49.0, fat: 7.2, fiber: 3.6, sugar: 2.4, saturatedFat: 2.2, sodium: 450, cholesterol: 6, potassium: 215 },
-      { name: 'Chicken Biryani (Home-style)', tags: ['indian', 'protein'], baseGrams: 250, serving: '1 plate (250g)', calories: 420, protein: 24.5, carbs: 48.0, fat: 14.2, fiber: 2.8, sugar: 2.5, saturatedFat: 4.2, sodium: 680, cholesterol: 78, potassium: 340 },
-      { name: 'Veg Biryani', tags: ['indian'], baseGrams: 240, serving: '1 plate (240g)', calories: 340, protein: 7.8, carbs: 54.0, fat: 10.5, fiber: 4.6, sugar: 3.1, saturatedFat: 3.1, sodium: 610, cholesterol: 6, potassium: 280 },
-      { name: 'Brown Rice (Cooked)', tags: ['indian'], baseGrams: 160, serving: '1 cup (160g)', calories: 196, protein: 4.5, carbs: 41.0, fat: 1.6, fiber: 3.0, sugar: 0.4, saturatedFat: 0.3, sodium: 4, cholesterol: 0, potassium: 140 },
-
-      // ---- DALS, LEGUMES & INDIAN CURRIES ----
-      { name: 'Dal Tadka / Arhar Dal (Toor)', tags: ['indian', 'protein'], baseGrams: 200, serving: '1 katori / bowl (200g)', calories: 215, protein: 11.2, carbs: 28.4, fat: 6.5, fiber: 7.8, sugar: 2.4, saturatedFat: 1.6, sodium: 420, cholesterol: 0, potassium: 390 },
-      { name: 'Moong Dal (Plain Yellow)', tags: ['indian', 'protein'], baseGrams: 200, serving: '1 bowl (200g)', calories: 175, protein: 11.8, carbs: 25.5, fat: 2.8, fiber: 7.2, sugar: 1.8, saturatedFat: 0.8, sodium: 340, cholesterol: 0, potassium: 360 },
-      { name: 'Dal Makhani', tags: ['indian', 'protein'], baseGrams: 200, serving: '1 bowl (200g)', calories: 310, protein: 12.0, carbs: 32.0, fat: 14.8, fiber: 7.5, sugar: 3.6, saturatedFat: 7.4, sodium: 560, cholesterol: 28, potassium: 420 },
-      { name: 'Rajma Masala (Kidney Beans)', tags: ['indian', 'protein'], baseGrams: 200, serving: '1 bowl (200g)', calories: 245, protein: 11.5, carbs: 36.0, fat: 6.2, fiber: 9.4, sugar: 3.2, saturatedFat: 1.4, sodium: 480, cholesterol: 0, potassium: 510 },
-      { name: 'Chole / Chana Masala', tags: ['indian', 'protein'], baseGrams: 200, serving: '1 bowl (200g)', calories: 270, protein: 11.8, carbs: 38.5, fat: 7.8, fiber: 9.0, sugar: 4.0, saturatedFat: 1.6, sodium: 520, cholesterol: 0, potassium: 440 },
-      { name: 'Kala Chana (Boiled Black Chickpeas)', tags: ['indian', 'protein', 'snacks'], baseGrams: 100, serving: '1 bowl boiled (100g)', calories: 164, protein: 8.9, carbs: 27.4, fat: 2.6, fiber: 7.6, sugar: 4.8, saturatedFat: 0.3, sodium: 18, cholesterol: 0, potassium: 291 },
-      { name: 'Sambar (South Indian Lentil Stew)', tags: ['indian'], baseGrams: 200, serving: '1 bowl (200g)', calories: 138, protein: 6.2, carbs: 20.4, fat: 3.6, fiber: 5.2, sugar: 3.1, saturatedFat: 0.6, sodium: 430, cholesterol: 0, potassium: 310 },
-      { name: 'Kadhi Pakora', tags: ['indian'], baseGrams: 200, serving: '1 bowl (200g)', calories: 235, protein: 7.5, carbs: 22.0, fat: 12.8, fiber: 3.1, sugar: 3.5, saturatedFat: 3.4, sodium: 490, cholesterol: 10, potassium: 250 },
-      { name: 'Soya Chunks (Boiled / Nutrela)', tags: ['indian', 'protein'], baseGrams: 150, serving: '50g dry / 150g boiled', calories: 173, protein: 26.0, carbs: 16.5, fat: 0.3, fiber: 6.5, sugar: 2.0, saturatedFat: 0.1, sodium: 15, cholesterol: 0, potassium: 450 },
-
-      // ---- INDIAN SABZIS & NON-VEG CURRIES ----
-      { name: 'Paneer Bhurji (Home-style)', tags: ['indian', 'protein'], baseGrams: 150, serving: '1 bowl (150g)', calories: 315, protein: 19.5, carbs: 7.5, fat: 23.0, fiber: 1.8, sugar: 3.4, saturatedFat: 12.2, sodium: 410, cholesterol: 64, potassium: 220 },
-      { name: 'Palak Paneer', tags: ['indian', 'protein'], baseGrams: 200, serving: '1 bowl (200g)', calories: 285, protein: 15.2, carbs: 10.5, fat: 20.5, fiber: 4.2, sugar: 3.0, saturatedFat: 10.4, sodium: 460, cholesterol: 48, potassium: 480 },
-      { name: 'Matar Paneer', tags: ['indian', 'protein'], baseGrams: 200, serving: '1 bowl (200g)', calories: 295, protein: 14.5, carbs: 16.5, fat: 19.0, fiber: 4.0, sugar: 4.5, saturatedFat: 9.2, sodium: 480, cholesterol: 45, potassium: 310 },
-      { name: 'Bhindi Masala (Okra Dry)', tags: ['indian'], baseGrams: 150, serving: '1 bowl (150g)', calories: 148, protein: 3.2, carbs: 15.5, fat: 8.5, fiber: 4.8, sugar: 3.2, saturatedFat: 1.2, sodium: 340, cholesterol: 0, potassium: 365 },
-      { name: 'Aloo Gobhi (Dry Sabzi)', tags: ['indian'], baseGrams: 150, serving: '1 bowl (150g)', calories: 172, protein: 3.6, carbs: 22.0, fat: 7.8, fiber: 4.2, sugar: 2.8, saturatedFat: 1.1, sodium: 360, cholesterol: 0, potassium: 410 },
-      { name: 'Lauki / Ghiya Sabzi (Bottle Gourd)', tags: ['indian'], baseGrams: 180, serving: '1 bowl (180g)', calories: 105, protein: 2.0, carbs: 11.2, fat: 5.8, fiber: 2.8, sugar: 3.4, saturatedFat: 0.9, sodium: 310, cholesterol: 0, potassium: 270 },
-      { name: 'Baingan Bharta', tags: ['indian'], baseGrams: 160, serving: '1 bowl (160g)', calories: 152, protein: 2.8, carbs: 14.5, fat: 9.2, fiber: 5.0, sugar: 4.6, saturatedFat: 1.3, sodium: 350, cholesterol: 0, potassium: 355 },
-      { name: 'Mix Veg Sabzi (Home-style)', tags: ['indian'], baseGrams: 160, serving: '1 bowl (160g)', calories: 168, protein: 4.5, carbs: 19.0, fat: 8.2, fiber: 5.4, sugar: 4.2, saturatedFat: 1.2, sodium: 370, cholesterol: 0, potassium: 380 },
-      { name: 'Home-Style Chicken Curry', tags: ['indian', 'protein'], baseGrams: 220, serving: '1 bowl (220g)', calories: 310, protein: 31.0, carbs: 8.5, fat: 16.5, fiber: 2.2, sugar: 3.0, saturatedFat: 3.8, sodium: 540, cholesterol: 96, potassium: 410 },
-      { name: 'Egg Bhurji (2 Eggs Indian Style)', tags: ['indian', 'breakfast', 'protein'], baseGrams: 140, serving: '2 eggs + onion/tomato (140g)', calories: 225, protein: 13.8, carbs: 5.2, fat: 16.5, fiber: 1.4, sugar: 2.5, saturatedFat: 4.4, sodium: 340, cholesterol: 372, potassium: 210 },
-      { name: 'Egg Curry (2 Boiled Eggs)', tags: ['indian', 'protein'], baseGrams: 220, serving: '2 eggs + gravy (220g)', calories: 285, protein: 14.5, carbs: 10.2, fat: 20.5, fiber: 2.4, sugar: 3.8, saturatedFat: 4.8, sodium: 490, cholesterol: 373, potassium: 290 },
-
-      // ---- INDIAN BREAKFAST & SOUTH INDIAN ----
-      { name: 'Poha (Flattened Rice with Peanuts)', tags: ['indian', 'breakfast'], baseGrams: 180, serving: '1 bowl (180g)', calories: 250, protein: 5.5, carbs: 44.0, fat: 6.0, fiber: 3.2, sugar: 2.8, saturatedFat: 0.9, sodium: 380, cholesterol: 0, potassium: 180 },
-      { name: 'Suji Upma (Semolina)', tags: ['indian', 'breakfast'], baseGrams: 180, serving: '1 bowl (180g)', calories: 240, protein: 5.8, carbs: 39.5, fat: 6.8, fiber: 2.8, sugar: 2.0, saturatedFat: 1.1, sodium: 390, cholesterol: 0, potassium: 160 },
-      { name: 'Besan Chilla (Gram Flour Pancake)', tags: ['indian', 'breakfast', 'protein'], baseGrams: 110, serving: '2 medium chillas (110g)', calories: 235, protein: 11.4, carbs: 29.0, fat: 8.2, fiber: 6.2, sugar: 3.0, saturatedFat: 1.1, sodium: 330, cholesterol: 0, potassium: 395 },
-      { name: 'Moong Dal Chilla (High Protein)', tags: ['indian', 'breakfast', 'protein'], baseGrams: 120, serving: '2 medium chillas (120g)', calories: 218, protein: 13.2, carbs: 28.0, fat: 5.8, fiber: 6.8, sugar: 2.2, saturatedFat: 0.9, sodium: 310, cholesterol: 0, potassium: 410 },
-      { name: 'Daliya / Broken Wheat Porridge', tags: ['indian', 'breakfast'], baseGrams: 220, serving: '1 bowl (220g)', calories: 215, protein: 7.4, carbs: 38.5, fat: 3.6, fiber: 6.2, sugar: 4.5, saturatedFat: 1.4, sodium: 240, cholesterol: 6, potassium: 260 },
-      { name: 'Idli with Sambar (3 pcs)', tags: ['indian', 'breakfast'], baseGrams: 250, serving: '3 idlis + sambar (250g)', calories: 285, protein: 9.8, carbs: 54.0, fat: 3.2, fiber: 6.4, sugar: 3.5, saturatedFat: 0.6, sodium: 510, cholesterol: 0, potassium: 340 },
-      { name: 'Plain Dosa (1 crispy)', tags: ['indian', 'breakfast'], baseGrams: 90, serving: '1 dosa (90g)', calories: 168, protein: 4.2, carbs: 29.5, fat: 3.8, fiber: 1.6, sugar: 0.8, saturatedFat: 0.6, sodium: 290, cholesterol: 0, potassium: 110 },
-      { name: 'Masala Dosa (with Potato Filling)', tags: ['indian', 'breakfast'], baseGrams: 185, serving: '1 masala dosa (185g)', calories: 365, protein: 7.4, carbs: 56.0, fat: 12.2, fiber: 4.8, sugar: 2.5, saturatedFat: 2.2, sodium: 540, cholesterol: 0, potassium: 370 },
-      { name: 'Veg Uttapam (1 medium)', tags: ['indian', 'breakfast'], baseGrams: 140, serving: '1 uttapam (140g)', calories: 228, protein: 6.2, carbs: 38.0, fat: 5.6, fiber: 3.2, sugar: 2.6, saturatedFat: 0.9, sodium: 350, cholesterol: 0, potassium: 215 },
-      { name: 'Sprouted Moong Salad / Chaat', tags: ['indian', 'breakfast', 'protein', 'snacks'], baseGrams: 150, serving: '1 bowl (150g)', calories: 142, protein: 10.2, carbs: 23.0, fat: 1.2, fiber: 6.4, sugar: 3.8, saturatedFat: 0.2, sodium: 210, cholesterol: 0, potassium: 390 },
-
-      // ---- INDIAN DAIRY, SNACKS & DRINKS ----
-      { name: 'Paneer (Raw Cottage Cheese)', tags: ['indian', 'protein'], baseGrams: 100, serving: '100g', calories: 265, protein: 18.3, carbs: 3.6, fat: 20.8, fiber: 0, sugar: 2.5, saturatedFat: 13.0, sodium: 22, cholesterol: 65, potassium: 110 },
-      { name: 'Dahi / Plain Curd (Toned)', tags: ['indian', 'protein'], baseGrams: 150, serving: '1 bowl (150g)', calories: 92, protein: 5.2, carbs: 7.0, fat: 4.5, fiber: 0, sugar: 6.8, saturatedFat: 2.9, sodium: 69, cholesterol: 15, potassium: 232 },
-      { name: 'Chaas / Spiced Buttermilk', tags: ['indian', 'snacks'], baseGrams: 250, serving: '1 glass (250ml)', calories: 62, protein: 3.2, carbs: 5.0, fat: 3.0, fiber: 0, sugar: 4.5, saturatedFat: 1.8, sodium: 290, cholesterol: 10, potassium: 165 },
-      { name: 'Toned Milk', tags: ['indian', 'breakfast', 'protein'], baseGrams: 250, serving: '1 glass (250ml)', calories: 150, protein: 7.8, carbs: 12.0, fat: 7.5, fiber: 0, sugar: 12.0, saturatedFat: 4.8, sodium: 105, cholesterol: 24, potassium: 350 },
-      { name: 'Masala Chai (Milk + 1 tsp Sugar)', tags: ['indian', 'breakfast', 'snacks'], baseGrams: 150, serving: '1 cup (150ml)', calories: 98, protein: 2.4, carbs: 13.5, fat: 3.6, fiber: 0, sugar: 11.5, saturatedFat: 2.2, sodium: 32, cholesterol: 10, potassium: 115 },
-      { name: 'Roasted Makhana (Fox Nuts)', tags: ['indian', 'snacks'], baseGrams: 30, serving: '1 bowl (30g)', calories: 110, protein: 2.9, carbs: 23.0, fat: 0.6, fiber: 2.2, sugar: 0.3, saturatedFat: 0.2, sodium: 85, cholesterol: 0, potassium: 145 },
-      { name: 'Bhuna Chana (Roasted Chickpeas)', tags: ['indian', 'protein', 'snacks'], baseGrams: 40, serving: '1 handful (40g)', calories: 146, protein: 7.8, carbs: 23.8, fat: 2.2, fiber: 6.4, sugar: 1.5, saturatedFat: 0.3, sodium: 90, cholesterol: 0, potassium: 310 },
-      { name: 'Roasted Peanuts (Moongfali)', tags: ['indian', 'protein', 'snacks'], baseGrams: 30, serving: '1 handful (30g)', calories: 176, protein: 7.3, carbs: 6.4, fat: 14.9, fiber: 2.5, sugar: 1.3, saturatedFat: 2.1, sodium: 4, cholesterol: 0, potassium: 197 },
-      { name: 'Khaman Dhokla (2 pieces)', tags: ['indian', 'snacks'], baseGrams: 100, serving: '2 pieces (100g)', calories: 160, protein: 6.2, carbs: 26.5, fat: 3.4, fiber: 3.0, sugar: 5.5, saturatedFat: 0.5, sodium: 380, cholesterol: 0, potassium: 195 },
-      { name: 'Samosa (1 medium)', tags: ['indian', 'snacks'], baseGrams: 95, serving: '1 samosa (95g)', calories: 262, protein: 4.5, carbs: 32.0, fat: 13.2, fiber: 2.6, sugar: 1.8, saturatedFat: 3.8, sodium: 420, cholesterol: 0, potassium: 210 },
-      { name: 'Coconut Water (Fresh Nariyal Pani)', tags: ['indian', 'snacks'], baseGrams: 240, serving: '1 glass (240ml)', calories: 46, protein: 1.7, carbs: 8.9, fat: 0.5, fiber: 2.6, sugar: 6.3, saturatedFat: 0.4, sodium: 252, cholesterol: 0, potassium: 600 },
-      { name: 'Desi Ghee (1 tsp)', tags: ['indian'], baseGrams: 5, serving: '1 tsp (5g)', calories: 45, protein: 0, carbs: 0, fat: 5.0, fiber: 0, sugar: 0, saturatedFat: 3.1, sodium: 0, cholesterol: 13, potassium: 0 },
-
-      // ---- GLOBAL & FITNESS STAPLES ----
-      { name: 'Boiled Eggs (2 Large)', tags: ['breakfast', 'protein'], baseGrams: 100, serving: '2 eggs (100g)', calories: 155, protein: 12.6, carbs: 1.1, fat: 10.6, fiber: 0, sugar: 1.1, saturatedFat: 3.3, sodium: 124, cholesterol: 373, potassium: 126 },
-      { name: 'Grilled Chicken Breast', tags: ['protein'], baseGrams: 150, serving: '150g cooked', calories: 248, protein: 46.5, carbs: 0, fat: 5.4, fiber: 0, sugar: 0, saturatedFat: 1.5, sodium: 111, cholesterol: 128, potassium: 384 },
-      { name: 'Rolled Oats (Dry)', tags: ['breakfast'], baseGrams: 60, serving: '60g dry oats', calories: 233, protein: 8.1, carbs: 40.6, fat: 4.2, fiber: 6.0, sugar: 0.6, saturatedFat: 0.7, sodium: 3, cholesterol: 0, potassium: 216 },
-      { name: 'Greek Yogurt (Plain, Low-Fat)', tags: ['breakfast', 'protein', 'snacks'], baseGrams: 170, serving: '1 cup (170g)', calories: 124, protein: 17.0, carbs: 6.8, fat: 3.2, fiber: 0, sugar: 6.0, saturatedFat: 2.0, sodium: 61, cholesterol: 15, potassium: 240 },
-      { name: 'Whey Protein Isolate', tags: ['protein', 'snacks'], baseGrams: 32, serving: '1 scoop (32g)', calories: 125, protein: 24.5, carbs: 3.0, fat: 1.5, fiber: 0.5, sugar: 1.5, saturatedFat: 0.8, sodium: 130, cholesterol: 45, potassium: 160 },
-      { name: 'Tofu (Firm)', tags: ['protein'], baseGrams: 100, serving: '100g', calories: 144, protein: 17.3, carbs: 2.8, fat: 8.7, fiber: 2.3, sugar: 0.6, saturatedFat: 1.3, sodium: 14, cholesterol: 0, potassium: 237 },
-      { name: 'Banana (Medium)', tags: ['breakfast', 'snacks'], baseGrams: 118, serving: '1 banana (118g)', calories: 105, protein: 1.3, carbs: 27.0, fat: 0.4, fiber: 3.1, sugar: 14.4, saturatedFat: 0.1, sodium: 1, cholesterol: 0, potassium: 422 },
-      { name: 'Apple (Medium)', tags: ['snacks'], baseGrams: 182, serving: '1 apple (182g)', calories: 95, protein: 0.5, carbs: 25.1, fat: 0.3, fiber: 4.4, sugar: 18.9, saturatedFat: 0.1, sodium: 2, cholesterol: 0, potassium: 195 },
-      { name: 'Papaya (Fresh Cubed)', tags: ['indian', 'breakfast', 'snacks'], baseGrams: 150, serving: '1 bowl (150g)', calories: 65, protein: 0.7, carbs: 16.2, fat: 0.4, fiber: 2.6, sugar: 11.7, saturatedFat: 0.1, sodium: 12, cholesterol: 0, potassium: 273 },
-      { name: 'Guava / Amrood (Medium)', tags: ['indian', 'snacks'], baseGrams: 120, serving: '1 guava (120g)', calories: 82, protein: 3.1, carbs: 17.2, fat: 1.1, fiber: 6.5, sugar: 10.7, saturatedFat: 0.3, sodium: 2, cholesterol: 0, potassium: 500 },
-      { name: 'Roasted Almonds (Badam)', tags: ['indian', 'snacks'], baseGrams: 28, serving: '1 handful / 22 pcs (28g)', calories: 164, protein: 6.0, carbs: 6.1, fat: 14.2, fiber: 3.5, sugar: 1.2, saturatedFat: 1.1, sodium: 1, cholesterol: 0, potassium: 208 },
-      { name: 'Peanut Butter (Natural)', tags: ['breakfast', 'protein', 'snacks'], baseGrams: 32, serving: '2 tbsp (32g)', calories: 190, protein: 7.5, carbs: 6.5, fat: 16.0, fiber: 2.8, sugar: 2.5, saturatedFat: 3.0, sodium: 115, cholesterol: 0, potassium: 210 },
-      { name: 'Sweet Potato / Shakarkandi (Boiled)', tags: ['indian', 'snacks'], baseGrams: 150, serving: '1 medium (150g)', calories: 129, protein: 2.4, carbs: 30.2, fat: 0.2, fiber: 4.5, sugar: 6.3, saturatedFat: 0.1, sodium: 54, cholesterol: 0, potassium: 506 },
-      { name: 'Grilled Salmon Fillet', tags: ['protein'], baseGrams: 150, serving: '150g cooked', calories: 309, protein: 33.0, carbs: 0, fat: 18.5, fiber: 0, sugar: 0, saturatedFat: 3.8, sodium: 92, cholesterol: 95, potassium: 628 },
-      { name: 'Avocado Toast (Whole Grain)', tags: ['breakfast'], baseGrams: 125, serving: '1 slice + 1/2 avocado (125g)', calories: 260, protein: 6.5, carbs: 24.0, fat: 15.8, fiber: 8.2, sugar: 2.5, saturatedFat: 2.3, sodium: 210, cholesterol: 0, potassium: 490 },
-      { name: 'Extra Virgin Olive Oil', tags: [], baseGrams: 14, serving: '1 tbsp (14g)', calories: 119, protein: 0, carbs: 0, fat: 13.5, fiber: 0, sugar: 0, saturatedFat: 1.9, sodium: 0, cholesterol: 0, potassium: 0 }
-    ];
+    const RAW_FOOD_ITEMS = [["Chilli Potato (Half/Full Plate)","indian,fastfood,snacks",200,"1 plate (200g)",385,5.2,54.0,16.5,4.2,8.5,2.8,780,0,520],["Honey Chilli Potato","indian,fastfood,snacks",200,"1 plate (200g)",430,5.0,64.0,17.0,4.0,18.5,2.8,760,0,510],["Schezwan Chilli Potato","indian,fastfood,snacks",200,"1 plate (200g)",405,5.4,56.0,17.8,4.4,9.0,2.9,860,0,530],["Malai Chaap (Tandoori Cream Soya)","indian,fastfood,protein,dairy",200,"1 plate (200g)",445,22.5,18.0,31.5,3.8,4.2,13.5,680,48,360],["Tandoori Masala Soya Chaap","indian,fastfood,protein",200,"1 plate (200g)",315,24.0,20.5,15.2,4.5,3.5,3.2,690,8,390],["Afghani Soya Chaap","indian,fastfood,protein,dairy",200,"1 plate (200g)",430,22.0,17.5,30.2,3.6,3.8,12.2,660,44,355],["Achari Soya Chaap","indian,fastfood,protein",200,"1 plate (200g)",335,23.5,21.0,17.5,4.4,3.4,3.5,740,6,380],["Soya Chaap Gravy / Masala Curry","indian,protein",220,"1 bowl (220g)",350,22.5,22.0,19.0,4.6,4.5,4.8,710,12,410],["Soya Chaap Butter Masala","indian,fastfood,protein,dairy",220,"1 bowl (220g)",425,22.0,21.0,28.5,4.2,6.2,13.8,740,56,395],["Tawa Soya Chaap Masala","indian,fastfood,protein",220,"1 plate (220g)",365,23.5,22.0,20.5,4.6,4.5,5.4,720,16,410],["Chilli Soya Chaap (Indo-Chinese)","indian,fastfood,protein",200,"1 plate (200g)",345,22.0,26.0,17.2,4.4,6.5,3.2,790,0,390],["Malai Chaap Rumali Roll","indian,fastfood,protein",240,"1 roll (240g)",520,24.0,46.0,26.5,4.2,4.5,11.0,790,38,380],["Tandoori Chaap Roll","indian,fastfood,protein",240,"1 roll (240g)",435,25.0,48.0,16.0,4.8,4.0,3.4,760,8,405],["Afghani Chaap Rumali Roll","indian,fastfood,protein,dairy",255,"1 roll (255g)",605,27.2,51.5,32.0,5.1,4.6,12.5,825,44,420],["KFC Style Crispy Chaap","indian,fastfood,protein",180,"1 plate (180g)",415,19.5,34.0,22.0,4.0,2.8,4.8,720,0,340],["Lemon Soya Chaap","indian,fastfood,protein",200,"1 plate (200g)",320,23.0,19.5,16.5,4.2,3.2,3.4,670,8,380],["Garlic Soya Chaap","indian,fastfood,protein",200,"1 plate (200g)",340,23.0,20.5,18.2,4.2,3.2,4.5,710,12,390],["Peri Peri Soya Chaap","indian,fastfood,protein",200,"1 plate (200g)",330,23.5,21.0,16.8,4.4,3.5,3.4,760,6,385],["Plain Boiled Soya Chaap Stick (1 pc)","indian,protein",65,"1 stick (65g)",98,11.5,7.5,2.2,2.4,0.8,0.4,180,0,190],["Soya Chaap Biryani","indian,protein",260,"1 plate (260g)",410,21.5,52.0,12.5,5.2,3.2,3.0,640,8,395],["Chole Bhature (2 Bhature + Chole)","indian,fastfood,breakfast",320,"1 plate (320g)",620,16.5,78.0,26.5,9.5,6.0,7.2,980,0,480],["Bhatura (1 piece)","indian,fastfood",85,"1 bhatura (85g)",230,5.5,32.0,9.0,1.5,1.8,2.6,240,0,65],["Pav Bhaji (2 Pav + Bhaji)","indian,fastfood",300,"1 plate (300g)",540,11.5,74.0,21.5,7.2,8.5,9.5,920,32,510],["Cheese Pav Bhaji","indian,fastfood,dairy",330,"1 plate (330g)",665,17.5,75.0,33.0,7.2,8.8,16.8,1180,64,540],["Vada Pav (1 piece)","indian,fastfood,snacks",120,"1 vada pav (120g)",295,6.2,42.0,11.2,3.4,3.2,2.8,490,0,245],["Dabeli (Kutchi)","indian,fastfood,snacks",115,"1 dabeli (115g)",280,6.5,41.0,10.2,3.6,8.5,2.2,450,0,230],["Golgappa / Pani Puri (6 pieces)","indian,fastfood,snacks",150,"6 puris (150g)",210,4.8,34.0,6.2,3.5,5.0,1.5,540,0,210],["Sev Puri (6 pieces)","indian,fastfood,snacks",150,"1 plate (150g)",295,6.5,42.0,11.5,4.0,7.5,2.4,520,0,240],["Dahi Puri (6 pieces)","indian,fastfood,snacks,dairy",180,"1 plate (180g)",315,8.2,44.0,11.8,3.8,12.0,3.8,490,12,275],["Aloo Tikki Chaat (1 plate)","indian,fastfood,snacks",190,"1 plate (190g)",340,6.8,46.0,14.5,4.5,7.2,3.8,610,10,360],["Dahi Bhalla / Dahi Vada (2 pcs)","indian,fastfood,snacks,dairy",180,"2 pcs (180g)",275,9.2,35.0,10.8,3.2,11.5,3.6,470,15,280],["Raj Kachori (1 plate)","indian,fastfood,snacks",240,"1 plate (240g)",440,10.5,58.0,18.2,5.8,12.0,4.8,720,14,340],["Papdi Chaat","indian,fastfood,snacks",170,"1 plate (170g)",320,7.4,44.0,12.5,3.6,9.5,3.2,540,10,235],["Bhel Puri (1 plate)","indian,fastfood,snacks",130,"1 plate (130g)",235,5.5,38.0,6.8,4.0,6.5,1.2,490,0,220],["Jhalmuri (Kolkata Style)","indian,fastfood,snacks",100,"1 cone (100g)",215,5.8,34.0,6.2,3.4,2.5,0.9,410,0,185],["Matar Kulcha (2 Kulche + Matar)","indian,fastfood,breakfast",290,"1 plate (290g)",495,15.5,82.0,11.5,9.8,5.5,3.2,780,10,460],["Amritsari Kulcha with Chole","indian,fastfood,breakfast",320,"1 plate (320g)",590,15.0,76.0,25.0,8.2,5.0,9.5,890,26,440],["Ram Ladoo (5 pieces with Radish)","indian,fastfood,snacks",150,"5 pcs (150g)",295,9.5,34.0,13.5,4.2,2.2,2.6,420,0,280],["Khasta Kachori (1 piece)","indian,fastfood,snacks",80,"1 kachori (80g)",245,4.8,28.5,12.5,2.5,1.5,3.5,380,0,145],["Pyaaz Kachori (Jodhpur Style)","indian,fastfood,snacks",100,"1 kachori (100g)",310,5.8,36.0,16.0,3.0,2.8,4.2,460,0,190],["Samosa (1 medium)","indian,fastfood,snacks",95,"1 samosa (95g)",262,4.5,32.0,13.2,2.6,1.8,3.8,420,0,210],["Samosa Chaat (1 plate)","indian,fastfood,snacks",220,"1 plate (220g)",415,9.5,56.0,17.0,5.5,8.0,4.5,680,8,320],["Bread Pakora (1 piece)","indian,fastfood,snacks",110,"1 piece (110g)",295,6.4,36.0,14.0,2.8,2.4,3.2,460,0,210],["Paneer Pakora (4 pieces)","indian,fastfood,snacks,protein",120,"4 pieces (120g)",330,13.5,18.0,22.8,2.2,1.6,9.2,410,42,165],["Aloo / Onion Pakora (6 pieces)","indian,fastfood,snacks",100,"6 pieces (100g)",265,5.2,29.0,14.2,3.0,2.2,3.1,390,0,240],["Mirchi Vada (1 piece)","indian,fastfood,snacks",90,"1 piece (90g)",225,4.5,25.0,12.0,2.8,1.8,2.4,360,0,210],["Aloo Patties / Veg Puff","indian,fastfood,snacks",85,"1 puff (85g)",275,4.8,31.0,14.8,2.2,2.5,6.2,390,0,145],["Paneer Patties / Puff","indian,fastfood,snacks",95,"1 puff (95g)",315,8.2,30.0,18.2,2.0,2.4,8.4,410,18,130],["Veg Steamed Momos (6 pieces)","indian,fastfood,snacks",160,"6 momos (160g)",240,7.2,42.0,4.8,3.2,2.5,0.9,480,0,190],["Paneer Steamed Momos (6 pieces)","indian,fastfood,protein,snacks",170,"6 momos (170g)",295,13.5,38.0,9.8,2.4,2.2,4.5,510,24,185],["Chicken Steamed Momos (6 pieces)","indian,fastfood,protein,snacks",170,"6 momos (170g)",285,18.5,36.0,7.2,1.8,1.8,1.8,520,45,240],["Veg Fried Momos (6 pieces)","indian,fastfood,snacks",170,"6 fried momos (170g)",365,7.4,44.0,17.5,3.2,2.6,3.6,540,0,195],["Tandoori Momos (6 pieces)","indian,fastfood,snacks",190,"6 momos (190g)",385,11.5,44.0,18.0,3.2,3.5,5.2,640,16,220],["Kurkure Momos (6 pieces)","indian,fastfood,snacks",190,"6 momos (190g)",430,9.5,50.0,21.5,3.0,3.2,4.8,660,0,210],["Afghani Momos (6 creamy pcs)","indian,fastfood,dairy,snacks",200,"6 momos (200g)",445,12.5,44.0,24.5,3.0,4.0,10.5,680,36,235],["Cheese Corn Momos (6 pcs)","indian,fastfood,dairy,snacks",175,"6 momos (175g)",335,11.5,42.0,13.5,2.8,3.8,6.2,590,24,210],["Wheat Steamed Momos (Atta, 6 pcs)","indian,snacks",160,"6 atta momos (160g)",225,8.2,39.0,4.2,4.8,2.4,0.8,440,0,225],["Veg Chowmein / Hakka Noodles","indian,fastfood",220,"1 plate (220g)",380,9.0,56.0,13.5,4.2,4.0,2.4,890,0,230],["Egg Chowmein","indian,fastfood,protein",240,"1 plate (240g)",440,16.0,56.0,16.8,3.8,3.8,3.6,910,186,260],["Chicken Chowmein","indian,fastfood,protein",250,"1 plate (250g)",465,24.5,54.0,16.5,3.8,3.6,3.2,930,62,310],["Schezwan Noodles","indian,fastfood",220,"1 plate (220g)",405,8.8,58.0,15.2,4.2,4.5,2.6,980,0,240],["Chilli Garlic Noodles","indian,fastfood",220,"1 plate (220g)",395,9.2,58.0,14.2,4.2,4.2,2.5,940,0,235],["Singapuri Noodles (Veg)","indian,fastfood",230,"1 plate (230g)",415,9.5,60.0,15.2,4.5,4.8,2.6,960,0,245],["Veg Manchurian (Dry/Gravy)","indian,fastfood",200,"1 bowl (200g)",325,6.5,38.0,16.5,4.0,6.5,3.2,860,0,270],["Gobi Manchurian","indian,fastfood",200,"1 bowl (200g)",340,6.8,41.0,16.8,4.6,7.2,3.0,840,0,310],["Chilli Paneer (Dry/Gravy)","indian,fastfood,protein",200,"1 bowl (200g)",390,19.0,22.0,25.0,2.8,5.5,10.2,780,52,240],["Chilli Chicken (Indo-Chinese)","indian,fastfood,protein",200,"1 bowl (200g)",365,28.5,18.0,19.5,2.0,5.2,4.2,840,82,310],["Chilli Mushroom","indian,fastfood",180,"1 bowl (180g)",245,6.2,24.0,13.8,3.2,5.0,2.2,740,0,360],["Crispy Chilli Baby Corn","indian,fastfood,snacks",180,"1 plate (180g)",315,5.5,40.0,14.8,4.0,7.5,2.4,720,0,280],["Crispy Corn (Salt & Pepper)","indian,fastfood,snacks",150,"1 bowl (150g)",295,5.8,40.0,12.8,3.8,4.5,2.0,520,0,245],["Veg Fried Rice","indian,fastfood",220,"1 plate (220g)",360,7.5,58.0,11.0,3.2,2.8,1.9,790,0,195],["Egg Fried Rice","indian,fastfood,protein",240,"1 plate (240g)",415,14.5,58.0,14.0,3.0,2.8,3.1,810,186,225],["Chicken Fried Rice","indian,fastfood,protein",250,"1 plate (250g)",445,23.0,56.0,14.2,2.8,2.6,2.8,840,62,285],["Paneer Fried Rice","indian,fastfood,protein",250,"1 plate (250g)",455,16.5,56.0,18.2,3.2,3.2,7.2,840,36,250],["Chilli Garlic Fried Rice","indian,fastfood",220,"1 plate (220g)",375,7.6,59.0,12.0,3.4,3.0,2.1,860,0,210],["Triple Schezwan Fried Rice","indian,fastfood",320,"1 plate (320g)",585,13.5,86.0,20.5,5.8,6.5,3.8,1350,0,360],["Veg Spring Roll (2 pieces)","indian,fastfood,snacks",130,"2 rolls (130g)",310,6.0,39.0,14.5,3.0,3.2,2.8,510,0,170],["Paneer Kathi Roll / Wrap","indian,fastfood,protein",210,"1 roll (210g)",420,17.5,46.0,18.5,4.2,3.5,7.4,640,38,245],["Double Egg Roll (Kolkata Style)","indian,fastfood,protein",200,"1 roll (200g)",410,16.5,44.0,18.8,2.8,3.0,4.5,610,372,215],["Single Egg Roll","indian,fastfood,protein",175,"1 roll (175g)",335,11.5,43.0,13.0,2.8,2.8,3.0,540,186,165],["Chicken Tikka Roll","indian,fastfood,protein",220,"1 roll (220g)",430,27.5,44.0,15.8,3.4,3.2,3.8,690,76,320],["Chicken Egg Roll","indian,fastfood,protein",235,"1 roll (235g)",485,29.5,45.0,20.5,3.0,3.2,5.0,740,245,350],["Chicken Shawarma Roll","fastfood,protein",230,"1 roll (230g)",445,28.0,42.0,18.5,3.2,3.5,4.2,780,74,340],["Paneer Shawarma Roll","indian,fastfood,protein",230,"1 roll (230g)",465,19.0,44.0,23.5,3.8,4.0,9.8,740,44,280],["Falafel Shawarma / Wrap","fastfood",220,"1 wrap (220g)",415,12.5,54.0,16.8,7.2,4.0,2.6,680,0,340],["Maggi 2-Min Masala Noodles (Cooked)","indian,fastfood,snacks",70,"1 pack (70g dry)",299,5.6,44.5,11.0,2.5,1.5,5.2,860,0,126],["Cheese Maggi (1 pack + Cheese)","indian,fastfood,snacks,dairy",95,"1 bowl (95g)",385,10.2,45.5,18.2,2.5,2.0,9.2,1120,18,155],["Egg Maggi (1 pack + 1 Egg)","indian,fastfood,protein,snacks",120,"1 bowl (120g)",375,12.0,45.0,16.2,2.5,1.8,6.8,930,186,190],["Atta Maggi (Whole Wheat)","indian,fastfood,snacks",72,"1 pack (72g dry)",295,6.8,46.0,9.2,4.6,2.2,4.2,820,0,185],["Yippee Magic Masala Noodles","indian,fastfood,snacks",70,"1 pack (70g dry)",315,6.2,47.0,11.2,2.4,2.0,5.0,880,0,130],["Buldak Spicy Korean Ramen","fastfood",140,"1 pack (140g dry)",530,12.0,85.0,16.0,4.0,7.0,8.0,1280,0,220],["Shin Ramyun Korean Noodles","fastfood",120,"1 pack (120g dry)",500,10.0,79.0,16.0,3.5,4.0,8.0,1890,0,240],["Veg Burger (Aloo Tikki)","fastfood",160,"1 burger (160g)",365,8.5,48.0,15.5,3.5,6.5,4.2,690,8,260],["McAloo Tikki / Crispy Veg Burger","fastfood",145,"1 burger (145g)",340,8.0,47.0,13.5,3.4,6.8,3.8,660,6,240],["Paneer Burger (McSpicy Style)","fastfood,protein",195,"1 burger (195g)",520,18.5,48.0,28.0,3.2,7.0,10.5,890,38,260],["Chicken Burger","fastfood,protein",175,"1 burger (175g)",420,21.0,42.0,18.5,2.5,6.0,4.8,780,58,310],["Double Cheese Burger","fastfood,protein,dairy",215,"1 burger (215g)",540,28.0,38.0,30.5,2.2,7.5,13.5,1050,95,320],["Cheese Margherita Pizza (1 slice)","fastfood,dairy",105,"1 medium slice (105g)",265,11.0,33.0,9.8,2.2,3.6,4.6,560,20,165],["Farmhouse / Veg Loaded Pizza (1 slice)","fastfood,dairy",120,"1 slice (120g)",285,11.5,35.0,11.0,2.8,4.0,4.8,610,20,210],["Paneer Makhani Pizza (1 slice)","fastfood,dairy,protein",125,"1 slice (125g)",310,13.5,34.0,13.2,2.4,4.2,6.2,640,28,195],["Pepperoni / Chicken Pizza (1 slice)","fastfood,protein",120,"1 slice (120g)",315,14.5,33.0,13.8,2.0,3.5,5.6,690,34,210],["Cheese Burst Pizza (1 slice)","fastfood,dairy",130,"1 slice (130g)",355,14.0,34.0,18.2,2.0,3.8,9.5,720,34,185],["Tandoori Chicken Pizza (1 slice)","indian,fastfood,protein,dairy",125,"1 slice (125g)",315,16.5,33.5,12.8,2.2,3.8,5.4,670,38,230],["Garlic Breadsticks (2 pieces)","fastfood",75,"2 sticks (75g)",235,6.0,34.0,8.5,1.8,2.5,3.6,410,10,85],["Stuffed Garlic Bread (2 pieces)","fastfood,dairy",105,"2 pieces (105g)",320,10.5,38.0,14.0,2.2,3.2,6.8,540,24,125],["White Sauce Pasta (Alfredo)","fastfood,dairy",240,"1 bowl (240g)",465,14.5,54.0,21.5,3.2,5.0,11.8,680,56,240],["Red Sauce Pasta (Arrabbiata)","fastfood",240,"1 bowl (240g)",340,10.5,58.0,7.5,4.8,7.5,1.8,620,4,390],["Pink Sauce Pasta","fastfood,dairy",240,"1 bowl (240g)",410,12.5,56.0,15.2,4.0,6.5,7.2,650,32,320],["Mac and Cheese","fastfood,dairy",220,"1 bowl (220g)",450,17.0,48.0,21.0,2.2,5.5,11.5,780,54,210],["French Fries (Medium)","fastfood,snacks",115,"1 medium pack (115g)",340,4.0,44.0,16.5,3.8,0.4,2.6,290,0,610],["Peri Peri Fries (Medium)","fastfood,snacks",120,"1 medium pack (120g)",355,4.2,46.0,17.0,4.0,1.2,2.6,480,0,615],["Loaded Cheese Fries","fastfood,dairy,snacks",185,"1 plate (185g)",510,12.5,50.0,29.0,4.2,2.5,10.2,820,36,650],["Potato Wedges (Seasoned)","fastfood,snacks",140,"1 serving (140g)",310,4.8,45.0,12.5,4.2,1.5,2.0,440,0,580],["Cheese Nachos with Salsa","fastfood,snacks,dairy",120,"1 plate (120g)",385,9.5,44.0,19.5,4.5,3.8,7.2,680,22,280],["Grilled Veg Cheese Sandwich","fastfood,breakfast,dairy",165,"1 sandwich (165g)",345,12.0,41.0,14.8,4.0,4.5,6.8,620,28,230],["Bombay Masala Toast Sandwich","indian,fastfood,breakfast",170,"1 sandwich (170g)",320,8.2,48.0,10.8,4.6,4.2,3.8,560,12,310],["Paneer Tikka Sandwich","indian,fastfood,protein",185,"1 sandwich (185g)",385,17.5,40.0,17.2,4.0,4.2,7.8,640,38,240],["Chicken Club Sandwich","fastfood,protein",210,"1 sandwich (210g)",445,26.0,42.0,19.0,3.4,5.2,5.2,820,74,340],["Subway Veg Delite 6-inch","fastfood",180,"6-inch sub (180g)",275,9.5,46.0,5.5,5.2,6.0,1.2,540,0,310],["Subway Chicken Teriyaki 6-inch","fastfood,protein",240,"6-inch sub (240g)",385,26.0,56.0,6.2,5.0,14.0,1.5,890,50,410],["KFC Fried Chicken (1 Hot & Crispy)","fastfood,protein",130,"1 piece (130g)",345,24.0,14.0,21.5,0.8,0.5,4.8,720,85,260],["Chicken Nuggets (6 pieces)","fastfood,protein,snacks",100,"6 pieces (100g)",285,15.5,17.5,17.0,1.0,0.6,3.2,560,45,210],["Chicken Popcorn (Regular)","fastfood,protein,snacks",90,"1 box (90g)",295,16.0,18.5,17.5,1.0,0.8,3.4,620,48,200],["Chicken Wings (4 pieces)","fastfood,protein,snacks",140,"4 wings (140g)",360,26.0,8.0,25.0,0.5,2.0,6.8,690,105,240],["Chicken Lollipop (4 pieces)","indian,fastfood,protein",180,"4 pieces (180g)",410,25.0,22.0,24.5,1.2,4.5,5.4,780,96,280],["Chicken 65 (6 pieces)","indian,fastfood,protein",160,"6 pieces (160g)",340,26.0,14.0,20.0,1.2,1.8,4.2,680,92,295],["Paneer 65","indian,fastfood,protein",160,"1 plate (160g)",365,18.5,15.0,25.5,1.8,2.2,10.8,620,52,210],["Gobi 65","indian,fastfood,snacks",160,"1 plate (160g)",295,6.0,32.0,16.0,4.2,3.2,3.0,590,0,310],["Hot Dog (Chicken/Veg)","fastfood",120,"1 hot dog (120g)",310,11.5,29.0,16.5,1.8,4.5,5.4,740,35,180],["Veg Taco (1 shell)","fastfood",110,"1 taco (110g)",225,7.2,26.0,10.5,4.8,2.5,3.6,420,12,260],["Chicken Burrito Bowl","fastfood,protein",350,"1 bowl (350g)",540,36.0,58.0,18.0,10.5,4.5,5.2,860,85,680],["Manchow Soup (Veg)","indian,fastfood",240,"1 bowl (240ml)",135,3.5,18.0,5.5,2.4,3.2,0.9,690,0,195],["Hot & Sour Soup","indian,fastfood",240,"1 bowl (240ml)",115,4.0,16.0,3.8,2.2,3.0,0.6,720,0,185],["Tomato Soup (Creamy)","indian,snacks",240,"1 bowl (240ml)",145,3.2,20.0,6.0,2.6,9.5,2.8,540,12,390],["Sweet Corn Veg Soup","indian,snacks",240,"1 bowl (240ml)",130,3.8,22.0,3.2,2.2,6.0,0.8,590,0,210],["Whole Wheat Roti / Phulka (1 med)","indian",35,"1 roti (35g)",104,3.2,20.6,1.1,2.7,0.5,0.2,120,0,92],["Ghee Roti / Chapati (1 medium)","indian",40,"1 roti + ghee (40g)",149,3.2,20.6,6.1,2.7,0.5,3.3,120,13,92],["Multigrain Roti (1 medium)","indian",40,"1 roti (40g)",115,4.0,21.5,1.5,3.8,0.5,0.2,115,0,125],["Missi Roti (Besan + Atta)","indian,protein",50,"1 roti (50g)",152,5.8,24.0,3.6,4.2,1.0,0.6,195,0,185],["Tandoori Roti (Whole Wheat)","indian",50,"1 roti (50g)",145,4.5,28.5,1.4,3.6,0.6,0.3,155,0,125],["Butter Tandoori Roti","indian",55,"1 roti (55g)",188,4.5,28.5,6.2,3.6,0.6,3.4,205,14,125],["Rumali Roti (1 thin)","indian",55,"1 roti (55g)",175,5.2,34.0,1.8,1.5,0.8,0.3,165,0,65],["Plain Naan (1 piece)","indian",90,"1 naan (90g)",250,7.8,46.0,3.6,2.0,3.5,1.0,380,4,110],["Butter Naan (1 piece)","indian,fastfood",95,"1 naan (95g)",285,7.8,46.0,7.6,2.2,3.5,3.8,420,16,110],["Garlic Butter Naan","indian,fastfood",100,"1 naan (100g)",298,8.0,47.5,8.4,2.4,3.6,4.0,445,16,130],["Laccha Paratha (1 layered)","indian",80,"1 paratha (80g)",265,6.0,36.0,10.8,3.2,1.2,4.2,240,12,125],["Plain Tawa Paratha","indian,breakfast",60,"1 paratha (60g)",195,4.5,28.5,7.2,3.4,0.8,2.1,185,0,120],["Aloo Paratha (1 medium)","indian,breakfast",110,"1 paratha (110g)",290,6.2,43.0,10.5,4.5,1.8,3.2,390,8,295],["Paneer Paratha (1 medium)","indian,breakfast,protein",120,"1 paratha (120g)",335,12.8,36.0,15.2,4.0,1.9,6.8,410,28,190],["Gobhi Paratha (1 medium)","indian,breakfast",110,"1 paratha (110g)",260,6.0,38.5,9.2,4.8,2.0,2.8,370,6,240],["Mooli Paratha (Radish)","indian,breakfast",110,"1 paratha (110g)",245,5.6,37.5,8.2,4.6,2.4,2.4,360,6,230],["Methi Paratha (Fenugreek)","indian,breakfast",85,"1 paratha (85g)",225,6.0,33.0,7.6,4.5,1.2,2.0,290,4,210],["Onion / Pyaaz Paratha","indian,breakfast",105,"1 paratha (105g)",275,6.0,40.0,10.0,4.2,2.8,2.8,350,6,195],["Sattu Paratha (High Protein)","indian,breakfast,protein",115,"1 paratha (115g)",295,11.2,42.0,9.0,6.4,1.5,2.2,360,4,320],["Egg Paratha / Mughlai Paratha","indian,breakfast,protein",140,"1 paratha (140g)",350,14.0,36.0,16.5,3.2,1.6,4.5,410,190,210],["Thepla (Gujarati Methi, 2 pcs)","indian,breakfast,snacks",80,"2 theplas (80g)",245,6.5,35.0,8.8,4.8,2.2,1.8,340,0,220],["Malabar Parotta (1 piece)","indian",85,"1 parotta (85g)",275,5.8,40.0,10.2,1.6,1.8,3.5,260,0,80],["Bajra Roti (Pearl Millet)","indian",45,"1 roti (45g)",118,3.6,22.5,1.7,3.8,0.4,0.3,95,0,130],["Jowar Roti (Sorghum)","indian",45,"1 roti (45g)",112,3.3,23.0,1.0,3.5,0.4,0.2,90,0,125],["Ragi Roti / Nachni Bhakri","indian",45,"1 roti (45g)",114,2.8,23.5,0.9,4.0,0.4,0.2,85,0,155],["Makki ki Roti (Cornmeal)","indian",55,"1 roti (55g)",145,3.4,28.0,2.4,3.4,0.8,0.5,105,0,135],["Poori (2 pieces)","indian,breakfast",60,"2 pooris (60g)",225,4.5,28.0,10.8,2.5,0.6,2.2,140,0,95],["Bedmi Poori (2 pieces)","indian,breakfast",85,"2 pooris (85g)",295,7.8,36.0,13.5,4.2,0.9,2.8,260,0,185],["Litti Chokha (2 Littis + Chokha)","indian",260,"1 plate (260g)",465,14.5,64.0,16.5,9.2,4.0,6.5,540,24,520],["Dal Baati Churma (2 Baati + Dal)","indian",320,"1 plate (320g)",650,16.0,84.0,27.5,9.8,12.0,14.5,620,48,490],["Cooked Basmati / White Rice","indian",158,"1 cup cooked (158g)",205,4.3,44.5,0.4,0.6,0.1,0.1,2,0,55],["Brown Rice (Cooked)","indian",160,"1 cup (160g)",196,4.5,41.0,1.6,3.0,0.4,0.3,4,0,140],["Jeera Rice (Cooked)","indian",165,"1 cup (165g)",245,4.4,44.8,5.2,0.9,0.2,2.5,260,10,68],["Moong Dal Khichdi","indian",220,"1 bowl (220g)",265,9.6,44.0,5.4,5.2,1.4,2.4,410,8,265],["Sabudana Khichdi","indian,breakfast",180,"1 bowl (180g)",335,5.2,56.0,10.5,2.4,2.5,1.8,360,0,210],["Veg Pulao","indian",200,"1 bowl (200g)",285,6.0,49.0,7.2,3.6,2.4,2.2,450,6,215],["Matar Pulao (Peas Rice)","indian",200,"1 bowl (200g)",275,6.8,48.0,6.2,3.8,2.6,2.0,410,6,185],["Tawa Pulao (Mumbai Style)","indian,fastfood",230,"1 plate (230g)",380,8.2,58.0,12.8,4.8,4.5,4.8,690,16,310],["Curd Rice (South Indian)","indian,dairy",220,"1 bowl (220g)",245,7.2,39.0,6.4,1.0,5.2,3.1,390,14,240],["Lemon Rice (Chitranna)","indian",200,"1 bowl (200g)",290,6.2,48.0,8.5,2.4,1.2,1.4,440,0,165],["Tamarind Rice (Puliyogare)","indian",200,"1 bowl (200g)",315,6.4,51.0,9.5,2.8,4.2,1.6,480,0,195],["Tomato Rice","indian",200,"1 bowl (200g)",270,5.4,46.5,6.8,2.6,3.5,1.2,430,0,230],["Bisi Bele Bath","indian",240,"1 bowl (240g)",320,9.8,52.0,8.2,6.2,3.5,2.6,540,8,340],["Ven Pongal (Ghee Pongal)","indian,breakfast",200,"1 bowl (200g)",315,8.8,44.0,11.2,4.2,1.2,5.6,410,22,220],["Chicken Biryani (Hyderabadi)","indian,protein",250,"1 plate (250g)",420,24.5,48.0,14.2,2.8,2.5,4.2,680,78,340],["Mutton Biryani","indian,protein",250,"1 plate (250g)",485,24.0,47.0,22.0,2.6,2.4,8.5,710,88,355],["Egg Biryani (2 Eggs)","indian,protein",260,"1 plate (260g)",415,17.5,50.0,16.0,3.0,2.6,4.4,650,372,270],["Veg Biryani","indian",240,"1 plate (240g)",340,7.8,54.0,10.5,4.6,3.1,3.1,610,6,280],["Paneer Biryani","indian,protein",250,"1 plate (250g)",430,16.5,50.0,18.2,3.8,3.2,8.2,650,42,275],["Soya Chunks Biryani","indian,protein",250,"1 plate (250g)",375,22.0,52.0,8.8,6.2,3.0,2.2,610,4,390],["Rajma Chawal (1 full plate)","indian,protein",340,"1 plate (340g)",430,15.2,76.0,6.8,9.8,3.4,1.5,490,0,560],["Chole Chawal (1 full plate)","indian,protein",340,"1 plate (340g)",455,15.5,79.0,8.2,9.4,4.0,1.7,530,0,490],["Kadhi Chawal (1 full plate)","indian",340,"1 plate (340g)",425,11.4,64.0,13.2,3.6,3.6,3.5,495,10,305],["Dal Chawal (1 full plate)","indian,protein",340,"1 plate (340g)",405,15.0,71.0,6.8,8.2,2.5,1.7,425,0,445],["Dal Tadka / Arhar Dal (Toor)","indian,protein",200,"1 bowl (200g)",215,11.2,28.4,6.5,7.8,2.4,1.6,420,0,390],["Moong Dal (Plain Yellow)","indian,protein",200,"1 bowl (200g)",175,11.8,25.5,2.8,7.2,1.8,0.8,340,0,360],["Green Moong Sabut Dal","indian,protein",200,"1 bowl (200g)",195,13.0,29.0,3.2,9.0,2.0,0.7,350,0,420],["Masoor Dal (Red Lentils)","indian,protein",200,"1 bowl (200g)",190,12.2,27.5,3.5,7.6,1.8,0.8,360,0,380],["Chana Dal (Bengal Gram)","indian,protein",200,"1 bowl (200g)",230,12.5,31.5,6.0,8.8,2.4,1.2,390,0,410],["Urad Dal (Kali / Dhuli)","indian,protein",200,"1 bowl (200g)",225,12.8,30.0,5.8,8.4,1.8,1.4,380,0,430],["Panchmel / Mix Dal","indian,protein",200,"1 bowl (200g)",210,11.8,28.5,5.5,8.2,2.0,1.4,400,0,405],["Dal Palak (Spinach Lentils)","indian,protein",200,"1 bowl (200g)",185,11.0,24.5,4.8,8.0,2.0,1.0,370,0,490],["Dal Makhani","indian,protein,dairy",200,"1 bowl (200g)",310,12.0,32.0,14.8,7.5,3.6,7.4,560,28,420],["Rajma Masala (Kidney Beans)","indian,protein",200,"1 bowl (200g)",245,11.5,36.0,6.2,9.4,3.2,1.4,480,0,510],["Chole / Chana Masala","indian,protein",200,"1 bowl (200g)",270,11.8,38.5,7.8,9.0,4.0,1.6,520,0,440],["Pindi Chole","indian,protein",200,"1 bowl (200g)",285,12.0,39.0,9.0,9.2,3.8,1.8,540,0,455],["Lobia / Black-Eyed Peas Curry","indian,protein",200,"1 bowl (200g)",215,11.2,31.0,5.2,8.4,2.8,1.0,410,0,460],["Kala Chana Curry / Dry","indian,protein",200,"1 bowl (200g)",250,12.4,36.5,6.2,9.8,4.2,1.1,430,0,470],["Kala Chana (Plain Boiled)","indian,protein,snacks",100,"1 bowl (100g)",164,8.9,27.4,2.6,7.6,4.8,0.3,18,0,291],["Sambar (South Indian)","indian",200,"1 bowl (200g)",138,6.2,20.4,3.6,5.2,3.1,0.6,430,0,310],["Rasam (Tomato Pepper)","indian",200,"1 bowl (200ml)",58,1.8,9.5,1.5,1.4,2.5,0.3,390,0,210],["Kadhi Pakora","indian,dairy",200,"1 bowl (200g)",235,7.5,22.0,12.8,3.1,3.5,3.4,490,10,250],["Soya Chunks (Boiled / Nutrela)","indian,protein",150,"50g dry / 150g boiled",173,26.0,16.5,0.3,6.5,2.0,0.1,15,0,450],["Soya Keema / Bhurji","indian,protein",180,"1 bowl (180g)",255,26.5,19.5,8.0,7.2,3.2,1.2,460,0,520],["Soya Chunks Curry (Aloo Soya)","indian,protein",220,"1 bowl (220g)",265,21.0,26.0,8.8,6.8,3.5,1.4,480,0,540],["Paneer Bhurji (Home-style)","indian,protein,dairy",150,"1 bowl (150g)",315,19.5,7.5,23.0,1.8,3.4,12.2,410,64,220],["Palak Paneer","indian,protein,dairy",200,"1 bowl (200g)",285,15.2,10.5,20.5,4.2,3.0,10.4,460,48,480],["Matar Paneer","indian,protein,dairy",200,"1 bowl (200g)",295,14.5,16.5,19.0,4.0,4.5,9.2,480,45,310],["Kadai Paneer","indian,protein,dairy",200,"1 bowl (200g)",335,15.5,13.0,24.5,3.2,4.2,11.5,540,52,290],["Shahi Paneer","indian,protein,dairy",200,"1 bowl (200g)",375,14.5,16.0,28.5,2.2,7.5,14.2,560,68,270],["Paneer Butter Masala","indian,protein,dairy",200,"1 bowl (200g)",385,14.8,15.5,29.5,2.4,6.8,15.0,590,72,285],["Paneer Lababdar","indian,protein,dairy",200,"1 bowl (200g)",365,15.2,15.0,27.5,2.6,6.0,13.5,570,62,290],["Paneer Tikka (Grilled, 6 pcs)","indian,protein,dairy",180,"6 pieces (180g)",340,23.5,9.5,23.0,2.2,3.2,11.8,520,68,290],["Malai Kofta (2 Koftas + Gravy)","indian,dairy",220,"1 bowl (220g)",415,10.5,28.0,29.5,3.4,7.5,13.8,590,52,320],["Bhindi Masala (Okra Dry)","indian",150,"1 bowl (150g)",148,3.2,15.5,8.5,4.8,3.2,1.2,340,0,365],["Aloo Gobhi (Dry Sabzi)","indian",150,"1 bowl (150g)",172,3.6,22.0,7.8,4.2,2.8,1.1,360,0,410],["Aloo Matar (Potato Peas Gravy)","indian",200,"1 bowl (200g)",198,5.2,27.5,7.6,5.0,4.2,1.2,410,0,440],["Jeera Aloo (Dry Potato)","indian",150,"1 bowl (150g)",195,3.2,28.0,7.8,3.4,1.8,1.1,350,0,520],["Aloo Palak (Spinach Potato)","indian",180,"1 bowl (180g)",165,4.2,21.0,7.2,4.8,2.0,1.0,360,0,590],["Aloo Methi","indian",150,"1 bowl (150g)",178,4.0,23.0,7.8,4.6,1.8,1.1,340,0,460],["Aloo Shimla Mirch (Capsicum)","indian",150,"1 bowl (150g)",162,3.0,21.5,7.2,3.6,3.2,1.0,330,0,390],["Aloo Baingan","indian",160,"1 bowl (160g)",168,3.0,21.0,8.0,4.8,3.6,1.1,350,0,420],["Aloo Tamatar Rasedar","indian",200,"1 bowl (200g)",175,3.2,25.0,7.0,3.5,4.2,1.0,410,0,480],["Dum Aloo (Kashmiri/Punjabi)","indian",200,"1 bowl (200g)",285,5.0,32.0,15.5,4.2,5.5,3.8,520,12,490],["Lauki / Ghiya Sabzi","indian",180,"1 bowl (180g)",105,2.0,11.2,5.8,2.8,3.4,0.9,310,0,270],["Lauki Kofta Curry","indian",200,"1 bowl (200g)",245,5.5,22.0,15.0,4.0,4.2,2.6,460,0,340],["Tori / Turai (Ridge Gourd Sabzi)","indian",180,"1 bowl (180g)",110,2.2,12.0,6.0,3.2,3.6,0.9,310,0,260],["Tinda Masala","indian",180,"1 bowl (180g)",118,2.4,13.0,6.2,3.0,3.4,0.9,320,0,240],["Karela Sabzi (Bitter Gourd)","indian",140,"1 bowl (140g)",142,3.0,14.0,8.4,4.5,2.8,1.2,330,0,380],["Baingan Bharta","indian",160,"1 bowl (160g)",152,2.8,14.5,9.2,5.0,4.6,1.3,350,0,355],["Mix Veg Sabzi (Home-style)","indian",160,"1 bowl (160g)",168,4.5,19.0,8.2,5.4,4.2,1.2,370,0,380],["Kaddu / Sitaphal (Pumpkin Sabzi)","indian",170,"1 bowl (170g)",135,2.2,18.5,5.8,3.0,7.2,0.9,310,0,390],["Arbi Masala (Colocasia Dry)","indian",150,"1 bowl (150g)",215,3.2,32.0,8.2,5.2,1.8,1.2,360,0,620],["Kathal / Jackfruit Sabzi","indian",180,"1 bowl (180g)",230,4.2,29.0,10.8,4.8,5.5,1.6,420,0,490],["Cabbage Matar (Patta Gobhi)","indian",160,"1 bowl (160g)",132,3.8,15.5,6.2,4.6,4.0,0.9,320,0,290],["Beans Aloo Sabzi","indian",160,"1 bowl (160g)",155,3.4,19.5,7.0,4.8,3.0,1.0,330,0,370],["Gajar Matar (Carrot Peas)","indian",160,"1 bowl (160g)",148,4.2,18.5,6.4,5.2,6.2,0.9,320,0,360],["Matar Mushroom Curry","indian,protein",200,"1 bowl (200g)",210,7.2,16.5,13.0,4.2,4.5,2.8,450,8,420],["Sarson ka Saag","indian",200,"1 bowl (200g)",185,5.2,16.0,11.2,5.8,2.4,5.2,380,20,480],["Gatte ki Sabzi (Rajasthani)","indian",200,"1 bowl (200g)",285,9.8,26.0,15.8,4.8,3.2,3.5,520,10,340],["Home-Style Chicken Curry","indian,protein",220,"1 bowl (220g)",310,31.0,8.5,16.5,2.2,3.0,3.8,540,96,410],["Butter Chicken (Murgh Makhani)","indian,fastfood,protein,dairy",220,"1 bowl (220g)",410,28.5,14.0,26.5,2.2,6.5,12.5,690,112,390],["Kadai Chicken","indian,protein",220,"1 bowl (220g)",340,30.0,10.5,19.5,2.5,3.8,4.8,610,98,420],["Chicken Tikka Masala","indian,protein,dairy",220,"1 bowl (220g)",375,29.0,13.5,22.8,2.4,5.2,8.8,660,102,405],["Tandoori Chicken (1 Quarter / Leg)","indian,protein",160,"1 piece (160g)",265,34.0,4.5,12.0,0.5,1.5,3.4,480,118,380],["Chicken Tikka (Boneless, 6 pcs)","indian,protein",160,"6 pieces (160g)",255,36.0,5.0,9.8,0.8,1.8,2.8,490,108,395],["Chicken Malai Tikka (6 pcs)","indian,protein,dairy",170,"6 pieces (170g)",335,32.0,6.5,20.0,0.6,2.2,9.2,510,125,365],["Chicken Seekh Kebab (2 pcs)","indian,protein,snacks",130,"2 kebabs (130g)",265,24.5,6.0,15.8,1.0,1.5,4.4,520,82,290],["Chicken Keema Matar","indian,protein",200,"1 bowl (200g)",320,29.5,12.0,17.2,3.2,3.4,4.2,560,94,410],["Chicken Korma","indian,protein,dairy",220,"1 bowl (220g)",395,27.0,13.0,26.5,2.0,4.5,9.5,620,106,380],["Afghani Chicken (Creamy Grilled)","indian,protein,dairy",200,"1 plate (200g)",395,31.5,7.5,26.5,1.0,2.8,11.5,560,128,390],["Mutton Rogan Josh / Curry","indian,protein",220,"1 bowl (220g)",395,28.0,9.0,27.5,2.0,2.8,10.8,590,102,410],["Mutton Keema","indian,protein",200,"1 bowl (200g)",380,27.5,8.5,26.0,2.2,2.5,10.2,570,98,390],["Fish Curry (Home-style)","indian,protein",220,"1 bowl (220g)",275,26.5,8.5,14.8,2.0,2.6,3.2,490,78,460],["Masala Fish Fry (1 fillet)","indian,protein",140,"1 piece (140g)",285,26.0,9.5,15.8,1.0,0.8,2.8,420,76,410],["Prawn Masala Curry","indian,protein",200,"1 bowl (200g)",245,25.0,9.0,12.0,2.0,2.8,2.4,580,165,340],["Egg Bhurji (2 Eggs Indian Style)","indian,breakfast,protein",140,"2 eggs (140g)",225,13.8,5.2,16.5,1.4,2.5,4.4,340,372,210],["Egg Curry (2 Boiled Eggs)","indian,protein",220,"2 eggs + gravy (220g)",285,14.5,10.2,20.5,2.4,3.8,4.8,490,373,290],["Masala Omelette (2 Eggs)","indian,breakfast,protein",125,"2 eggs (125g)",210,13.4,3.6,15.6,0.9,1.8,4.2,295,372,185],["Egg White Omelette (4 Whites)","breakfast,protein",140,"4 whites (140g)",95,14.8,2.2,2.8,0.6,1.0,0.6,280,0,240],["Boiled Eggs (2 Large)","breakfast,protein",100,"2 eggs (100g)",155,12.6,1.1,10.6,0,1.1,3.3,124,373,126],["Boiled Egg Whites (4 Large)","breakfast,protein",132,"4 whites (132g)",68,14.4,1.0,0.2,0,0.9,0,220,0,215],["Poha (Kanda Batata Poha)","indian,breakfast",180,"1 bowl (180g)",250,5.5,44.0,6.0,3.2,2.8,0.9,380,0,180],["Indori Poha with Sev","indian,breakfast",200,"1 plate (200g)",315,6.8,50.0,9.8,3.8,5.2,2.2,460,0,210],["Suji Upma (Semolina)","indian,breakfast",180,"1 bowl (180g)",240,5.8,39.5,6.8,2.8,2.0,1.1,390,0,160],["Vermicelli / Seviyan Upma","indian,breakfast",180,"1 bowl (180g)",248,6.2,41.0,6.6,2.6,2.2,1.0,380,0,155],["Oats Upma (Vegetable)","indian,breakfast",200,"1 bowl (200g)",225,7.8,36.0,5.8,5.8,2.4,0.9,340,0,240],["Besan Chilla (2 medium)","indian,breakfast,protein",110,"2 chillas (110g)",235,11.4,29.0,8.2,6.2,3.0,1.1,330,0,395],["Paneer Stuffed Besan Chilla","indian,breakfast,protein",150,"1 large chilla (150g)",285,16.5,24.0,13.8,4.8,2.6,5.2,360,28,310],["Moong Dal Chilla (2 medium)","indian,breakfast,protein",120,"2 chillas (120g)",218,13.2,28.0,5.8,6.8,2.2,0.9,310,0,410],["Moonglet (Delhi Street Fluffy)","indian,fastfood,breakfast,protein",180,"1 moonglet (180g)",315,14.5,36.0,12.5,6.8,2.8,5.4,480,20,420],["Oats Chilla (2 medium)","indian,breakfast",120,"2 chillas (120g)",210,7.5,31.0,6.2,5.2,1.8,0.9,290,0,220],["Daliya / Broken Wheat Porridge","indian,breakfast,dairy",220,"1 bowl (220g)",215,7.4,38.5,3.6,6.2,4.5,1.4,240,6,260],["Namkeen Veg Daliya (Savory)","indian,breakfast",220,"1 bowl (220g)",205,6.8,36.0,4.0,6.8,2.0,0.8,340,0,280],["Idli (2 Plain Steamed)","indian,breakfast",80,"2 idlis (80g)",118,3.8,24.5,0.4,1.4,0.5,0.1,180,0,72],["Idli with Sambar (3 pcs)","indian,breakfast",250,"3 idlis + sambar (250g)",285,9.8,54.0,3.2,6.4,3.5,0.6,510,0,340],["Plain Dosa (1 crispy)","indian,breakfast",90,"1 dosa (90g)",168,4.2,29.5,3.8,1.6,0.8,0.6,290,0,110],["Ghee Roast Dosa","indian,breakfast",105,"1 dosa (105g)",255,4.4,30.5,12.8,1.6,0.8,6.8,310,24,112],["Masala Dosa (with Potato)","indian,breakfast",185,"1 masala dosa (185g)",365,7.4,56.0,12.2,4.8,2.5,2.2,540,0,370],["Mysore Masala Dosa","indian,breakfast",200,"1 dosa (200g)",410,8.2,58.0,16.0,5.0,3.0,4.5,610,14,390],["Paneer Dosa","indian,breakfast,protein",190,"1 dosa (190g)",395,16.5,44.0,17.0,2.8,2.4,7.6,520,38,220],["Rava Dosa (1 crisp)","indian,breakfast",110,"1 dosa (110g)",225,5.0,34.0,7.6,2.0,1.2,1.2,340,0,125],["Pesarattu (Green Moong Dosa)","indian,breakfast,protein",110,"1 pesarattu (110g)",185,9.8,27.0,4.2,5.5,1.6,0.7,270,0,310],["Veg Uttapam (1 medium)","indian,breakfast",140,"1 uttapam (140g)",228,6.2,38.0,5.6,3.2,2.6,0.9,350,0,215],["Medu Vada (2 pieces)","indian,breakfast,snacks",110,"2 vadas (110g)",270,7.5,32.0,12.5,4.0,1.2,2.4,390,0,265],["Appam (2 pieces)","indian,breakfast",100,"2 appams (100g)",190,3.6,36.0,3.4,1.4,2.8,2.2,210,0,95],["Sprouted Moong Salad / Chaat","indian,breakfast,protein,snacks",150,"1 bowl (150g)",142,10.2,23.0,1.2,6.4,3.8,0.2,210,0,390],["Misal Pav (2 Pav + Misal)","indian,fastfood,breakfast",310,"1 plate (310g)",485,15.5,68.0,16.5,8.8,5.0,3.2,820,0,460],["Sabudana Vada (2 pieces)","indian,breakfast,snacks",100,"2 vadas (100g)",295,4.2,44.0,11.5,2.0,1.8,2.2,310,0,190],["Khaman Dhokla (2 pieces)","indian,breakfast,snacks",100,"2 pieces (100g)",160,6.2,26.5,3.4,3.0,5.5,0.5,380,0,195],["Khandvi (4 rolls)","indian,snacks",100,"4 rolls (100g)",155,6.4,19.5,5.6,2.6,2.8,1.4,340,4,185],["Khoya / Mawa (Whole Milk Solids)","indian,dairy,protein",100,"100g khoya",421,14.6,20.5,31.2,0,19.5,19.5,135,95,380],["Danedar Khoya (Granular Mawa)","indian,dairy,protein",100,"100g",415,14.2,21.0,30.4,0,19.0,19.0,130,92,375],["Paneer (Raw Cottage Cheese)","indian,dairy,protein",100,"100g",265,18.3,3.6,20.8,0,2.5,13.0,22,65,110],["Low-Fat Paneer (Skim/Toned)","indian,dairy,protein",100,"100g",175,22.0,4.5,7.5,0,2.8,4.6,28,26,130],["Amul High Protein Paneer (100g)","indian,dairy,protein",100,"100g",195,25.0,4.0,8.8,0,2.5,5.5,32,30,145],["Malai / Fresh Milk Cream (1 tbsp)","indian,dairy",15,"1 tbsp (15g)",52,0.4,0.6,5.5,0,0.5,3.4,6,18,16],["Toned Milk (Amul Taaza)","indian,dairy,breakfast,protein",250,"1 glass (250ml)",150,7.8,12.0,7.5,0,12.0,4.8,105,24,350],["Full Cream Milk (Buffalo / Gold)","indian,dairy,breakfast,protein",250,"1 glass (250ml)",215,8.5,12.2,15.0,0,12.2,9.6,110,42,360],["Double Toned / Skim Milk","indian,dairy,breakfast,protein",250,"1 glass (250ml)",115,7.8,12.4,3.8,0,12.4,2.4,105,12,365],["Haldi Doodh (Turmeric Milk)","indian,dairy",250,"1 mug (250ml)",175,7.8,16.5,8.2,0.4,15.5,5.0,108,24,370],["Badam Milk (Kesar Almond)","indian,dairy,snacks",250,"1 glass (250ml)",235,8.8,25.0,11.2,1.2,22.0,5.2,105,24,410],["Dahi / Plain Curd (Toned)","indian,dairy,protein",150,"1 bowl (150g)",92,5.2,7.0,4.5,0,6.8,2.9,69,15,232],["Full Cream Dahi / Curd","indian,dairy,protein",150,"1 bowl (150g)",135,5.4,7.2,9.2,0,7.0,5.8,72,28,235],["Boondi Raita","indian,dairy",150,"1 bowl (150g)",142,5.5,14.0,7.2,1.0,6.0,3.0,260,14,230],["Mishti Doi (Sweet Curd)","indian,dairy,snacks",100,"1 cup (100g)",175,4.6,26.0,5.8,0,23.0,3.6,52,18,175],["Chaas / Spiced Buttermilk","indian,dairy,snacks",250,"1 glass (250ml)",62,3.2,5.0,3.0,0,4.5,1.8,290,10,165],["Sweet Lassi (Punjabi)","indian,dairy,snacks",250,"1 glass (250ml)",210,6.2,32.0,6.5,0,28.0,4.1,85,20,260],["Salted Lassi (Namkeen)","indian,dairy,snacks",250,"1 glass (250ml)",115,6.0,8.2,6.2,0,7.8,3.9,340,18,255],["Mango Shake (Milk + Mango)","indian,dairy,snacks",300,"1 glass (300ml)",265,6.8,46.0,6.5,2.2,39.0,4.0,90,18,420],["Banana Shake (Milk + Banana)","indian,dairy,breakfast,snacks",300,"1 glass (300ml)",255,9.0,39.0,7.8,3.1,26.5,4.8,106,24,770],["Cold Coffee (Cafe Style)","indian,dairy,snacks",250,"1 glass (250ml)",185,6.2,26.0,6.2,0,23.0,3.8,95,18,290],["Masala Chai (Milk + 1 tsp Sugar)","indian,dairy,breakfast,snacks",150,"1 cup (150ml)",98,2.4,13.5,3.6,0,11.5,2.2,32,10,115],["Sugar-Free Milk Chai","indian,dairy,breakfast,snacks",150,"1 cup (150ml)",58,2.4,4.2,3.6,0,4.0,2.2,32,10,115],["Filter Coffee (South Indian)","indian,dairy,breakfast,snacks",150,"1 cup (150ml)",105,3.0,14.0,4.0,0,12.0,2.5,38,12,135],["Black Coffee (No Sugar)","breakfast,snacks",200,"1 mug (200ml)",4,0.2,0,0,0,0,0,5,0,95],["Amul Butter (Salted, 1 tbsp)","indian,dairy",14,"1 tbsp (14g)",101,0.1,0,11.2,0,0,7.1,112,30,3],["White Butter / Safed Makhan","indian,dairy",14,"1 tbsp (14g)",102,0.1,0,11.4,0,0,7.2,2,31,3],["Desi Ghee (1 tsp)","indian,dairy",5,"1 tsp (5g)",45,0,0,5.0,0,0,3.1,0,13,0],["Amul Cheese Slice / Cube (1 pc)","indian,dairy,protein",20,"1 slice/cube (20g)",64,4.0,0.4,5.2,0,0.2,3.3,240,15,22],["Mozzarella Cheese (Shredded)","dairy,protein",30,"30g",85,6.8,0.8,6.2,0,0.3,3.9,185,22,24],["Rabri (Sweetened Thick Milk)","indian,dairy,snacks",100,"1 bowl (100g)",295,7.8,35.0,13.8,0,29.0,8.5,85,42,265],["Malai Kulfi (1 stick)","indian,dairy,snacks",70,"1 stick (70g)",185,4.5,22.0,9.0,0,18.5,5.8,55,28,165],["Shrikhand (Kesar/Elaichi)","indian,dairy,snacks",100,"1 bowl (100g)",270,6.0,42.0,8.8,0,38.0,5.5,45,26,185],["Khoya Barfi / Milk Cake (1 pc)","indian,dairy,snacks",40,"1 piece (40g)",168,4.2,21.5,7.4,0,17.5,4.6,38,22,110],["Kalakand (1 piece)","indian,dairy,snacks",40,"1 piece (40g)",155,4.5,19.8,6.5,0,16.5,4.0,35,19,115],["Mathura Peda / Milk Peda (1 pc)","indian,dairy,snacks",30,"1 peda (30g)",118,3.2,16.0,4.6,0,13.5,2.9,25,14,82],["Gulab Jamun (1 piece)","indian,dairy,snacks",50,"1 piece (50g)",175,2.5,26.5,6.5,0.3,21.0,2.8,35,12,65],["Rasgulla (1 piece)","indian,dairy,snacks",50,"1 piece (50g)",125,2.8,26.0,1.2,0,24.0,0.7,18,5,35],["Rasmalai (1 piece)","indian,dairy,snacks",75,"1 piece (75g)",185,5.2,24.5,7.4,0,20.0,4.5,42,20,145],["Kaju Katli (1 piece)","indian,snacks",20,"1 piece (20g)",98,2.0,12.0,4.8,0.4,9.5,1.0,4,0,65],["Jalebi (2 medium pieces)","indian,fastfood,snacks",60,"2 pieces (60g)",225,1.8,38.0,7.5,0.4,28.0,2.2,18,0,35],["Besan Ladoo (1 piece)","indian,snacks",45,"1 ladoo (45g)",205,4.0,24.0,10.5,1.8,16.5,5.2,14,18,115],["Motichoor Ladoo (1 piece)","indian,snacks",45,"1 ladoo (45g)",188,3.0,26.5,8.0,1.0,18.5,2.8,16,8,75],["Rice Kheer (1 katori)","indian,dairy,snacks",150,"1 bowl (150g)",225,5.8,34.0,7.5,0.6,21.0,4.6,65,20,210],["Gajar ka Halwa (1 katori)","indian,dairy,snacks",120,"1 bowl (120g)",275,4.8,36.0,12.5,2.8,26.0,6.8,72,28,260],["Moong Dal Halwa (1 katori)","indian,dairy,snacks",100,"1 bowl (100g)",355,6.5,40.0,18.8,2.6,24.0,10.8,35,42,195],["Gujiya (Khoya Mawa, 1 pc)","indian,dairy,snacks",60,"1 gujiya (60g)",265,4.8,32.0,13.2,1.2,16.5,5.8,42,22,115],["Roasted Makhana (Fox Nuts)","indian,snacks",30,"1 bowl (30g)",110,2.9,23.0,0.6,2.2,0.3,0.2,85,0,145],["Bhuna Chana (Roasted Chickpeas)","indian,protein,snacks",40,"1 handful (40g)",146,7.8,23.8,2.2,6.4,1.5,0.3,90,0,310],["Roasted Peanuts (Moongfali)","indian,protein,snacks",30,"1 handful (30g)",176,7.3,6.4,14.9,2.5,1.3,2.1,4,0,197],["Khakhra (2 plain roasted)","indian,snacks",40,"2 khakhras (40g)",175,4.5,26.5,5.8,3.6,0.8,1.2,280,0,120],["Parle-G Biscuits (4 pieces)","indian,snacks",30,"4 biscuits (30g)",138,2.0,23.5,4.0,0.5,7.6,1.9,85,0,32],["Britannia Marie Gold (4 pieces)","indian,snacks",25,"4 biscuits (25g)",112,2.0,19.4,2.9,0.6,5.4,1.4,85,0,30],["Good Day Butter Cookies (3 pcs)","indian,snacks",30,"3 cookies (30g)",152,2.1,20.2,6.8,0.6,6.8,3.4,92,6,36],["Digestive Biscuits (2 pieces)","indian,snacks",30,"2 biscuits (30g)",144,2.2,19.2,6.4,1.4,5.0,3.0,155,0,58],["Oreo Biscuits (3 pieces)","snacks",30,"3 cookies (30g)",145,1.5,21.5,6.0,0.8,11.5,2.8,115,0,48],["Coconut Water (Fresh)","indian,snacks",240,"1 glass (240ml)",46,1.7,8.9,0.5,2.6,6.3,0.4,252,0,600],["Nimbu Pani / Shikanji","indian,snacks",250,"1 glass (250ml)",68,0.2,17.5,0,0.2,15.5,0,180,0,55],["Sugarcane Juice (Ganne ka Ras)","indian,snacks",250,"1 glass (250ml)",180,0.4,44.0,0.2,0.5,40.0,0,15,0,165],["Coca-Cola / Pepsi (1 Can)","fastfood,snacks",330,"1 can (330ml)",139,0,35.0,0,0,35.0,0,15,0,6],["Diet Coke / Coke Zero (1 Can)","snacks",330,"1 can (330ml)",1,0,0,0,0,0,0,40,0,0],["Banana (Medium)","breakfast,snacks",118,"1 banana (118g)",105,1.3,27.0,0.4,3.1,14.4,0.1,1,0,422],["Apple (Medium)","snacks",182,"1 apple (182g)",95,0.5,25.1,0.3,4.4,18.9,0.1,2,0,195],["Papaya (Fresh Cubed)","indian,breakfast,snacks",150,"1 bowl (150g)",65,0.7,16.2,0.4,2.6,11.7,0.1,12,0,273],["Guava / Amrood (Medium)","indian,snacks",120,"1 guava (120g)",82,3.1,17.2,1.1,6.5,10.7,0.3,2,0,500],["Mango / Aam (1 medium)","indian,snacks",200,"1 mango (200g)",120,1.6,30.0,0.8,3.2,27.4,0.2,2,0,336],["Watermelon / Tarbooz (1 bowl)","indian,snacks",200,"1 bowl (200g)",60,1.2,15.1,0.3,0.8,12.4,0.1,2,0,224],["Pomegranate / Anar (1 bowl)","indian,snacks",150,"1 bowl (150g)",125,2.5,28.0,1.8,6.0,20.5,0.2,5,0,354],["Orange / Santra (1 medium)","indian,snacks",131,"1 orange (131g)",62,1.2,15.4,0.2,3.1,12.2,0,0,0,237],["Grapes / Angoor (1 cup)","snacks",150,"1 cup (150g)",104,1.1,27.3,0.2,1.4,23.4,0.1,3,0,288],["Roasted Almonds / Badam","indian,snacks",28,"28g",164,6.0,6.1,14.2,3.5,1.2,1.1,1,0,208],["Walnuts / Akhrot (7 halves)","indian,snacks",28,"28g",185,4.3,3.9,18.5,1.9,0.7,1.7,1,0,125],["Cashews / Kaju (18 pieces)","indian,snacks",28,"28g",157,5.2,8.6,12.4,0.9,1.7,2.2,3,0,187],["Dates / Khajoor (3 pieces)","indian,snacks",24,"3 dates (24g)",67,0.6,18.0,0.1,1.9,15.2,0,1,0,167],["Grilled Chicken Breast","protein",150,"150g cooked",248,46.5,0,5.4,0,0,1.5,111,128,384],["Whey Protein Isolate (1 scoop)","protein,snacks",32,"1 scoop (32g)",125,24.5,3.0,1.5,0.5,1.5,0.8,130,45,160],["Rolled Oats (Dry)","breakfast",60,"60g dry oats",233,8.1,40.6,4.2,6.0,0.6,0.7,3,0,216],["Greek Yogurt (Plain, Low-Fat)","breakfast,protein,dairy,snacks",170,"1 cup (170g)",124,17.0,6.8,3.2,0,6.0,2.0,61,15,240],["Tofu (Firm)","protein",100,"100g",144,17.3,2.8,8.7,2.3,0.6,1.3,14,0,237],["Peanut Butter (Natural)","breakfast,protein,snacks",32,"2 tbsp (32g)",190,7.5,6.5,16.0,2.8,2.5,3.0,115,0,210],["Whole Wheat Brown Bread (2 sl)","breakfast",60,"2 slices (60g)",152,6.2,28.0,2.0,4.2,3.0,0.4,270,0,140],["Avocado Toast (Whole Grain)","breakfast",125,"1 slice + 1/2 avo",260,6.5,24.0,15.8,8.2,2.5,2.3,210,0,490],["Grilled Salmon Fillet","protein",150,"150g cooked",309,33.0,0,18.5,0,0,3.8,92,95,628],["Sweet Potato / Shakarkandi","indian,snacks",150,"1 medium (150g)",129,2.4,30.2,0.2,4.5,6.3,0.1,54,0,506],["Extra Virgin Olive Oil (1 tbsp)","",14,"1 tbsp (14g)",119,0,0,13.5,0,0,1.9,0,0,0],["Aloo Chaat (Delhi Fried)","indian,fastfood,snacks",160,"1 plate (160g)",295,4.2,42.0,12.2,3.8,4.5,2.2,480,0,490],["Shakarkandi Chaat (Sweet Potato)","indian,fastfood,snacks",160,"1 plate (160g)",155,2.6,34.5,0.5,4.8,8.2,0.1,240,0,520],["Fruit Chaat (Spiced Mixed Fruit)","indian,snacks",180,"1 bowl (180g)",115,1.8,27.5,0.5,4.2,21.0,0.1,185,0,360],["Chana Jor Garam","indian,snacks,protein",40,"1 cone (40g)",158,7.2,25.0,3.4,5.8,1.8,0.6,260,0,275],["Moong Dal Namkeen (Haldiram)","indian,snacks,protein",35,"35g",182,7.8,18.5,8.5,3.2,0.5,3.4,245,0,220],["Khatta Meetha Namkeen","indian,snacks",35,"35g",185,3.6,21.5,9.5,1.8,4.5,3.8,250,0,115],["Navratan Mixture","indian,snacks",35,"35g",192,4.2,18.0,11.5,2.0,1.2,4.2,265,0,130],["Aloo Bhujia (Haldiram)","indian,snacks",35,"35g",204,3.8,16.5,13.5,1.8,0.8,5.0,275,0,145],["Bikaneri Bhujia","indian,snacks",35,"35g",196,4.8,15.5,12.8,2.2,0.6,4.6,275,0,145],["Chivda / Poha Mixture","indian,snacks",35,"35g",172,3.4,22.0,7.8,2.0,2.2,2.6,220,0,110],["Chana Dal Namkeen","indian,snacks,protein",35,"35g",178,7.4,19.0,8.0,3.8,0.8,3.0,240,0,235],["Soya Sticks (Crunchy)","indian,snacks,protein",35,"35g",168,5.5,19.5,7.6,2.4,0.8,2.8,230,0,165],["Bhakarwadi (3 pieces)","indian,snacks",45,"3 pieces (45g)",215,4.2,25.5,10.6,2.2,3.2,3.4,280,0,125],["Gathiya (Gujarati)","indian,snacks",35,"35g",192,4.5,18.0,11.4,2.0,0.6,3.2,240,0,130],["Mathri (2 pieces)","indian,snacks",50,"2 mathris (50g)",245,4.5,28.0,12.8,1.5,0.5,3.6,290,0,65],["Namak Para (1 katori)","indian,snacks",40,"40g",198,3.8,23.5,10.0,1.2,0.4,2.8,260,0,50],["Chakli / Murukku (2 pieces)","indian,snacks",45,"2 pieces (45g)",220,4.2,27.0,10.8,2.4,0.6,2.4,285,0,110],["Banana Chips (Kerala Fried)","indian,snacks",35,"35g",182,0.8,20.5,11.2,2.4,1.8,9.2,95,0,185],["Popcorn (Air-Popped Plain)","snacks",30,"3 cups (30g)",115,3.8,23.4,1.3,4.4,0.2,0.2,2,0,98],["Butter Popcorn (Act II)","snacks",40,"1 bowl (40g)",198,3.6,23.0,10.5,4.0,0.4,4.5,360,0,92],["Boiled Sweet Corn Cup (Masala)","indian,snacks",120,"1 cup (120g)",135,3.8,25.0,3.2,3.2,5.2,1.4,240,6,290],["Roasted Bhutta (Corn on Cob)","indian,snacks",140,"1 cob (140g)",128,4.5,27.5,1.8,3.4,5.5,0.3,85,0,340],["Rusk / Suji Toast (2 pieces)","indian,breakfast,snacks",36,"2 rusks (36g)",152,3.8,27.5,2.8,1.2,6.5,1.2,125,0,52],["Dark Chocolate (70% Cocoa, 20g)","snacks",20,"20g",118,1.6,9.2,8.5,2.2,5.0,5.0,4,0,142],["Dairy Milk Chocolate (25g)","snacks",25,"25g bar",133,1.9,14.5,7.5,0.4,14.0,4.6,35,6,95],["KitKat (2 Finger Bar)","snacks",20,"2 fingers (20g)",104,1.4,12.6,5.3,0.4,9.8,3.1,18,4,52],["Snickers Bar (Regular)","snacks",45,"1 bar (45g)",220,4.2,26.8,10.8,1.0,22.5,4.0,95,5,145],["5 Star Chocolate Bar","indian,snacks",40,"1 bar (40g)",182,1.8,28.0,7.0,0.4,21.5,4.2,68,6,65],["Hide & Seek Cookies (4 pcs)","indian,snacks",32,"4 cookies (32g)",158,2.2,22.0,6.8,1.0,10.2,3.6,85,0,58],["Bourbon Biscuit (3 pcs)","indian,snacks",36,"3 biscuits (36g)",178,2.2,25.5,7.4,0.8,13.5,3.8,92,0,54],["Monaco Salted Biscuits (6 pcs)","indian,snacks",25,"6 biscuits (25g)",124,2.0,16.5,5.6,0.6,2.4,2.6,245,0,32],["Krackjack Biscuits (5 pcs)","indian,snacks",25,"5 biscuits (25g)",122,2.0,17.2,5.0,0.6,4.5,2.4,165,0,30],["Jim Jam Biscuits (2 pcs)","indian,snacks",30,"2 biscuits (30g)",142,1.6,22.2,5.2,0.5,11.2,2.5,68,0,28],["Dark Fantasy Choco Fill (1 pc)","indian,snacks",13,"1 cookie (13g)",68,0.8,8.8,3.3,0.4,4.8,1.7,28,0,22],["Lay's Classic Salted (Small)","fastfood,snacks",28,"1 pack (28g)",152,2.0,15.0,9.6,1.2,0.5,4.2,175,0,340],["Lay's Magic Masala (Small)","indian,fastfood,snacks",28,"1 pack (28g)",150,2.1,15.4,9.2,1.3,1.2,4.0,235,0,330],["Kurkure Masala Munch (Small)","indian,fastfood,snacks",30,"1 pack (30g)",165,2.0,17.2,9.8,1.2,1.0,4.4,245,0,95],["Bingo Mad Angles (Small)","indian,fastfood,snacks",32,"1 pack (32g)",168,2.2,18.8,9.2,1.4,1.5,4.0,265,0,95],["Doritos Nacho Cheese (Small)","fastfood,snacks",30,"1 pack (30g)",150,2.1,18.5,7.6,1.4,1.0,1.5,195,0,65],["Pringles Original (15 crisps)","fastfood,snacks",28,"28g",150,1.2,16.0,9.0,1.0,0.5,2.5,150,0,120],["Croissant (1 Butter)","breakfast,dairy,snacks",60,"1 croissant (60g)",245,5.0,27.5,12.6,1.6,6.8,7.0,210,40,71],["Chocolate Muffin (1 medium)","breakfast,snacks",85,"1 muffin (85g)",340,5.2,46.0,15.5,2.2,26.0,4.2,295,38,165],["Glazed Donut (1 piece)","fastfood,snacks",60,"1 donut (60g)",255,3.2,31.0,13.5,0.9,14.5,6.0,210,14,65],["Chocolate Brownie (1 square)","snacks",60,"1 brownie (60g)",275,3.8,36.0,13.5,2.0,24.0,6.2,165,38,125],["Chocolate Truffle Cake (1 slice)","snacks,dairy",90,"1 slice (90g)",355,4.5,44.0,18.2,2.2,30.0,9.8,220,45,165],["Black Forest Pastry (1 pc)","snacks,dairy",85,"1 pastry (85g)",295,3.8,38.0,14.2,1.4,24.0,7.5,195,36,125],["Pineapple Pastry (1 pc)","snacks,dairy",80,"1 pastry (80g)",260,3.2,36.0,11.5,0.8,23.0,5.8,180,32,90],["Cheesecake (1 slice)","dairy,snacks",100,"1 slice (100g)",321,5.5,25.5,22.5,0.4,21.0,11.2,265,55,90],["Choco Lava Cake (Domino's)","fastfood,snacks,dairy",95,"1 cake (95g)",365,5.5,46.0,18.0,2.5,32.0,9.5,195,52,165],["Waffle with Nutella & Banana","fastfood,breakfast,snacks",160,"1 waffle (160g)",465,8.2,62.0,20.5,3.5,32.0,7.5,380,54,310],["Cream Bun / Maska Bun","indian,breakfast,dairy,snacks",85,"1 bun (85g)",285,6.2,39.0,11.5,1.5,9.5,6.4,285,28,85],["Pav (1 Plain Ladi Pav)","indian,fastfood",40,"1 pav (40g)",115,3.4,22.0,1.4,1.0,2.2,0.4,185,0,48],["Butter Pav (1 Toasted)","indian,fastfood,dairy",48,"1 pav (48g)",172,3.5,22.0,7.8,1.0,2.2,4.4,245,18,50],["Kulcha (1 Plain Maida)","indian",70,"1 kulcha (70g)",198,5.6,38.0,2.4,1.4,2.5,0.8,290,0,75],["Sattu Sharbat (Salted/Sweet)","indian,protein,snacks",250,"1 glass (250ml)",135,7.2,22.0,1.8,4.8,2.0,0.3,240,0,265],["Thandai (Almond Milk Spiced)","indian,dairy,snacks",250,"1 glass (250ml)",265,8.5,31.0,12.2,1.8,26.0,4.8,95,20,390],["Rooh Afza Milk (1 glass)","indian,dairy,snacks",250,"1 glass (250ml)",230,7.6,33.0,7.5,0,32.0,4.8,105,24,350],["Rooh Afza Water (1 glass)","indian,snacks",250,"1 glass (250ml)",95,0,24.0,0,0,23.5,0,10,0,10],["Aam Panna (Raw Mango Drink)","indian,snacks",250,"1 glass (250ml)",115,0.4,28.5,0.1,0.8,25.0,0,210,0,120],["Jaljeera","indian,snacks",250,"1 glass (250ml)",25,0.4,5.5,0.1,0.5,2.5,0,340,0,65],["Fresh Orange Juice","breakfast,snacks",240,"1 glass (240ml)",112,1.7,25.8,0.5,0.5,20.8,0.1,2,0,496],["Fresh Mosambi Juice","indian,snacks",240,"1 glass (240ml)",105,1.5,24.5,0.4,0.8,19.0,0,15,0,390],["Fresh Watermelon Juice","indian,snacks",240,"1 glass (240ml)",72,1.4,18.0,0.3,0.4,15.0,0,2,0,270],["Frooti / Maaza Mango Drink","indian,snacks",200,"1 pack (200ml)",122,0.2,30.2,0,0.2,28.0,0,18,0,45],["Red Bull Energy Drink","snacks",250,"1 can (250ml)",112,0,27.5,0,0,27.0,0,100,0,0],["Cappuccino (Medium)","dairy,snacks",240,"1 cup (240ml)",120,6.5,10.5,5.5,0,9.5,3.4,85,18,260],["Cafe Latte (Medium)","dairy,snacks",250,"1 cup (250ml)",145,7.5,12.0,7.2,0,11.5,4.5,100,22,320],["Cold Coffee with Ice Cream","indian,dairy,snacks",300,"1 tall glass (300ml)",315,8.2,41.0,13.2,0.4,36.0,8.2,145,46,410],["Oreo Milkshake","fastfood,dairy,snacks",300,"1 glass (300ml)",385,8.5,58.0,13.5,1.8,46.0,7.2,220,28,380],["KitKat Milkshake","fastfood,dairy,snacks",320,"1 tall glass (320ml)",425,9.5,58.0,17.5,1.2,46.0,10.2,165,34,410],["Nutella Milkshake","fastfood,dairy,snacks",320,"1 tall glass (320ml)",445,9.8,56.0,20.5,2.0,48.0,9.2,145,34,460],["Boba Milk Tea (Classic)","fastfood,dairy,snacks",350,"1 cup (350ml)",365,4.5,68.0,8.5,0.5,48.0,5.2,95,14,195],["Protein Lassi (Amul 15g)","indian,dairy,protein,snacks",200,"1 pack (200ml)",108,15.0,9.0,1.2,0,6.0,0.8,145,8,285],["Amul High Protein Buttermilk","indian,dairy,protein,snacks",200,"1 pack (200ml)",105,15.0,8.5,1.2,0,5.5,0.8,290,8,280],["Amul High Protein Milkshake (20g)","indian,dairy,protein,snacks",200,"1 pack (200ml)",142,20.0,11.0,2.0,0.5,8.0,1.2,165,12,320],["Epigamia Greek Yogurt (Natural)","indian,dairy,protein,snacks",90,"1 cup (90g)",76,7.8,4.5,2.8,0,4.0,1.8,42,10,130],["Epigamia Greek Yogurt (Flavored)","indian,dairy,protein,snacks",90,"1 cup (90g)",98,7.2,12.5,2.0,0.5,10.5,1.2,48,8,125],["Yogabar 20g Protein Bar","indian,protein,snacks",60,"1 bar (60g)",225,20.0,21.0,7.8,6.5,3.5,2.8,185,8,195],["Whole Truth Protein Bar (20g)","indian,protein,snacks",67,"1 bar (67g)",275,20.0,28.0,9.8,5.2,16.0,2.4,95,10,310],["RiteBite Max Protein Bar (20g)","indian,protein,snacks",67,"1 bar (67g)",270,20.0,27.0,9.5,5.5,2.0,3.2,240,8,220],["MuscleBlaze Protein Oats (50g)","indian,breakfast,protein",50,"50g dry",192,11.5,29.5,3.2,5.0,4.2,0.7,95,0,215],["Masala Oats (Saffola, 40g)","indian,breakfast,snacks",40,"40g dry pack",152,4.2,26.8,3.2,3.8,1.6,0.8,420,0,145],["Muesli with Toned Milk","breakfast,dairy",220,"50g + 150ml milk",285,9.8,45.0,7.2,4.8,15.0,2.8,115,14,340],["Cornflakes with Toned Milk","breakfast,dairy",200,"40g + 150ml milk",240,7.5,41.0,4.8,1.2,10.5,2.9,290,14,245],["Bournvita / Horlicks Milk","indian,dairy,breakfast",250,"1 glass (250ml)",225,9.2,29.0,8.0,1.0,22.0,5.0,145,24,410],["Soya Milk (Unsweetened)","dairy,protein",250,"1 glass (250ml)",85,7.5,4.0,4.2,1.5,1.2,0.6,95,0,290],["Almond Milk (Unsweetened)","dairy",250,"1 glass (250ml)",38,1.2,1.5,3.0,0.8,0,0.2,165,0,75],["Oat Milk (Plain)","dairy",250,"1 glass (250ml)",120,3.0,16.0,5.0,2.0,7.0,0.5,100,0,380],["Vanilla Ice Cream (1 scoop)","dairy,snacks",70,"1 scoop (70g)",145,2.5,17.0,7.5,0.5,15.0,4.7,56,31,140],["Chocolate Ice Cream (1 scoop)","dairy,snacks",70,"1 scoop (70g)",155,2.8,19.5,7.8,1.0,17.0,4.8,54,24,175],["Falooda Kulfi (1 glass)","indian,dairy,snacks",250,"1 glass (250g)",385,8.2,58.0,13.5,2.2,42.0,8.2,95,36,280],["Matka Kulfi (1 pot)","indian,dairy,snacks",90,"1 matka (90g)",235,5.8,28.0,11.2,0.2,23.0,7.2,68,35,210],["Kala Jamun (1 piece)","indian,dairy,snacks",55,"1 piece (55g)",195,2.8,28.5,7.8,0.3,22.0,3.4,38,14,72],["Sandesh (Bengali Sweet, 1 pc)","indian,dairy,snacks",35,"1 piece (35g)",110,4.0,15.5,3.6,0,13.5,2.2,18,12,48],["Imarti (1 piece)","indian,snacks",50,"1 piece (50g)",195,2.6,30.0,7.2,0.8,21.0,2.0,22,0,55],["Soan Papdi (1 piece)","indian,snacks",30,"1 piece (30g)",152,2.2,19.5,7.2,0.8,12.5,3.2,22,0,55],["Mysore Pak (1 piece)","indian,snacks",40,"1 piece (40g)",215,2.8,22.0,13.0,1.0,15.0,7.4,12,28,75],["Malai Ghewar (1 slice)","indian,dairy,snacks",80,"1 slice (80g)",345,5.2,42.0,17.5,0.8,24.0,9.8,45,32,95],["Doda Barfi (1 piece)","indian,dairy,snacks",45,"1 piece (45g)",205,4.2,24.5,10.0,1.2,18.5,5.6,36,24,125],["Balushahi (1 piece)","indian,snacks",55,"1 piece (55g)",235,2.8,31.0,11.2,0.6,17.5,4.8,45,12,45],["Shahi Tukda (1 piece)","indian,dairy,snacks",95,"1 piece (95g)",345,6.5,42.0,16.8,1.0,26.0,9.2,145,36,165],["Phirni (1 clay bowl)","indian,dairy,snacks",120,"1 bowl (120g)",215,5.5,31.0,7.5,0.4,21.0,4.6,58,20,195],["Payasam / Semiya Payasam","indian,dairy,snacks",150,"1 bowl (150g)",245,5.8,37.0,8.2,0.8,24.0,5.0,62,22,210],["Coconut Barfi (1 piece)","indian,snacks",35,"1 piece (35g)",148,2.0,19.0,7.2,2.2,15.5,5.8,18,6,95],["Peanut Chikki / Gajak (1 bar)","indian,snacks,protein",35,"1 bar (35g)",175,5.2,20.5,8.2,1.8,14.5,1.2,14,0,145],["Til Ladoo (Sesame, 1 pc)","indian,snacks",25,"1 ladoo (25g)",122,2.8,14.0,6.2,1.5,11.0,0.9,8,0,85],["Atta / Dry Fruit Pinni (1 pc)","indian,snacks",50,"1 pinni (50g)",235,4.5,26.0,12.8,2.4,14.0,6.2,12,20,135],["Gond Ladoo (1 piece)","indian,snacks",45,"1 ladoo (45g)",215,3.8,25.0,11.2,2.0,14.0,5.8,15,18,120],["Suji Halwa / Sheera (1 bowl)","indian,breakfast,snacks",120,"1 bowl (120g)",320,4.2,44.0,14.2,1.4,22.0,8.2,24,32,95],["Atta Halwa / Kada Prasad","indian,snacks",100,"1 bowl (100g)",365,4.0,46.0,18.5,2.8,24.0,11.2,12,44,110],["Badam Halwa (80g)","indian,snacks",80,"80g",365,7.2,32.0,23.5,3.2,22.0,8.8,14,32,210],["Lauki Halwa (1 bowl)","indian,dairy,snacks",120,"1 bowl (120g)",245,4.5,32.0,11.2,2.2,24.0,6.4,60,24,215],["Puran Poli (1 piece)","indian,snacks",95,"1 poli (95g)",285,6.8,49.0,6.8,4.8,18.5,3.4,115,12,225],["Modak (Steamed, 2 pcs)","indian,snacks",80,"2 modaks (80g)",210,3.2,38.0,5.2,2.6,16.0,4.0,45,0,145],["Khoya Matar Makhana Curry","indian,dairy",200,"1 bowl (200g)",365,10.5,26.0,24.5,4.2,8.0,13.8,490,52,345],["Khoya Paneer Curry","indian,dairy,protein",200,"1 bowl (200g)",395,16.5,17.0,29.5,2.2,7.2,16.5,520,78,310],["Mawa Kachori (Sweet)","indian,dairy,snacks",95,"1 piece (95g)",395,6.8,46.0,20.5,1.6,22.0,9.2,115,34,145],["Milk Cake / Alwar Kalakand (100g)","indian,dairy,snacks",100,"100g",412,10.5,54.0,17.2,0,44.0,10.8,92,54,275],["Malai Toast (Bread + Malai)","indian,breakfast,dairy",75,"2 slices (75g)",295,5.6,38.0,13.5,1.4,14.5,8.2,275,36,95],["Doodh Roti (Milk + 2 Rotis)","indian,breakfast,dairy",330,"1 bowl (330g)",398,14.2,63.2,9.7,5.4,23.0,5.2,345,24,535],["Dahi Roti (Curd + 2 Rotis)","indian,dairy",220,"1 meal (220g)",300,11.6,48.2,6.7,5.4,7.8,3.3,309,15,417],["Dahi Chura (Curd Poha)","indian,breakfast,dairy",240,"1 bowl (240g)",315,9.2,54.0,6.8,2.4,16.5,3.8,85,16,295],["Doodh Jalebi (Morning Classic)","indian,breakfast,dairy",280,"1 glass milk + 2 jalebi",385,9.6,50.5,16.5,0.4,40.0,7.5,125,24,385],["Aamras (Sweet Mango Pulp)","indian,snacks",150,"1 bowl (150g)",165,1.2,41.0,0.5,2.2,37.0,0.1,4,0,245],["Standard North Indian Veg Thali","indian",550,"2 roti, rice, dal, sabzi, dahi",685,22.5,108.0,18.5,16.5,11.5,6.8,1120,22,980],["Standard South Indian Meals Thali","indian",580,"Rice, sambar, rasam, poriyal, curd",640,17.5,114.0,13.0,12.5,11.0,4.8,1240,14,920],["High-Protein Indian Gym Thali","indian,protein",520,"2 roti, paneer/chicken, dal, salad",645,48.0,68.0,19.5,14.2,7.5,6.2,820,95,960],["Bread Omelette (2 Eggs + 2 Slices)","indian,breakfast,protein",185,"1 plate (185g)",345,18.5,29.0,17.2,2.4,3.2,4.8,540,372,210],["Keema Pav (2 Pav + Keema)","indian,fastfood,protein",290,"1 plate (290g)",565,31.0,49.0,27.0,3.5,4.8,9.5,860,98,440],["Anda Bhurji Pav (2 Pav + 2 Eggs)","indian,fastfood,protein",230,"1 plate (230g)",465,20.5,49.0,20.5,3.2,4.5,5.6,680,372,310],["Kothu Parotta (Veg)","indian,fastfood",260,"1 plate (260g)",495,11.0,66.0,20.5,4.2,4.0,5.8,790,0,290],["Egg Kothu Parotta","indian,fastfood,protein",280,"1 plate (280g)",560,20.5,65.0,24.0,3.8,3.8,6.8,840,220,340],["Chicken Kothu Parotta","indian,fastfood,protein",290,"1 plate (290g)",595,28.5,64.0,24.5,3.6,3.8,6.6,880,88,390],["Puri Bhaji (3 Poori + Aloo)","indian,breakfast",240,"1 plate (240g)",495,9.5,66.0,21.5,6.4,4.2,4.5,590,0,510],["Kachori Sabzi (2 Kachori + Aloo)","indian,fastfood,breakfast",280,"1 plate (280g)",540,10.5,68.0,25.0,6.2,4.8,6.5,790,0,460],["Hara Bhara Kabab (3 pieces)","indian,snacks",120,"3 kebabs (120g)",235,7.8,26.0,11.2,5.2,2.8,2.0,390,0,360],["Dahi Ke Sholey (2 pieces)","indian,fastfood,dairy,snacks",110,"2 pieces (110g)",295,7.8,29.0,16.5,1.6,3.8,5.2,380,18,145],["Dahi Ke Kabab (3 pieces)","indian,dairy,snacks",120,"3 kebabs (120g)",275,9.5,20.0,17.5,1.4,3.5,7.2,390,26,175],["Tandoori Aloo (6 pieces)","indian,snacks",180,"6 pieces (180g)",245,5.2,34.0,9.8,4.0,3.2,2.8,450,8,540],["Dragon Chicken","indian,fastfood,protein",200,"1 bowl (200g)",395,26.0,24.0,21.5,2.2,7.5,4.2,820,82,315],["Honey Chilli Chicken","indian,fastfood,protein",200,"1 bowl (200g)",415,25.5,32.0,20.5,1.8,14.5,4.0,790,80,305],["Honey Chilli Cauliflower (Gobi)","indian,fastfood,snacks",190,"1 plate (190g)",365,6.2,50.0,15.8,4.2,16.5,2.8,740,0,295],["Crispy Honey Chilli Lotus Stem","indian,fastfood,snacks",180,"1 plate (180g)",355,4.2,48.0,16.2,4.8,15.5,2.6,710,0,480],["Veg Thukpa (Noodle Soup)","indian,fastfood",350,"1 bowl (350g)",285,9.0,46.0,7.2,4.6,4.0,1.2,780,0,340],["Chicken Thukpa","indian,protein",370,"1 bowl (370g)",350,24.0,44.0,8.5,4.0,3.8,1.8,820,62,410],["Ramen Bowl (Chicken/Egg)","fastfood,protein",400,"1 bowl (400g)",495,26.0,58.0,17.5,3.8,4.5,5.2,1380,220,420],["Sushi Rolls (Veg Maki, 6 pcs)","snacks",160,"6 pieces (160g)",225,5.2,44.0,2.8,3.2,5.5,0.4,480,0,195],["Sushi Rolls (Salmon, 6 pcs)","protein",170,"6 pieces (170g)",275,16.5,38.0,5.8,2.2,5.0,1.0,520,28,290],["Falafel Plate with Hummus","protein",200,"1 plate (200g)",395,13.5,44.0,18.8,8.8,3.2,2.6,620,0,420],["Veg Frankie (Mumbai Street)","indian,fastfood,snacks",190,"1 frankie (190g)",345,8.2,52.0,11.5,4.6,4.2,2.6,610,0,290],["Cheese Schezwan Frankie","indian,fastfood,dairy",215,"1 frankie (215g)",425,12.2,54.0,17.8,4.6,5.0,6.4,790,20,310],["Chicken Frankie","indian,fastfood,protein",210,"1 frankie (210g)",395,22.0,46.0,13.5,3.2,3.8,3.2,690,62,315],["Set Dosa (3 Soft Dosas)","indian,breakfast",180,"3 dosas (180g)",320,8.2,58.0,6.0,3.2,1.8,1.0,490,0,195],["Neer Dosa (3 Thin Dosas)","indian,breakfast",130,"3 dosas (130g)",195,3.8,38.0,3.2,1.4,0.8,1.8,240,0,85],["Thatte Idli (1 Large)","indian,breakfast",150,"1 large idli (150g)",265,6.8,44.0,6.8,2.4,1.0,3.4,340,14,140],["Ghee Podi Idli (3 pieces)","indian,breakfast",145,"3 idlis (145g)",295,7.2,40.0,11.8,3.4,1.2,5.4,420,18,190],["Paniyaram / Paddu (4 pieces)","indian,breakfast,snacks",120,"4 pieces (120g)",195,5.2,33.0,4.6,2.2,1.4,0.9,280,0,135],["Puttu with Kadala Curry","indian,breakfast",260,"1 plate (260g)",390,12.5,64.0,9.5,8.8,4.5,4.2,460,0,420],["Avial (Kerala Mix Veg)","indian",180,"1 bowl (180g)",195,4.0,19.0,11.5,5.6,4.2,7.8,340,4,420],["Poriyal (South Indian Veg)","indian",140,"1 bowl (140g)",125,3.2,13.5,6.8,4.5,3.2,2.8,280,0,290],["Dal Dhokli (Gujarati)","indian",260,"1 bowl (260g)",330,11.8,54.0,7.6,7.4,6.8,1.8,520,0,410],["Undhiyu (Gujarati)","indian",200,"1 bowl (200g)",295,7.5,32.0,15.5,7.8,5.5,2.4,490,0,540],["Thalipeeth (Multigrain)","indian,breakfast",95,"1 piece (95g)",215,7.2,33.0,6.2,5.4,1.6,1.2,340,0,260],["Kothimbir Vadi (3 pieces)","indian,snacks",100,"3 pieces (100g)",235,7.2,26.0,11.5,4.2,1.8,1.8,340,0,290],["Luchi with Aloor Dum","indian,breakfast",240,"1 plate (240g)",510,9.0,66.0,23.5,4.5,4.5,4.8,590,0,460],["Kosha Mangsho (Bengali Mutton)","indian,protein",220,"1 bowl (220g)",415,28.5,10.0,29.0,2.0,3.0,11.2,610,104,420],["Macher Jhol (Bengali Fish)","indian,protein",220,"1 bowl (220g)",245,24.5,10.5,11.8,2.0,2.4,2.4,460,72,480],["Haleem (Hyderabadi)","indian,protein",250,"1 bowl (250g)",465,24.5,44.0,21.5,5.8,2.8,9.8,690,78,460],["Nihari (Mutton Slow Cooked)","indian,protein",240,"1 bowl (240g)",435,28.0,12.0,30.5,1.5,2.2,12.0,680,105,410],["Shami Kebab (2 pieces)","indian,protein,snacks",110,"2 kebabs (110g)",265,18.5,14.0,15.0,3.2,1.5,4.8,440,68,290],["Methi Malai Matar","indian,dairy",200,"1 bowl (200g)",315,8.2,19.0,23.0,4.8,5.5,11.8,460,45,340],["Navratan Korma","indian,dairy",200,"1 bowl (200g)",335,9.0,24.0,23.0,4.5,8.2,10.5,490,38,365],["Veg Kolhapuri","indian",200,"1 bowl (200g)",245,6.2,22.0,14.8,5.8,4.8,3.6,540,0,420],["Kaju Curry (Cashew Gravy)","indian,dairy",200,"1 bowl (200g)",415,11.5,24.0,31.0,2.8,6.8,10.5,540,36,365],["Kaju Paneer Masala","indian,protein,dairy",200,"1 bowl (200g)",425,15.8,19.0,32.0,2.6,6.2,13.2,550,52,340],["Paneer Do Pyaza","indian,protein,dairy",200,"1 bowl (200g)",325,15.2,13.5,23.5,3.0,4.8,11.2,510,50,295],["Paneer Pasanda","indian,protein,dairy",200,"1 bowl (200g)",395,15.0,18.0,29.5,2.6,6.8,14.2,570,65,295],["Mushroom Do Pyaza","indian",180,"1 bowl (180g)",195,5.5,14.0,13.2,3.4,4.6,2.4,440,0,465],["Kadai Mushroom","indian",180,"1 bowl (180g)",205,5.8,14.5,14.0,3.6,4.4,2.6,460,0,470],["Corn Palak","indian",180,"1 bowl (180g)",185,5.2,19.0,10.2,4.6,4.2,3.2,390,10,445],["Sev Tamatar Sabzi","indian",180,"1 bowl (180g)",235,5.2,24.0,13.2,3.8,7.5,3.4,490,0,360],["Dahi Aloo (Yogurt Potato)","indian,dairy",200,"1 bowl (200g)",215,5.2,27.0,9.5,3.4,5.0,3.2,420,12,490],["Bharwa Bhindi (Stuffed Okra)","indian",150,"1 bowl (150g)",185,4.5,18.0,10.8,5.4,3.2,1.5,390,0,395],["Bharwa Baingan (Stuffed)","indian",170,"1 bowl (170g)",198,4.6,18.5,11.8,5.2,4.0,1.8,410,0,410],["Bharwa Karela (2 Stuffed)","indian",160,"2 pieces (160g)",185,4.2,19.0,10.5,5.4,3.4,1.5,390,0,440],["Muskmelon / Kharbuja (1 bowl)","indian,snacks",180,"1 bowl (180g)",61,1.5,14.7,0.3,1.6,14.2,0.1,29,0,480],["Chikoo / Sapota (2 small)","indian,snacks",120,"2 chikoos (120g)",100,0.5,24.0,1.3,6.4,16.5,0.2,14,0,232],["Pear / Nashpati (1 medium)","snacks",178,"1 pear (178g)",101,0.6,27.1,0.3,5.5,17.4,0,2,0,206],["Pineapple (1 cup chunks)","snacks",165,"1 cup (165g)",82,0.9,21.6,0.2,2.3,16.3,0,2,0,180],["Strawberries (1 cup)","snacks",150,"1 cup (150g)",48,1.0,11.5,0.5,3.0,7.4,0,2,0,230],["Blueberries (1 cup)","snacks",148,"1 cup (148g)",84,1.1,21.4,0.5,3.6,14.7,0,1,0,114],["Kiwi (2 medium)","snacks",138,"2 kiwis (138g)",84,1.6,20.2,0.7,4.1,12.4,0,4,0,430],["Dragon Fruit (1 bowl)","snacks",150,"1 bowl (150g)",90,1.8,19.5,0.6,4.5,11.5,0,2,0,310],["Avocado (Half medium)","breakfast,snacks",75,"1/2 avocado (75g)",120,1.5,6.4,11.0,5.0,0.5,1.6,5,0,364],["Lychee / Litchi (10 pieces)","indian,snacks",100,"10 pieces (100g)",66,0.8,16.5,0.4,1.3,15.2,0.1,1,0,171],["Jamun (1 cup)","indian,snacks",135,"1 cup (135g)",81,1.0,21.0,0.3,1.2,14.0,0,19,0,106],["Custard Apple / Sitaphal","indian,snacks",150,"1 fruit pulp (150g)",141,3.1,35.4,0.4,6.6,22.0,0.1,14,0,370],["Pistachios / Pista (28g)","indian,snacks",28,"28g",159,5.7,7.7,12.8,3.0,2.2,1.6,0,0,291],["Raisins / Kishmish (2 tbsp)","indian,snacks",28,"28g",85,0.9,22.4,0.1,1.0,16.8,0,3,0,212],["Dried Figs / Anjeer (2 pcs)","indian,snacks",30,"2 pieces (30g)",75,1.0,19.2,0.3,2.9,14.4,0,3,0,204],["Chia Seeds (1 tbsp)","breakfast,snacks",14,"1 tbsp (14g)",68,2.3,5.9,4.3,4.8,0,0.5,2,0,57],["Flax Seeds / Alsi (1 tbsp)","breakfast,snacks",10,"1 tbsp (10g)",53,1.8,2.9,4.2,2.7,0.2,0.4,3,0,81],["Pumpkin Seeds (28g)","protein,snacks",28,"28g",158,8.6,3.0,13.9,1.7,0.4,2.5,2,0,229],["Sunflower Seeds (28g)","snacks",28,"28g",164,5.8,5.6,14.4,2.4,0.7,1.3,3,0,181],["Boiled Chicken Breast (150g)","protein",150,"150g boiled",232,45.0,0,4.2,0,0,1.2,95,124,360],["Grilled Chicken Thigh (150g)","protein",150,"150g cooked",295,37.5,0,15.5,0,0,4.2,125,142,345],["Whey Protein Concentrate (1 sc)","protein,snacks",35,"1 scoop (35g)",138,24.0,4.5,2.5,0.5,2.0,1.4,140,55,175],["Plant Protein Powder (1 sc)","protein,snacks",35,"1 scoop (35g)",132,24.0,4.0,2.2,2.0,1.0,0.5,210,0,120],["Mass Gainer Shake (100g)","protein,snacks",100,"100g powder",385,18.0,72.0,3.0,2.0,14.0,1.2,180,35,310],["Overnight Oats with Milk & Chia","breakfast,dairy",280,"1 jar (280g)",365,15.5,51.0,11.2,9.2,11.5,3.4,95,15,420],["Protein Oats (Oats + 1 Whey)","breakfast,protein",280,"1 bowl (280g)",358,32.6,43.6,5.7,6.5,2.1,1.5,133,45,376],["Peanut Butter Oatmeal Bowl","breakfast,protein",260,"1 bowl (260g)",395,15.2,48.0,16.5,8.2,8.5,3.2,125,0,410],["Whey Banana Peanut Butter Shake","breakfast,protein,snacks",350,"1 shaker (350ml)",425,35.5,42.0,13.8,5.2,18.5,3.2,210,50,740],["Protein Coffee (Proffee)","breakfast,protein,snacks",280,"1 glass (280ml)",145,25.0,5.5,2.2,0.5,3.5,1.0,145,45,280],["Tofu Bhurji (Indian Spiced)","indian,protein",160,"1 bowl (160g)",215,18.5,8.5,12.5,3.4,3.0,1.8,380,0,340],["Tofu Tikka (Grilled)","indian,protein",160,"6 pieces (160g)",220,19.5,8.0,12.2,3.2,2.5,1.9,410,0,320],["Tempeh (Cooked, 100g)","protein",100,"100g",192,20.3,7.6,10.8,5.0,0,2.5,9,0,412],["Edamame (Boiled Shelled)","protein,snacks",100,"1 bowl (100g)",121,11.9,8.9,5.2,5.2,2.2,0.6,6,0,436],["White Bread (2 slices)","breakfast",55,"2 slices (55g)",146,4.8,27.5,1.8,1.4,3.2,0.4,265,0,62],["Multigrain Bread (2 slices)","breakfast",65,"2 slices (65g)",172,7.4,29.0,3.0,4.8,3.0,0.5,280,0,165],["Sourdough Bread (2 slices)","breakfast",80,"2 slices (80g)",215,8.2,42.0,1.4,2.4,1.8,0.3,440,0,95],["Peanut Butter Banana Toast","breakfast,snacks",145,"1 slice + PB + banana",295,8.2,36.0,13.5,4.8,10.5,2.4,195,0,380],["Protein Pancakes (Oats + Whey)","breakfast,protein",160,"2 pancakes (160g)",295,26.5,31.0,7.2,4.5,4.0,1.8,220,186,310],["French Toast (2 slices)","breakfast",140,"2 slices (140g)",315,11.5,36.0,13.8,1.8,9.5,4.6,390,185,180],["Tuna Canned in Water (100g)","protein",100,"100g",116,25.5,0,0.8,0,0,0.2,247,42,237],["Grilled Tilapia / Basa (150g)","protein",150,"150g cooked",192,39.0,0,4.0,0,0,1.2,85,85,495],["Boiled / Grilled Prawns (120g)","protein",120,"120g",119,27.4,0.2,0.4,0,0,0.1,133,227,290],["Cooked Quinoa (1 cup)","protein",185,"1 cup (185g)",222,8.1,39.4,3.6,5.2,1.6,0.4,13,0,318],["Steamed Broccoli (150g)","",150,"1 cup (150g)",52,3.6,10.8,0.6,4.9,2.1,0.1,61,0,440],["Green Salad (Cucumber Tomato)","indian",150,"1 bowl (150g)",38,1.5,8.2,0.3,2.4,4.2,0,15,0,310],["Caesar Salad with Chicken","protein",260,"1 bowl (260g)",365,32.0,14.0,20.0,3.5,3.2,5.2,680,92,460],["Hummus (3 tbsp)","snacks",45,"3 tbsp (45g)",105,3.5,9.0,6.2,2.7,0.4,0.9,185,0,110],["Mustard Oil (1 tbsp)","indian",14,"1 tbsp (14g)",124,0,0,14.0,0,0,1.6,0,0,0],["Coconut Oil (1 tbsp)","indian",14,"1 tbsp (14g)",121,0,0,13.5,0,0,11.2,0,0,0],["Mayonnaise (1 tbsp)","fastfood",15,"1 tbsp (15g)",98,0.2,0.4,10.6,0,0.3,1.6,95,6,3],["Tomato Ketchup (1 tbsp)","fastfood",17,"1 tbsp (17g)",19,0.2,4.5,0,0.1,3.8,0,154,0,52],["Green Mint Chutney (2 tbsp)","indian",30,"2 tbsp (30g)",22,0.8,4.0,0.4,1.2,0.8,0,145,0,110],["Mango Pickle / Achar (1 tbsp)","indian",15,"1 tbsp (15g)",42,0.4,2.8,3.2,0.6,0.8,0.4,340,0,35],["Roasted Papad (1 piece)","indian,snacks",15,"1 papad (15g)",52,3.2,8.8,0.4,1.6,0.2,0.1,210,0,115],["Fried Papad (1 piece)","indian,snacks",18,"1 papad (18g)",85,3.2,8.8,4.2,1.6,0.2,0.8,215,0,115],["Masala Papad (1 topped)","indian,snacks",55,"1 papad (55g)",95,3.8,12.0,3.6,2.2,1.8,0.6,290,0,185],["Jaggery / Gur (1 tbsp)","indian",15,"1 tbsp (15g)",57,0.1,14.2,0,0,13.5,0,4,0,65],["Honey (1 tbsp)","breakfast,snacks",21,"1 tbsp (21g)",64,0.1,17.3,0,0,17.2,0,1,0,11],["Nutella Spread (1 tbsp)","breakfast,snacks",15,"1 tbsp (15g)",81,1.0,8.6,4.6,0.5,8.4,1.6,6,0,61],["Mixed Fruit Jam (1 tbsp)","breakfast",20,"1 tbsp (20g)",56,0.1,13.8,0,0.2,12.5,0,8,0,14],["Cheddar Cheese (30g)","dairy,protein",30,"30g",121,7.5,0.4,10.0,0,0.1,6.3,186,32,29],["Feta Cheese (30g)","dairy,protein",30,"30g",79,4.3,1.2,6.4,0,1.2,4.5,335,27,19],["Cream Cheese (1 tbsp)","dairy",15,"1 tbsp (15g)",51,0.9,0.8,5.0,0,0.6,3.0,48,15,20],["Condensed Milk / Milkmaid (1 tbsp)","indian,dairy",20,"1 tbsp (20g)",65,1.6,11.0,1.7,0,10.8,1.1,25,7,74],["Milk Powder (2 tbsp)","indian,dairy,protein",20,"2 tbsp (20g)",98,5.2,7.6,5.2,0,7.6,3.3,74,19,265],["Soya Chaap Tikka (Dry)","indian,fastfood,protein",180,"1 plate (180g)",290,22.0,18.0,14.0,4.2,3.0,2.8,640,6,365],["Air-Fried Soya Chaap (180g)","indian,protein",180,"180g",245,23.5,18.5,8.5,4.5,2.8,1.6,560,4,370],["Soya Chaap Pakora (5 pcs)","indian,fastfood,protein,snacks",150,"5 pieces (150g)",320,16.5,24.0,17.5,3.8,1.8,3.6,510,0,295],["Chilli Gobhi (Indo-Chinese)","indian,fastfood",190,"1 plate (190g)",325,6.5,39.0,15.8,4.4,6.8,2.8,790,0,305],["Soya Chilli (High Protein)","indian,fastfood,protein",190,"1 plate (190g)",295,23.5,26.0,10.8,6.2,5.5,1.8,760,0,440],["Chilli Tofu (Indo-Chinese)","indian,fastfood,protein",200,"1 bowl (200g)",275,17.5,20.0,13.8,3.8,4.8,2.2,720,0,340],["Chilli Garlic Potato Bites (10 pcs)","fastfood,snacks",130,"10 pieces (130g)",315,4.5,41.0,14.8,3.5,2.2,2.8,540,0,410],["Cheese Corn Balls (5 pcs)","fastfood,dairy,snacks",125,"5 pieces (125g)",345,10.5,32.0,19.5,2.2,3.5,8.5,580,32,175],["Onion Rings (6 pieces)","fastfood,snacks",110,"6 rings (110g)",315,4.2,36.0,17.2,2.6,4.5,3.0,490,0,145],["Mozzarella Cheese Sticks (4 pcs)","fastfood,dairy,snacks",120,"4 sticks (120g)",365,16.5,28.0,21.0,1.6,2.2,9.8,720,45,135],["Fish Finger (4 pieces)","fastfood,protein,snacks",120,"4 pieces (120g)",285,17.5,22.0,14.2,1.2,1.2,2.8,520,48,265],["Cheese Chilli Toast (2 slices)","indian,fastfood,dairy,snacks",125,"2 toasts (125g)",335,12.5,33.0,17.0,2.2,3.5,9.2,620,38,155],["Aloo Bonda / Batata Vada (2 pcs)","indian,fastfood,snacks",120,"2 pieces (120g)",295,5.8,38.0,13.5,3.6,2.0,2.8,410,0,310],["Punugulu (6 pieces)","indian,fastfood,snacks",110,"6 pieces (110g)",265,6.0,34.0,11.8,2.2,1.2,2.2,350,0,145],["Mysore Bonda (4 pieces)","indian,fastfood,snacks",110,"4 pieces (110g)",295,5.6,36.0,14.2,1.8,1.5,2.8,360,0,125],["Mirchi Bajji (2 pieces)","indian,fastfood,snacks",110,"2 pieces (110g)",265,5.5,30.0,13.8,3.2,2.0,2.6,380,0,225],["Pazham Pori (Banana Fritter)","indian,snacks",100,"1 piece (100g)",265,3.2,41.0,9.8,2.4,14.0,3.8,145,0,285],["Chana Sundal (South Indian)","indian,protein,snacks",120,"1 bowl (120g)",195,9.2,29.0,4.8,8.2,3.8,2.4,240,0,340],["Ragi Malt / Java Porridge","indian,breakfast",250,"1 glass (250ml)",135,3.8,27.0,1.2,3.6,5.5,0.4,85,4,185],["Jowar Upma","indian,breakfast",180,"1 bowl (180g)",215,5.5,38.0,4.8,5.2,1.8,0.8,340,0,210],["Bajra Khichdi","indian",220,"1 bowl (220g)",275,8.2,45.0,6.8,6.5,1.4,2.8,390,10,295],["Kuttu ki Poori (2 pcs)","indian",70,"2 pooris (70g)",245,6.2,32.0,10.5,4.5,1.0,2.0,165,0,215],["Samak Rice Pulao (Fasting)","indian",180,"1 bowl (180g)",245,5.2,42.0,6.2,4.4,1.8,2.2,310,8,180],["Makhana Kheer (Fasting)","indian,dairy,snacks",150,"1 bowl (150g)",215,5.8,29.0,8.2,1.4,19.5,4.8,62,20,225],["Sabudana Kheer","indian,dairy,snacks",150,"1 bowl (150g)",235,4.8,38.0,6.8,0.4,22.0,4.2,58,18,180],["Oats Idli (3 pieces)","indian,breakfast",130,"3 idlis (130g)",185,6.8,31.0,3.6,4.8,1.2,0.6,260,0,190],["Ragi Dosa (1 crispy)","indian,breakfast",95,"1 dosa (95g)",162,4.2,29.0,3.2,4.2,0.8,0.5,240,0,185],["Oats Poha","indian,breakfast",180,"1 bowl (180g)",225,7.8,36.5,5.5,5.6,2.4,0.8,330,0,245],["Quinoa Poha","indian,breakfast,protein",180,"1 bowl (180g)",235,8.2,37.0,5.8,5.2,2.6,0.8,330,0,295],["Quinoa Upma","indian,breakfast,protein",180,"1 bowl (180g)",230,8.0,36.0,5.8,5.0,2.4,0.8,340,0,290],["Oats Khichdi (Moong Dal)","indian,breakfast,protein",220,"1 bowl (220g)",235,11.2,36.0,4.8,7.2,1.6,1.2,360,0,340],["Daliya Khichdi (Vegetable)","indian",220,"1 bowl (220g)",225,8.8,38.0,4.2,7.5,1.8,1.0,360,0,330],["Soya Granules Paratha","indian,breakfast,protein",120,"1 paratha (120g)",285,16.5,36.0,8.2,5.6,1.6,1.6,360,0,340],["Palak Paratha (Spinach)","indian,breakfast",85,"1 paratha (85g)",215,5.8,32.0,7.2,4.4,1.0,1.8,285,0,265],["Cheese Paratha","indian,breakfast,dairy",115,"1 paratha (115g)",365,13.5,36.0,18.5,3.2,1.4,9.8,540,38,155],["Khoya Parantha (Sweet Mawa)","indian,dairy,snacks",120,"1 paratha (120g)",395,9.5,48.0,18.5,2.8,19.5,10.2,165,42,185],["Protein Roti (Atta + Soya)","indian,protein",45,"1 roti (45g)",135,7.5,21.0,2.2,4.2,0.8,0.3,115,0,195],["Besan Roti (Gram Flour)","indian,protein",45,"1 roti (45g)",142,7.8,21.5,2.8,4.8,1.4,0.4,125,0,265],["Oats Roti (1 medium)","indian",45,"1 roti (45g)",132,4.8,23.0,2.4,3.8,0.4,0.4,110,0,145],["Soya Pulao (High Protein)","indian,protein",220,"1 bowl (220g)",310,16.5,46.0,6.5,5.8,2.4,1.6,440,4,385],["Egg Pulao (2 Eggs)","indian,protein",240,"1 bowl (240g)",385,17.0,47.0,14.5,2.8,2.2,4.0,520,372,245],["Chicken Pulao","indian,protein",250,"1 bowl (250g)",395,25.0,46.0,12.2,2.6,2.2,3.4,560,76,330],["Paneer Pulao","indian,protein,dairy",230,"1 bowl (230g)",385,14.5,47.0,15.5,3.4,2.6,7.2,490,36,240],["Egg Dosa (1 Egg)","indian,breakfast,protein",140,"1 dosa (140g)",255,10.8,30.0,9.8,1.6,1.2,2.4,360,186,175],["Cheese Dosa","indian,breakfast,dairy",120,"1 dosa (120g)",265,10.2,30.0,11.5,1.6,1.2,5.8,495,24,145],["Butter Masala Dosa","indian,breakfast,dairy",200,"1 dosa (200g)",445,7.6,56.0,21.0,4.8,2.6,7.8,640,28,375],["Schezwan Masala Dosa","indian,fastfood,breakfast",200,"1 dosa (200g)",415,7.8,58.0,16.5,4.8,3.5,3.2,740,0,385],["Chicken Clear Soup","indian,protein",250,"1 bowl (250ml)",110,16.5,4.5,2.8,1.0,1.5,0.7,460,42,290],["Mutton Paya Soup","indian,protein",250,"1 bowl (250ml)",245,18.0,4.0,17.5,0.5,1.0,6.8,540,72,280],["Lentil / Dal Soup","indian,protein",250,"1 bowl (250ml)",165,10.8,25.0,2.4,6.8,2.2,0.4,360,0,390],["Palak Soup (Spinach)","indian",240,"1 bowl (240ml)",95,4.2,11.0,3.8,3.6,2.8,1.6,390,8,540],["Mushroom Cream Soup","dairy",240,"1 bowl (240ml)",165,4.5,14.0,10.2,1.8,3.5,5.2,520,26,310],["Chicken Salami (3 slices)","protein,snacks",45,"3 slices (45g)",98,9.5,1.2,6.0,0,0.5,1.8,420,38,115],["Chicken Sausage (2 pieces)","breakfast,protein",90,"2 sausages (90g)",175,15.0,2.5,11.5,0,0.8,3.4,620,58,185],["Grilled Chicken Salad","protein",220,"1 bowl (220g)",285,38.0,10.5,9.5,3.8,4.2,2.0,390,102,540],["Boiled Chickpea Salad","indian,protein,snacks",200,"1 bowl (200g)",245,12.5,40.5,4.2,10.5,7.5,0.4,240,0,520],["Sprouted Moong + Paneer Chaat","indian,protein,dairy,snacks",200,"1 bowl (200g)",265,19.5,24.5,10.2,6.4,4.8,5.8,260,28,440],["Roasted Soybeans (Crunchy)","indian,protein,snacks",30,"30g",135,12.0,9.5,6.0,5.0,1.5,0.8,120,0,410],["Peanut Chaat (Masala Sing)","indian,protein,snacks",80,"1 bowl (80g)",255,10.2,14.0,18.8,4.0,3.8,2.6,260,0,340],["Makhana Bhel (Healthy Chaat)","indian,snacks",95,"1 bowl (95g)",165,4.8,28.5,3.6,3.8,4.0,0.6,260,0,265],["Kurkure Bhel (Street Chaat)","indian,fastfood,snacks",110,"1 plate (110g)",295,5.0,38.0,13.8,3.0,4.2,4.8,480,0,220],["Beetroot Carrot Juice","indian,breakfast,snacks",240,"1 glass (240ml)",98,2.6,22.0,0.4,2.8,15.5,0,145,0,680],["ABC Juice (Apple Beet Carrot)","indian,breakfast,snacks",250,"1 glass (250ml)",112,2.2,26.5,0.4,3.0,19.5,0,110,0,590],["Pomegranate Juice (Fresh)","indian,snacks",240,"1 glass (240ml)",134,0.4,32.7,0.7,0.2,31.5,0.2,22,0,533],["Fresh Lime Soda (Sweet & Salt)","indian,snacks",250,"1 glass (250ml)",75,0.1,19.0,0,0.1,17.5,0,290,0,42],["Mint Mojito (Virgin)","snacks",250,"1 glass (250ml)",105,0.2,26.5,0,0.4,24.0,0,35,0,65],["Frappuccino / Blended Cold Coffee","fastfood,dairy,snacks",350,"1 tall cup (350ml)",340,6.8,52.0,11.8,0.5,46.0,7.4,185,34,310],["Hot Chocolate (Milk + Cocoa)","dairy,snacks",240,"1 mug (240ml)",215,8.2,28.0,8.0,2.0,24.0,4.8,115,22,420],["Green Tea (Plain)","snacks",200,"1 cup (200ml)",2,0,0,0,0,0,0,2,0,20],["Kulhad Chai (Extra Malai)","indian,dairy,snacks",150,"1 kulhad (150ml)",135,3.2,15.5,6.8,0,13.5,4.2,42,18,135],["Lassi with Malai (Punjabi)","indian,dairy,snacks",280,"1 kulhad (280ml)",315,7.8,38.0,14.5,0,33.0,9.2,95,42,295],["Kesar Pista Lassi","indian,dairy,snacks",250,"1 glass (250ml)",255,7.0,35.0,9.5,0.8,30.0,4.8,84,20,295],["Chilled Rose Milk","indian,dairy,snacks",250,"1 glass (250ml)",215,7.5,29.0,7.5,0,28.0,4.8,102,24,345],["Dry Fruit Milkshake","indian,dairy,snacks",300,"1 glass (300ml)",345,11.5,34.0,18.5,2.4,24.0,6.5,112,24,510],["Chikoo Milkshake","indian,dairy,snacks",300,"1 glass (300ml)",285,8.2,46.0,8.5,5.2,34.0,5.0,115,24,540],["Strawberry Milkshake","dairy,snacks",300,"1 glass (300ml)",275,7.8,42.0,8.5,1.8,36.0,5.2,112,26,420],["Sattu Ladoo (1 piece)","indian,protein,snacks",40,"1 ladoo (40g)",175,5.5,23.0,6.8,3.2,12.5,3.2,14,12,165],["Dates & Nuts Energy Ladoo","indian,snacks",30,"1 ladoo (30g)",132,3.2,16.5,6.2,2.4,12.5,0.9,4,0,175],["Protein Ladoo (Whey + Oats)","protein,snacks",35,"1 ladoo (35g)",148,10.2,13.5,6.0,2.2,4.0,1.2,65,12,145],["Hot Gulab Jamun with Ice Cream","indian,dairy,snacks",120,"1 bowl (120g)",320,5.0,43.5,14.0,0.8,36.0,7.5,91,43,205],["Jalebi with Rabri","indian,dairy,snacks",140,"1 plate (140g)",445,7.5,64.0,17.8,0.4,49.0,8.8,82,32,235],["Kala Jamun with Rabri","indian,dairy,snacks",130,"1 bowl (130g)",385,8.2,52.0,16.5,0.3,41.0,9.2,95,42,245],["Brownie with Ice Cream","fastfood,dairy,snacks",130,"1 bowl (130g)",420,6.3,53.0,21.0,2.5,39.0,10.9,221,69,265],["Egg Bhurji with 2 Rotis","indian,breakfast,protein",210,"1 meal (210g)",433,20.2,46.4,18.7,6.8,3.5,4.8,580,372,395],["Paneer Bhurji with 2 Rotis","indian,protein",220,"1 meal (220g)",523,25.9,48.7,25.2,7.2,4.4,12.6,650,64,405],["Dal Tadka with 2 Rotis","indian",270,"1 meal (270g)",423,17.6,69.6,8.7,13.2,3.4,2.0,660,0,575],["Chicken Curry with 2 Rotis","indian,protein",290,"1 meal (290g)",518,37.4,49.7,18.7,7.6,4.0,4.2,780,96,595],["Chicken Breast + Rice + Broccoli","protein",420,"1 fitness bowl",505,54.4,55.3,6.4,5.5,2.2,1.7,174,128,879],["Soya Chunks + Rice Bowl","indian,protein",310,"1 bowl (310g)",378,30.3,61.0,0.7,7.1,2.1,0.2,17,0,505],["Soya Chaap Curry + 2 Rotis","indian,protein",290,"1 meal (290g)",558,28.9,63.2,21.2,10.0,5.5,5.2,950,12,595],["Malai Chaap + 1 Rumali Roti","indian,fastfood,protein,dairy",255,"1 meal (255g)",620,27.7,52.0,33.3,5.3,5.0,13.8,845,48,425],["Tandoori Chaap + 1 Rumali Roti","indian,fastfood,protein",255,"1 meal (255g)",490,29.2,54.5,17.0,6.0,4.3,3.5,855,8,455],["Chilli Potato + Veg Momos Combo","indian,fastfood",320,"1 street combo",565,11.2,84.0,20.0,6.5,9.2,3.4,1120,0,580],["Chilli Potato + Veg Chowmein","indian,fastfood",340,"1 street combo",645,11.8,94.0,24.5,7.2,10.5,4.4,1380,0,620],["Veg Noodles + Chilli Paneer","indian,fastfood,protein",360,"1 combo (360g)",640,22.5,68.0,30.5,5.8,7.8,10.5,1380,42,395],["Fried Rice + Veg Manchurian","indian,fastfood",360,"1 combo (360g)",625,12.8,88.0,24.5,6.5,8.5,4.6,1480,0,415],["Chole Bhature + Lassi Combo","indian,fastfood,dairy",570,"1 full combo",830,22.7,110.0,33.0,9.5,34.0,11.3,1065,20,740],["Aloo Paratha + White Butter","indian,breakfast,dairy",125,"1 paratha + makhan",392,6.3,43.0,21.9,4.5,1.8,10.4,392,39,298],["Aloo Paratha + Dahi & Butter","indian,breakfast,dairy",230,"1 paratha + dahi + butter",435,11.5,50.0,21.0,4.5,8.6,10.2,510,42,530],["Paneer Paratha + Dahi","indian,breakfast,protein,dairy",240,"1 paratha + dahi",415,17.5,42.5,19.2,4.0,8.2,9.4,470,42,400],["Poha + Masala Chai Combo","indian,breakfast",330,"1 bowl poha + chai",348,7.9,57.5,9.6,3.2,14.3,3.1,412,10,295],["Bun Maska + Irani Chai","indian,breakfast,dairy,snacks",235,"1 combo (235g)",383,8.6,52.5,15.1,1.5,21.0,8.6,317,38,200],["Idli Vada Sambar Combo","indian,breakfast",240,"2 idli + 1 vada + sambar",315,9.8,50.0,8.4,5.2,2.8,1.5,540,0,345],["Chole Kulche (2 Butter Kulche)","indian,fastfood,breakfast",310,"1 plate (310g)",565,16.0,84.0,18.5,9.8,5.8,7.6,860,26,465],["Soya Tikka Masala","indian,protein",210,"1 bowl (210g)",325,24.0,20.0,16.5,5.2,4.2,4.2,680,12,430],["Soya Paneer Bhurji Mix","indian,protein",180,"1 bowl (180g)",265,24.0,11.5,13.5,4.2,2.8,5.6,420,32,340],["Tofu Palak (Vegan)","indian,protein",200,"1 bowl (200g)",215,15.8,10.5,12.5,5.2,2.6,1.8,420,0,560],["Tofu Matar Masala","indian,protein",200,"1 bowl (200g)",230,15.2,16.5,11.8,5.0,3.8,1.8,440,0,420],["Air-Fried Paneer Tikka (150g)","indian,protein,dairy",150,"150g",265,22.0,7.0,16.5,1.6,2.5,9.5,390,54,230],["Air-Fried French Fries (120g)","snacks",120,"120g",165,3.2,29.0,4.2,3.2,0.8,0.6,185,0,520],["Baked Samosa (Air Fried, 1 pc)","indian,snacks",90,"1 samosa (90g)",175,4.6,30.0,4.2,2.8,1.8,1.0,360,0,210],["Grilled Chicken Shawarma (No Mayo)","protein,fastfood",220,"1 lean roll",365,30.0,40.0,9.0,3.4,3.2,2.2,680,72,360],["Egg White Bhurji (6 Whites)","indian,breakfast,protein",220,"6 whites + veggies",155,22.5,6.5,4.2,1.8,2.8,0.8,420,0,410],["Greek Yogurt + Whey Bowl","breakfast,protein,dairy",200,"1 bowl (200g)",249,41.5,9.8,4.7,0.5,7.5,2.8,191,60,400],["Grilled Fish Tikka (6 pcs)","indian,protein",160,"6 pieces (160g)",235,32.0,4.5,9.5,0.8,1.2,2.2,460,82,495],["Tandoori Prawns (6 pcs)","indian,protein",150,"6 prawns (150g)",195,29.0,4.0,6.8,0.6,1.0,1.8,490,210,355],["Mutton Tikka (6 pcs)","indian,protein",160,"6 pieces (160g)",325,30.0,4.5,20.5,0.6,1.2,8.4,510,96,385],["Tandoori Paneer Momos (6 pcs)","indian,fastfood,protein,snacks",195,"6 momos (195g)",425,16.5,42.0,21.0,2.8,3.5,8.8,660,38,225],["Chicken Tandoori Momos (6 pcs)","indian,fastfood,protein,snacks",195,"6 momos (195g)",415,22.0,40.0,18.5,2.2,3.2,5.4,680,58,275],["Kurkure Paneer Momos (6 pcs)","indian,fastfood,protein,snacks",195,"6 momos (195g)",465,15.0,48.0,23.8,2.6,3.2,8.2,690,32,215],["Moong Dal Pakora / Mangode (6 pcs)","indian,fastfood,snacks",110,"6 pieces (110g)",275,9.8,32.0,12.0,4.5,1.6,2.4,380,0,295],["Chicken Pakora (6 pieces)","indian,fastfood,protein,snacks",150,"6 pieces (150g)",345,26.0,16.0,19.5,1.4,1.2,4.0,540,88,295],["Fish Pakora (Amritsari, 5 pcs)","indian,fastfood,protein,snacks",150,"5 pieces (150g)",335,24.5,18.0,18.2,1.5,1.0,3.4,520,74,360],["Soya Tikki / Cutlet (2 pcs)","indian,protein,snacks",100,"2 tikkis (100g)",195,14.5,20.0,6.5,4.8,1.8,1.0,320,0,340],["Oats Paneer Cutlet (2 pcs)","indian,protein,snacks",100,"2 cutlets (100g)",215,12.0,21.0,9.2,3.6,1.6,4.2,290,22,210],["Aloo Tikki (Plain 1 piece)","indian,fastfood,snacks",85,"1 tikki (85g)",165,3.0,24.0,6.5,2.4,1.4,1.4,240,0,245],["Paneer Tikki (1 piece)","indian,protein,snacks",85,"1 tikki (85g)",195,9.5,14.0,11.2,1.8,1.5,4.8,260,24,155],["Sambar Rice (South Indian)","indian",260,"1 bowl (260g)",295,9.2,54.0,4.8,5.6,3.2,1.2,520,0,340],["Rasam Rice (South Indian)","indian",260,"1 bowl (260g)",245,5.8,49.0,2.6,2.0,2.4,0.6,430,0,240],["Kala Chana + Rice Bowl","indian,protein",320,"1 bowl (320g)",415,15.5,74.0,6.4,9.6,4.0,1.1,410,0,480],["Moong Dal Khichdi + Curd","indian,dairy",340,"1 comfort meal",385,16.2,56.5,9.8,6.8,7.6,4.8,650,20,565],["Boiled Potato (Plain, 150g)","indian",150,"1 medium (150g)",130,2.8,30.0,0.2,2.7,1.3,0,6,0,568],["Raw Cucumber (Kheera, 150g)","indian,snacks",150,"1 medium (150g)",22,1.0,5.4,0.2,0.8,2.5,0,3,0,220],["Boiled Green Peas (Matar)","indian",100,"1 bowl (100g)",84,5.4,15.6,0.2,5.5,5.9,0,3,0,271],["Boiled Chickpeas (Kabuli Chana)","indian,protein",150,"1 cup (150g)",246,13.3,41.0,3.9,11.4,7.2,0.4,10,0,436],["Boiled Kidney Beans (Rajma)","indian,protein",150,"1 cup (150g)",191,13.0,34.2,0.8,9.6,0.5,0.1,3,0,608],["Boiled Moong Sprouts (Plain)","indian,protein,snacks",100,"1 bowl (100g)",105,7.5,19.0,0.4,4.8,2.2,0.1,12,0,265],["Soaked Almonds (10 pieces)","indian,breakfast,snacks",12,"10 almonds (12g)",70,2.6,2.6,6.0,1.5,0.5,0.5,0,0,88],["Chocolate Peanut Butter (2 tbsp)","breakfast,snacks",32,"2 tbsp (32g)",198,6.8,10.5,14.5,2.4,6.5,3.2,115,0,195],["Almond Butter (Natural, 2 tbsp)","breakfast,snacks",32,"2 tbsp (32g)",196,6.7,6.0,17.8,3.3,1.4,1.4,2,0,239],["Protein Bar (20g Generic)","protein,snacks",60,"1 bar (60g)",215,20.0,22.0,7.5,6.0,4.0,3.2,190,10,180],["Rice Cakes with Peanut Butter","snacks,protein",42,"2 cakes + PB",212,7.0,19.5,12.5,2.8,2.0,2.4,130,0,210],["Quesadilla (Cheese & Veg)","fastfood,dairy",180,"1 quesadilla (180g)",415,17.5,38.0,21.5,4.2,3.2,10.8,760,52,245],["Chicken Quesadilla","fastfood,protein,dairy",210,"1 quesadilla (210g)",485,32.0,37.0,23.0,3.6,3.0,11.2,840,92,340],["Chicken Caesar Wrap","fastfood,protein",220,"1 wrap (220g)",435,29.0,36.0,19.5,3.6,3.2,5.4,780,82,365],["Peri Peri Chicken Rice Bowl","fastfood,protein",340,"1 bowl (340g)",520,36.0,58.0,15.5,4.8,4.5,3.6,840,88,540],["Teriyaki Paneer Rice Bowl","indian,protein",330,"1 bowl (330g)",540,22.5,62.0,22.0,4.5,9.5,9.8,860,48,420]];
+    const FOOD_DATABASE = RAW_FOOD_ITEMS.map(r => ({
+      name: r[0], tags: r[1] ? r[1].split(",") : [], baseGrams: r[2], serving: r[3],
+      calories: r[4], protein: r[5], carbs: r[6], fat: r[7], fiber: r[8],
+      sugar: r[9], saturatedFat: r[10], sodium: r[11], cholesterol: r[12], potassium: r[13]
+    }));
 
     const SAMPLE_AI_MEALS = {
       'chicken-bowl': {
@@ -1917,24 +2206,81 @@
     // ==================== 5-HOUR MOTIVATION QUOTES ====================
     const FIVE_HOURS_MS = 5 * 60 * 60 * 1000;
     const MOTIVATION_QUOTES = [
-      { category: 'Discipline', text: 'Nobody is coming to save your physique. Lift, log, and stop negotiating with your excuses.', author: 'No Excuses' },
-      { category: 'Dark Focus', text: 'Comfort is a slow poison. Stay hungry, stay sharp.', author: 'Cold Discipline' },
-      { category: 'Reality', text: 'Your feelings do not burn calories. Discipline does.', author: 'Hard Truth' },
-      { category: 'Standards', text: 'Stop eating like you do not care, then complaining like you do.', author: 'Own It' },
-      { category: 'Mindset', text: 'The pain of discipline lasts minutes. Regret in the mirror lasts years.', author: 'Choose Your Pain' },
-      { category: 'Truth', text: 'Your body is the receipt for every choice you made in private.', author: 'No Hiding' },
-      { category: 'Grit', text: 'Nobody cares how tired you are. Do the work anyway.', author: 'Relentless' },
-      { category: 'Control', text: 'Either control your appetite or let it control your life.', author: 'Self-Mastery' },
-      { category: 'Accountability', text: 'Track every gram. Lying to the app only shows up on your body.', author: 'Zero Lies' },
-      { category: 'Edge', text: 'Motivation dies by Tuesday. Cold discipline wins the war.', author: 'Stay Locked In' },
-      { category: 'Focus', text: 'Excuses sound best to the person making them.', author: 'Cut The Noise' },
-      { category: 'Iron Will', text: 'Weak habits build a weak life. Cut them off.', author: 'No Mercy' },
-      { category: 'Action', text: 'You do not lack time. You lack standards.', author: 'Raise The Bar' },
-      { category: 'Resolve', text: 'Silence the voice inside that begs for comfort.', author: 'Mental Toughness' },
-      { category: 'Consistency', text: 'Every skipped workout and untracked bite is a vote for the version of you that you hate.', author: 'Daily Vote' },
-      { category: 'Execution', text: 'Stop waiting to feel ready. Move while it hurts.', author: 'Just Execute' },
-      { category: 'Clarity', text: 'You already know what to do. Stop pretending it is complicated.', author: 'Do The Work' },
-      { category: 'Hunger', text: 'Outwork your past self until you barely recognize them.', author: 'Relentless Growth' }
+      { category: "Discipline", text: "Nobody is coming to save your physique. Lift, log, and stop negotiating with your excuses.", author: "No Excuses" },
+      { category: "Dark Focus", text: "Comfort is a slow poison. Stay hungry, stay sharp.", author: "Cold Discipline" },
+      { category: "Reality", text: "Your feelings do not burn calories. Discipline does.", author: "Hard Truth" },
+      { category: "Standards", text: "Stop eating like you do not care, then complaining like you do.", author: "Own It" },
+      { category: "Mindset", text: "The pain of discipline lasts minutes. Regret in the mirror lasts years.", author: "Choose Your Pain" },
+      { category: "Truth", text: "Your body is the receipt for every choice you made in private.", author: "No Hiding" },
+      { category: "Grit", text: "Nobody cares how tired you are. Do the work anyway.", author: "Relentless" },
+      { category: "Control", text: "Either control your appetite or let it control your life.", author: "Self-Mastery" },
+      { category: "Accountability", text: "Track every gram. Lying to the app only shows up on your body.", author: "Zero Lies" },
+      { category: "Edge", text: "Motivation dies by Tuesday. Cold discipline wins the war.", author: "Stay Locked In" },
+      { category: "Focus", text: "Excuses sound best to the person making them.", author: "Cut The Noise" },
+      { category: "Iron Will", text: "Weak habits build a weak life. Cut them off.", author: "No Mercy" },
+      { category: "Action", text: "You do not lack time. You lack standards.", author: "Raise The Bar" },
+      { category: "Resolve", text: "Silence the voice inside that begs for comfort.", author: "Mental Toughness" },
+      { category: "Consistency", text: "Every skipped workout and untracked bite is a vote for the version of you that you hate.", author: "Daily Vote" },
+      { category: "Execution", text: "Stop waiting to feel ready. Move while it hurts.", author: "Just Execute" },
+      { category: "Clarity", text: "You already know what to do. Stop pretending it is complicated.", author: "Do The Work" },
+      { category: "Hunger", text: "Outwork your past self until you barely recognize them.", author: "Relentless Growth" },
+      { category: "Cold Truth", text: "A cheat meal turns into a cheat year when you have no spine.", author: "Stay Sharp" },
+      { category: "Brutal", text: "If you cannot control what goes on your fork, you cannot control your life.", author: "Self-Control" },
+      { category: "Shadow", text: "Do the boring work in the dark so the results scream in the light.", author: "Silent Grind" },
+      { category: "No Mercy", text: "Your future self is watching right now. Stop disappointing them.", author: "Own Today" },
+      { category: "Steel", text: "Cravings fade in ten minutes. Pride lasts all week.", author: "Outlast It" },
+      { category: "Focus", text: "Stop negotiating with the weak version of yourself.", author: "Zero Compromise" },
+      { category: "Truth", text: "The mirror never lies, even when your excuses sound convincing.", author: "Face Reality" },
+      { category: "Grit", text: "Sore today or soft forever. Pick one.", author: "Hard Choice" },
+      { category: "Dark Drive", text: "Train like nobody believes you can. Eat like you mean it.", author: "Prove It" },
+      { category: "Discipline", text: "Average habits produce an average body. Refuse average.", author: "Higher Standard" },
+      { category: "Mindset", text: "You do not deserve results from workouts you skipped.", author: "Earn Every Rep" },
+      { category: "Control", text: "Hunger is not an emergency. Stay on your plan.", author: "Master The Mind" },
+      { category: "Edge", text: "Stop restarting every Monday. Just stop quitting on Friday.", author: "Stay Consistent" },
+      { category: "Resolve", text: "Every time you say no to junk, your willpower gets heavier.", author: "Build Armor" },
+      { category: "Reality", text: "Sweat is cheaper than regret.", author: "Pay Now" },
+      { category: "Focus", text: "Nobody got strong by taking the easy option.", author: "Embrace Friction" },
+      { category: "Iron Will", text: "Lock in when you feel like quitting\u2014that is the only rep that counts.", author: "Push Through" },
+      { category: "Accountability", text: "If you ate it, log it. Hiding numbers does not hide calories.", author: "Brutal Honesty" },
+      { category: "Dark Truth", text: "Most people quit right before their body starts changing.", author: "Outlast Them" },
+      { category: "Standards", text: "Your goals do not care about your mood.", author: "Show Up" },
+      { category: "Grit", text: "Be harder than your excuses.", author: "Unbreakable" },
+      { category: "Discipline", text: "Routine beats talent when talent gets lazy.", author: "Daily Grind" },
+      { category: "Shadow", text: "Quietly become the strongest person in the room.", author: "Silent Work" },
+      { category: "Control", text: "Five seconds of taste is not worth five days of setback.", author: "Think Ahead" },
+      { category: "No Excuses", text: "Tired is a feeling, not an injury. Move.", author: "Keep Going" },
+      { category: "Clarity", text: "Eat for your mission, not for your boredom.", author: "Fuel With Purpose" },
+      { category: "Steel", text: "Obsession beats half-hearted effort every single time.", author: "All In" },
+      { category: "Truth", text: "You either suffer the weight of discipline or the weight of regret.", author: "Pick Your Weight" },
+      { category: "Mindset", text: "Stop looking for shortcuts. The hard road is the fastest one.", author: "No Shortcuts" },
+      { category: "Edge", text: "Make your discipline so loud your excuses go mute.", author: "Dominate" },
+      { category: "Resolve", text: "Do not break promises you made to yourself at 2 AM.", author: "Keep Your Word" },
+      { category: "Brutal", text: "Laziness feels good today and ruins tomorrow.", author: "Kill Laziness" },
+      { category: "Hunger", text: "Stay dissatisfied enough to keep improving.", author: "Never Settle" },
+      { category: "Dark Focus", text: "Turn frustration into reps and clean meals.", author: "Use The Fire" },
+      { category: "Grit", text: "When it gets uncomfortable, you are finally in the right place.", author: "Stay In It" },
+      { category: "Discipline", text: "Small betrayals of your diet add up to big regrets.", author: "Stay Strict" },
+      { category: "Reality", text: "Time will pass anyway. Spend it building a body you respect.", author: "Use Today" },
+      { category: "Control", text: "Be the boss of your cravings, not their servant.", author: "Take Command" },
+      { category: "Iron Will", text: "No applause, no audience\u2014just you and the standard.", author: "Pure Grit" },
+      { category: "Action", text: "Less talking about your diet. More living it.", author: "Silent Execution" },
+      { category: "Shadow", text: "Let them sleep. You have a standard to hit.", author: "Early & Late" },
+      { category: "Truth", text: "If it was easy, everyone would look like they train.", author: "Earn It" },
+      { category: "Edge", text: "Every clean meal is a brick in your armor.", author: "Stack Bricks" },
+      { category: "Resolve", text: "Stop giving your bad habits a second chance.", author: "Cut Them Cold" },
+      { category: "Focus", text: "You are one disciplined month away from a different mindset.", author: "30 Days Hard" },
+      { category: "Grit", text: "Do not lower the target. Raise your effort.", author: "Level Up" },
+      { category: "Dark Truth", text: "Comfort zones are where potential goes to rot.", author: "Step Out" },
+      { category: "Standards", text: "Respect yourself enough to finish what you started.", author: "Finish Strong" },
+      { category: "Mindset", text: "A bad day is not permission to burn the whole week.", author: "Reset Now" },
+      { category: "Control", text: "Read the label. Weigh the food. Own the outcome.", author: "Precision Wins" },
+      { category: "Steel", text: "Your mind quits at forty percent. Keep going.", author: "Beyond Limits" },
+      { category: "Discipline", text: "Consistency is boring\u2014and that is why almost nobody has it.", author: "Embrace Boring" },
+      { category: "No Mercy", text: "Kill the habit before it kills your progress.", author: "Stay Ruthless" },
+      { category: "Clarity", text: "Protein, water, sleep, iron. Repeat until undeniable.", author: "Simple Formula" },
+      { category: "Truth", text: "Results never negotiate with laziness.", author: "Pay The Price" },
+      { category: "Hunger", text: "Make the old version of you look like a stranger.", author: "Evolve" },
+      { category: "Iron Will", text: "Win today. Worry about tomorrow when it arrives.", author: "One Day At A Time" }
     ];
 
     let quoteManualOffset = 0;
@@ -1982,6 +2328,274 @@
       }
     }
 
+    // ==================== MIDNIGHT AUTO-DATE ROLLOVER ====================
+    let lastKnownTodayKey = formatDateKey(new Date());
+    let midnightCheckTimer = null;
+
+    function checkMidnightRollover() {
+      const realToday = formatDateKey(new Date());
+      if (realToday !== lastKnownTodayKey) {
+        const wasOnOldToday = state.currentDate === lastKnownTodayKey;
+        lastKnownTodayKey = realToday;
+        if (wasOnOldToday || currentView === 'dashboard') {
+          state.currentDate = realToday;
+          saveState();
+          renderDashboard(true);
+          showToast('New day started — switched to Today');
+        }
+      }
+    }
+
+    // ==================== REPORTS & ACTIVITY GRAPHS ====================
+    let reportRangeDays = 7;
+
+    function renderReportsView() {
+      const daysCount = reportRangeDays || 7;
+      const todayDt = new Date();
+      const series = [];
+      let sumCal = 0, sumProt = 0, sumWater = 0, sumBurn = 0, sumMins = 0, trackedDays = 0;
+
+      for (let i = daysCount - 1; i >= 0; i--) {
+        const d = new Date(todayDt.getFullYear(), todayDt.getMonth(), todayDt.getDate() - i);
+        const key = formatDateKey(d);
+        const rec = state.days[key];
+        const entries = rec && Array.isArray(rec.entries) ? rec.entries : [];
+        const exs = rec && Array.isArray(rec.exercises) ? rec.exercises : [];
+        const cal = entries.reduce((s, e) => s + (Number(e.calories) || 0), 0);
+        const prot = entries.reduce((s, e) => s + (Number(e.protein) || 0), 0);
+        const carbs = entries.reduce((s, e) => s + (Number(e.carbs) || 0), 0);
+        const fat = entries.reduce((s, e) => s + (Number(e.fat) || 0), 0);
+        const burn = exs.reduce((s, x) => s + (Number(x.calories) || 0), 0);
+        const mins = exs.reduce((s, x) => s + (Number(x.mins) || 0), 0);
+        const water = rec ? (Number(rec.water) || 0) : 0;
+
+        if (cal > 0 || water > 0 || burn > 0) trackedDays++;
+        if (cal > 0) { sumCal += cal; sumProt += prot; }
+        sumWater += water;
+        sumBurn += burn;
+        sumMins += mins;
+
+        series.push({
+          key,
+          shortLabel: daysCount <= 7 ? d.toLocaleDateString(undefined, { weekday: 'short' }).slice(0, 2) : String(d.getDate()),
+          cal: Math.round(cal),
+          pCal: Math.round(prot * 4),
+          cCal: Math.round(carbs * 4),
+          fCal: Math.round(fat * 9),
+          burn: Math.round(burn),
+          water: Math.round(water)
+        });
+      }
+
+      const calLoggedDays = series.filter(s => s.cal > 0).length || 1;
+      const waterLoggedDays = series.filter(s => s.water > 0).length || 1;
+      document.getElementById('rep-kpi-cal').textContent = Math.round(sumCal / calLoggedDays).toLocaleString();
+      document.getElementById('rep-kpi-prot').textContent = `${Math.round(sumProt / calLoggedDays)}g`;
+      document.getElementById('rep-kpi-burn').textContent = Math.round(sumBurn).toLocaleString();
+      document.getElementById('rep-kpi-mins').textContent = `${Math.round(sumMins)} active mins`;
+      document.getElementById('rep-kpi-water').textContent = `${Math.round(sumWater / waterLoggedDays).toLocaleString()} ml`;
+      document.getElementById('rep-kpi-days').textContent = `${trackedDays} of ${daysCount} days active`;
+      document.getElementById('rep-goal-badge').textContent = `Goal: ${state.goals.calories.toLocaleString()}`;
+
+      // 1. Calorie Area Line SVG
+      const goalCal = Math.max(500, state.goals.calories);
+      const maxCal = Math.max(goalCal * 1.2, ...series.map(s => s.cal), 500);
+      const W = 600, H = 170, padX = 24, padY = 18;
+      const plotW = W - padX * 2, plotH = H - padY * 2;
+      const goalY = padY + plotH - (goalCal / maxCal) * plotH;
+      const pts = series.map((s, idx) => {
+        const x = padX + (series.length > 1 ? (idx / (series.length - 1)) * plotW : plotW / 2);
+        const y = padY + plotH - (s.cal / maxCal) * plotH;
+        return { x, y, ...s };
+      });
+      const linePath = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+      const areaPath = `${linePath} L ${pts[pts.length - 1].x.toFixed(1)} ${(padY + plotH).toFixed(1)} L ${pts[0].x.toFixed(1)} ${(padY + plotH).toFixed(1)} Z`;
+      document.getElementById('rep-cal-chart').innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" class="w-full h-full overflow-visible">
+          <defs>
+            <linearGradient id="repCalArea" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#10b981" stop-opacity="0.32" />
+              <stop offset="100%" stop-color="#10b981" stop-opacity="0.02" />
+            </linearGradient>
+          </defs>
+          <line x1="${padX}" y1="${goalY.toFixed(1)}" x2="${W - padX}" y2="${goalY.toFixed(1)}" stroke="#94a3b8" stroke-dasharray="5 5" stroke-width="1.2" />
+          <path d="${areaPath}" fill="url(#repCalArea)" />
+          <path d="${linePath}" fill="none" stroke="#059669" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+          ${pts.map((p, i) => {
+            const showLbl = daysCount <= 7 || i % Math.ceil(daysCount / 7) === 0 || i === pts.length - 1;
+            return `
+              <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.cal > 0 ? 4 : 2.5}" fill="${p.cal > goalCal ? '#f43f5e' : '#059669'}" stroke="#ffffff" stroke-width="1.5"><title>${p.key}: ${p.cal} kcal</title></circle>
+              ${showLbl ? `<text x="${p.x.toFixed(1)}" y="${H - 2}" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="600">${p.shortLabel}</text>` : ''}
+            `;
+          }).join('')}
+        </svg>
+      `;
+
+      // 2. Stacked Macro Bars
+      const maxMacroCal = Math.max(...series.map(s => s.pCal + s.cCal + s.fCal), 500);
+      document.getElementById('rep-macro-chart').innerHTML = `
+        <div class="flex items-end gap-1.5 h-full pt-2 pb-5">
+          ${series.map((s, i) => {
+            const tot = s.pCal + s.cCal + s.fCal;
+            const hPct = tot > 0 ? Math.max(8, Math.round((tot / maxMacroCal) * 100)) : 4;
+            const pPct = tot > 0 ? (s.pCal / tot) * 100 : 0;
+            const cPct = tot > 0 ? (s.cCal / tot) * 100 : 0;
+            const fPct = tot > 0 ? (s.fCal / tot) * 100 : 0;
+            const showLbl = daysCount <= 7 || i % Math.ceil(daysCount / 7) === 0 || i === series.length - 1;
+            return `
+              <div class="flex-1 h-full flex flex-col justify-end items-center gap-1" title="${s.key}: P ${Math.round(s.pCal/4)}g, C ${Math.round(s.cCal/4)}g, F ${Math.round(s.fCal/9)}g">
+                <div class="w-full max-w-[24px] bg-slate-100 rounded-md overflow-hidden flex flex-col-reverse" style="height:${hPct}%">
+                  ${tot > 0 ? `
+                    <div style="height:${pPct}%" class="w-full bg-emerald-500"></div>
+                    <div style="height:${cPct}%" class="w-full bg-cyan-500"></div>
+                    <div style="height:${fPct}%" class="w-full bg-amber-400"></div>
+                  ` : `<div class="w-full h-full bg-slate-200"></div>`}
+                </div>
+                <span class="text-[9px] font-semibold text-slate-400 h-3">${showLbl ? s.shortLabel : ''}</span>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      // 3. Exercise Burn Bars
+      const maxBurn = Math.max(...series.map(s => s.burn), 200);
+      document.getElementById('rep-exercise-chart').innerHTML = `
+        <div class="flex items-end gap-1.5 h-full pt-2 pb-5">
+          ${series.map((s, i) => {
+            const hPct = s.burn > 0 ? Math.max(10, Math.round((s.burn / maxBurn) * 100)) : 4;
+            const showLbl = daysCount <= 7 || i % Math.ceil(daysCount / 7) === 0 || i === series.length - 1;
+            return `
+              <div class="flex-1 h-full flex flex-col justify-end items-center gap-1" title="${s.key}: ${s.burn} kcal burned">
+                <div class="w-full max-w-[24px] rounded-md ${s.burn > 0 ? 'bg-gradient-to-t from-amber-500 to-amber-300' : 'bg-slate-200'}" style="height:${hPct}%"></div>
+                <span class="text-[9px] font-semibold text-slate-400 h-3">${showLbl ? s.shortLabel : ''}</span>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      // 4. Hydration Bars
+      const maxWater = Math.max(state.goals.water, ...series.map(s => s.water), 1000);
+      document.getElementById('rep-water-chart').innerHTML = `
+        <div class="flex items-end gap-1.5 h-full pt-2 pb-5">
+          ${series.map((s, i) => {
+            const hPct = s.water > 0 ? Math.max(8, Math.round((s.water / maxWater) * 100)) : 4;
+            const showLbl = daysCount <= 7 || i % Math.ceil(daysCount / 7) === 0 || i === series.length - 1;
+            return `
+              <div class="flex-1 h-full flex flex-col justify-end items-center gap-1" title="${s.key}: ${s.water} ml">
+                <div class="w-full max-w-[24px] rounded-md ${s.water > 0 ? 'bg-gradient-to-t from-sky-500 to-cyan-300' : 'bg-slate-200'}" style="height:${hPct}%"></div>
+                <span class="text-[9px] font-semibold text-slate-400 h-3">${showLbl ? s.shortLabel : ''}</span>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      // 5. Weight Progression Line Chart
+      const wLog = (state.weightLog || []).slice(-15);
+      const wEl = document.getElementById('rep-weight-chart');
+      const wRangeEl = document.getElementById('rep-weight-range');
+      if (wLog.length < 2) {
+        wRangeEl.textContent = wLog.length === 1 ? `${Number(wLog[0].kg).toFixed(1)} kg` : 'Log 2+ weigh-ins';
+        wEl.innerHTML = `<div class="h-full flex items-center justify-center text-xs text-slate-400 text-center px-4">Log your weight on at least 2 days from the Today dashboard to see your progression curve.</div>`;
+      } else {
+        const vals = wLog.map(w => Number(w.kg));
+        const minW = Math.min(...vals) - 0.8;
+        const maxW = Math.max(...vals) + 0.8;
+        const span = Math.max(1, maxW - minW);
+        const delta = vals[vals.length - 1] - vals[0];
+        wRangeEl.textContent = `${delta > 0 ? '+' : ''}${delta.toFixed(1)} kg`;
+        const wW = 360, wH = 140;
+        const wPts = wLog.map((w, i) => {
+          const x = 22 + (i / (wLog.length - 1)) * (wW - 44);
+          const y = 18 + (wH - 40) - ((Number(w.kg) - minW) / span) * (wH - 40);
+          return { x, y, kg: Number(w.kg).toFixed(1), date: w.date.slice(5) };
+        });
+        const wPath = wPts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+        wEl.innerHTML = `
+          <svg viewBox="0 0 ${wW} ${wH}" class="w-full h-full overflow-visible">
+            <path d="${wPath}" fill="none" stroke="#10b981" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+            ${wPts.map(p => `
+              <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4" fill="#059669" stroke="#ffffff" stroke-width="1.5"><title>${p.date}: ${p.kg} kg</title></circle>
+              <text x="${p.x.toFixed(1)}" y="${p.y - 8}" text-anchor="middle" fill="#64748b" font-size="9.5" font-weight="600">${p.kg}</text>
+            `).join('')}
+          </svg>
+        `;
+      }
+    }
+
+    // ==================== LIVE IN-APP CAMERA FOR AI MEAL PHOTO ====================
+    let aiCamStream = null;
+
+    async function openAiLiveCamera() {
+      const errEl = document.getElementById('ai-cam-error');
+      if (errEl) errEl.classList.add('hidden');
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        if (errEl) {
+          errEl.textContent = 'Live camera API not available here — tap "Choose Photo" to take or pick a photo instead.';
+          errEl.classList.remove('hidden');
+        }
+        return;
+      }
+      try {
+        stopAiLiveCamera();
+        try {
+          aiCamStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
+        } catch (e) {
+          aiCamStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+        }
+        const videoEl = document.getElementById('ai-live-video');
+        videoEl.srcObject = aiCamStream;
+        await videoEl.play();
+        document.getElementById('ai-live-cam-wrap').classList.remove('hidden');
+        document.getElementById('photo-dropzone').classList.add('hidden');
+      } catch (e) {
+        if (errEl) {
+          errEl.textContent = 'Camera permission denied. Allow Camera for Verdant in Android App Settings, or tap "Choose Photo" to pick an image.';
+          errEl.classList.remove('hidden');
+        }
+      }
+    }
+
+    function stopAiLiveCamera() {
+      if (aiCamStream) {
+        try { aiCamStream.getTracks().forEach(t => t.stop()); } catch (e) {}
+        aiCamStream = null;
+      }
+      const videoEl = document.getElementById('ai-live-video');
+      if (videoEl) videoEl.srcObject = null;
+      const wrap = document.getElementById('ai-live-cam-wrap');
+      const drop = document.getElementById('photo-dropzone');
+      if (wrap) wrap.classList.add('hidden');
+      if (drop) drop.classList.remove('hidden');
+    }
+
+    function captureAiMealFrame() {
+      const videoEl = document.getElementById('ai-live-video');
+      if (!videoEl || !videoEl.videoWidth) return;
+      const maxDim = 1024;
+      let w = videoEl.videoWidth, h = videoEl.videoHeight;
+      if (w > maxDim || h > maxDim) {
+        const sc = maxDim / Math.max(w, h);
+        w = Math.round(w * sc);
+        h = Math.round(h * sc);
+      }
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      canvas.getContext('2d').drawImage(videoEl, 0, 0, w, h);
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.86);
+      uploadedImageMime = 'image/jpeg';
+      uploadedImageBase64 = dataUrl.split(',')[1] || null;
+      document.getElementById('photo-preview-img').src = dataUrl;
+      document.getElementById('photo-placeholder').classList.add('hidden');
+      document.getElementById('photo-preview-wrap').classList.remove('hidden');
+      stopAiLiveCamera();
+      hapticTap(15);
+      showToast('Meal photo captured — tap Analyze!');
+    }
+
     // ==================== TOAST HELPER ====================
     let toastTimer = null;
     function showToast(msg) {
@@ -2006,10 +2620,11 @@
       if (!container) return;
       const cards = container.querySelectorAll('.surface-card');
       cards.forEach((card, idx) => {
+        card.style.animationDelay = `${Math.min(idx * 35, 160)}ms`;
         card.classList.remove('stagger-card');
-        card.style.animationDelay = `${Math.min(idx * 45, 220)}ms`;
-        void card.offsetWidth;
-        card.classList.add('stagger-card');
+      });
+      requestAnimationFrame(() => {
+        cards.forEach(card => card.classList.add('stagger-card'));
       });
     }
 
@@ -2074,7 +2689,7 @@
         // Snap ring & macro bars to 0% (top) BEFORE unhiding dashboard — zero mid-ring flash!
         resetRingToTopInstant();
       }
-      ['dashboard', 'ai-meal', 'barcode', 'calculator', 'profile'].forEach(v => {
+      ['dashboard', 'reports', 'ai-meal', 'barcode', 'calculator', 'profile'].forEach(v => {
         const el = document.getElementById(`view-${v}`);
         const isTarget = v === viewName;
         el.classList.toggle('hidden', !isTarget);
@@ -2102,9 +2717,12 @@
         playStaggeredCards(document.getElementById('view-dashboard'));
       } else if (viewName === 'calculator') {
         updateCalculator();
+      } else if (viewName === 'reports') {
+        renderReportsView();
       } else if (viewName === 'profile') {
         syncProfileView();
       }
+      if (viewName !== 'ai-meal') stopAiLiveCamera();
       // Guarantee top scroll position after layout/paint on Android WebView
       requestAnimationFrame(scrollToTopClean);
     }
@@ -2176,6 +2794,8 @@
     function renderDashboard(replayRings = false) {
       const day = getDayData(state.currentDate);
       document.getElementById('current-date-label').textContent = formatReadableDate(state.currentDate);
+      const jumpBtn = document.getElementById('btn-jump-today');
+      if (jumpBtn) jumpBtn.classList.toggle('hidden', state.currentDate === formatDateKey(new Date()));
       document.getElementById('header-avatar-badge').textContent = state.profile.avatar || '🌿';
 
       const hr = new Date().getHours();
@@ -2211,7 +2831,23 @@
       const offset = circumference - (visualPct / 100) * circumference;
       const ringEl = document.getElementById('calorie-ring-progress');
       ringEl.setAttribute('stroke-dasharray', circumference.toFixed(2));
-      ringEl.setAttribute('stroke', netCalories > calGoal ? 'url(#cal-ring-over)' : 'url(#cal-ring-grad)');
+      // Dynamic Ring Color: Theme (0-44%) -> Halfway Shift (45-79%) -> Sweet Spot Emerald (80-100%) -> Red (>100%)
+      const isAmberOrOrange = state.settings.theme === 'amber' || state.settings.theme === 'orange';
+      const h1 = document.getElementById('half-stop-1');
+      const h2 = document.getElementById('half-stop-2');
+      if (h1 && h2) {
+        h1.setAttribute('stop-color', isAmberOrOrange ? '#38bdf8' : '#fbbf24');
+        h2.setAttribute('stop-color', isAmberOrOrange ? '#0284c7' : '#f97316');
+      }
+      let ringGradUrl = 'url(#cal-ring-grad)';
+      if (netCalories > calGoal) {
+        ringGradUrl = 'url(#cal-ring-over)';
+      } else if (calPct >= 80) {
+        ringGradUrl = 'url(#cal-ring-good)';
+      } else if (calPct >= 45) {
+        ringGradUrl = 'url(#cal-ring-half)';
+      }
+      ringEl.setAttribute('stroke', ringGradUrl);
       if (!replayRings) {
         if (ringAnimRafId) { cancelAnimationFrame(ringAnimRafId); ringAnimRafId = null; }
         ringEl.setAttribute('stroke-dashoffset', offset.toFixed(2));
@@ -2268,12 +2904,18 @@
       if (totals.calories === 0) {
         statusPill.textContent = 'Ready';
         statusPill.className = 'px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600';
-      } else if (totals.calories <= calGoal) {
-        statusPill.textContent = 'On Track';
-        statusPill.className = 'px-2.5 py-1 rounded-full text-xs font-semibold accent-soft';
-      } else {
+      } else if (netCalories > calGoal) {
         statusPill.textContent = 'Over Goal';
-        statusPill.className = 'px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-700';
+        statusPill.className = 'px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-700';
+      } else if (calPct >= 80) {
+        statusPill.textContent = 'Sweet Spot';
+        statusPill.className = 'px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800';
+      } else if (calPct >= 45) {
+        statusPill.textContent = 'Halfway';
+        statusPill.className = 'px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800';
+      } else {
+        statusPill.textContent = 'Building';
+        statusPill.className = 'px-2.5 py-1 rounded-full text-xs font-semibold accent-soft';
       }
 
       // Macro Bars
@@ -2358,7 +3000,9 @@
               ${items.length === 0 ? `
                 <p class="text-[11px] text-slate-400 pt-2.5">Tap Add to log ${cat.label.toLowerCase()}</p>
               ` : items.map(item => `
-                <div class="py-2.5 flex items-center justify-between gap-2">
+                <div class="swipe-row-wrap" data-swipe-id="${item.id}">
+                  <div class="swipe-del-bg">Delete</div>
+                  <div class="swipe-row-fg py-2.5 flex items-center justify-between gap-2">
                   <div class="min-w-0">
                     <p class="text-xs sm:text-sm font-semibold text-slate-800 truncate">${escapeHtml(item.name)}</p>
                     <p class="text-[11px] text-slate-500 mt-0.5">
@@ -2377,6 +3021,7 @@
                       <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                     </button>
                   </div>
+                </div>
                 </div>
               `).join('')}
             </div>
@@ -2614,6 +3259,7 @@
         calRingSvg.classList.add('ring-pulse');
       }
       hapticTap(15);
+      playUiSound('log');
       showToast(`Logged "${entry.name}" (${Math.round(entry.calories)} kcal)`);
     }
 
@@ -2822,9 +3468,19 @@ Return ONLY valid JSON (no markdown) with keys: mealName (string), items (array 
           verbose: false
         });
 
+        // Explicitly pick back camera deviceId when available (fixes Android WebView camera start failures)
+        let cameraConfig = { facingMode: 'environment' };
+        try {
+          const cams = await Html5Qrcode.getCameras();
+          if (Array.isArray(cams) && cams.length > 0) {
+            const backCam = cams.find(c => /back|rear|environment/i.test(c.label)) || cams[cams.length - 1];
+            if (backCam && backCam.id) cameraConfig = backCam.id;
+          }
+        } catch (e) {}
+
         let hasDecoded = false;
         await html5QrScanner.start(
-          { facingMode: 'environment' },
+          cameraConfig,
           {
             fps: 15,
             qrbox: { width: 260, height: 140 },
@@ -3197,7 +3853,8 @@ Return ONLY valid JSON (no markdown) with keys: mealName (string), items (array 
         container.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">${showFavsOnly ? 'No favorite foods yet. Tap the star icon next to any food.' : 'No foods found. Switch to Custom Entry to log anything.'}</p>`;
         return;
       }
-      container.innerHTML = filtered.map(f => {
+      const visible = filtered.slice(0, 60);
+      container.innerHTML = visible.map(f => {
         const isFav = state.favorites.includes(f.name);
         return `
           <div class="flex items-center justify-between gap-2 p-3 rounded-xl border border-slate-100 hover:border-emerald-200 hover:bg-emerald-50/30 transition-colors">
@@ -3214,7 +3871,7 @@ Return ONLY valid JSON (no markdown) with keys: mealName (string), items (array 
             </div>
           </div>
         `;
-      }).join('');
+      }).join('') + (filtered.length > 60 ? `<p class="text-[11px] text-slate-400 text-center py-2">Showing top 60 of ${filtered.length} matches — type more letters to narrow down.</p>` : '');
     }
 
     // ==================== EVENT LISTENERS ====================
@@ -3227,6 +3884,7 @@ Return ONLY valid JSON (no markdown) with keys: mealName (string), items (array 
       function toggleDarkMode() {
         hapticTap(12);
         state.settings.darkMode = !state.settings.darkMode;
+        if (!state.settings.darkMode) state.settings.amoledMode = false;
         saveState();
         applyThemeSettings();
         if (window.lucide) lucide.createIcons();
@@ -3263,11 +3921,13 @@ Return ONLY valid JSON (no markdown) with keys: mealName (string), items (array 
         const day = getDayData(state.currentDate);
         const prevWater = day.water;
         hapticTap(10);
+        playUiSound('tap');
         day.water += (state.settings.waterStep || 250);
         saveState();
         renderDashboard();
         if (prevWater < state.goals.water && day.water >= state.goals.water) {
           celebrateEmerald();
+          playUiSound('chime');
           showToast('Hydration goal reached!');
         }
       });
@@ -3358,6 +4018,7 @@ Return ONLY valid JSON (no markdown) with keys: mealName (string), items (array 
         state.settings.theme = btn.dataset.theme;
         saveState();
         applyThemeSettings();
+        renderDashboard(false);
         showToast(`Theme switched to ${btn.dataset.theme}`);
       });
       document.getElementById('btn-toggle-surface').addEventListener('click', () => {
@@ -3910,6 +4571,163 @@ Return ONLY valid JSON (no markdown) with keys: mealName (string), items (array 
         saveState();
         renderDashboard();
         showToast(`Copied ${yest.entries.length} meals from yesterday`);
+      });
+
+      // Midnight rollover & visibility auto-date sync
+      document.getElementById('btn-jump-today').addEventListener('click', () => {
+        hapticTap(10);
+        state.currentDate = formatDateKey(new Date());
+        saveState();
+        renderDashboard(true);
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') checkMidnightRollover();
+      });
+      window.addEventListener('focus', checkMidnightRollover);
+      if (midnightCheckTimer) clearInterval(midnightCheckTimer);
+      midnightCheckTimer = setInterval(checkMidnightRollover, 30000);
+
+      // Reports range pills
+      document.querySelectorAll('.rep-range-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          hapticTap(10);
+          reportRangeDays = Number(btn.dataset.repRange) || 7;
+          document.querySelectorAll('.rep-range-btn').forEach(b => {
+            const active = b === btn;
+            b.className = active
+              ? 'rep-range-btn px-3 py-1 rounded-lg bg-white text-emerald-700 shadow-xs'
+              : 'rep-range-btn px-3 py-1 rounded-lg text-slate-600';
+          });
+          renderReportsView();
+        });
+      });
+
+      // AI Meal Live Camera & Gallery buttons
+      document.getElementById('btn-open-ai-cam').addEventListener('click', openAiLiveCamera);
+      document.getElementById('btn-close-ai-cam').addEventListener('click', stopAiLiveCamera);
+      document.getElementById('btn-capture-meal-frame').addEventListener('click', captureAiMealFrame);
+      document.getElementById('btn-pick-ai-gallery').addEventListener('click', () => {
+        document.getElementById('meal-photo-input').click();
+      });
+
+      // Barcode Scan from Photo fallback (works even without live camera stream!)
+      document.getElementById('barcode-photo-input').addEventListener('change', async (e) => {
+        const file = e.target.files?.[0];
+        if (!file || typeof Html5Qrcode === 'undefined') return;
+        try {
+          if (isScanning) await stopBarcodeScanner();
+          const tmpScanner = new Html5Qrcode('barcode-reader');
+          const decoded = await tmpScanner.scanFile(file, false);
+          try { await tmpScanner.clear(); } catch (err) {}
+          lookupBarcode(decoded);
+        } catch (err) {
+          showToast('No barcode detected in photo — try a clearer close-up or type the digits.');
+        }
+        e.target.value = '';
+      });
+
+      // AMOLED & Sound toggles
+      document.getElementById('btn-toggle-amoled').addEventListener('click', () => {
+        hapticTap(12);
+        state.settings.amoledMode = !state.settings.amoledMode;
+        if (state.settings.amoledMode) state.settings.darkMode = true;
+        saveState();
+        applyThemeSettings();
+        if (window.lucide) lucide.createIcons();
+        playUiSound('tap');
+        showToast(state.settings.amoledMode ? 'AMOLED Pure Black on' : 'AMOLED Black off');
+      });
+      document.getElementById('btn-toggle-sound').addEventListener('click', () => {
+        hapticTap(10);
+        state.settings.soundEnabled = state.settings.soundEnabled === false ? true : false;
+        saveState();
+        applyThemeSettings();
+        if (state.settings.soundEnabled) playUiSound('chime');
+        showToast(state.settings.soundEnabled ? 'Sound effects enabled' : 'Sound effects muted');
+      });
+
+      // Swipe-Left-to-Delete on Meal Diary rows
+      let swipeStartX = 0, swipeStartY = 0, swipeActiveFg = null, swipeActiveId = null, swipeDx = 0;
+      const mealsEl = document.getElementById('meals-container');
+      mealsEl.addEventListener('touchstart', (e) => {
+        const wrap = e.target.closest('.swipe-row-wrap');
+        if (!wrap || e.touches.length !== 1) return;
+        swipeStartX = e.touches[0].clientX;
+        swipeStartY = e.touches[0].clientY;
+        swipeActiveFg = wrap.querySelector('.swipe-row-fg');
+        swipeActiveId = wrap.dataset.swipeId;
+        swipeDx = 0;
+        if (swipeActiveFg) swipeActiveFg.style.transition = 'none';
+      }, { passive: true });
+      mealsEl.addEventListener('touchmove', (e) => {
+        if (!swipeActiveFg || e.touches.length !== 1) return;
+        const dx = e.touches[0].clientX - swipeStartX;
+        const dy = e.touches[0].clientY - swipeStartY;
+        if (Math.abs(dy) > Math.abs(dx) && Math.abs(swipeDx) < 12) {
+          swipeActiveFg = null;
+          return;
+        }
+        if (dx < 0) {
+          swipeDx = Math.max(-110, dx);
+          swipeActiveFg.style.transform = `translate3d(${swipeDx}px, 0, 0)`;
+        }
+      }, { passive: true });
+      mealsEl.addEventListener('touchend', () => {
+        if (!swipeActiveFg) return;
+        swipeActiveFg.style.transition = 'transform 0.22s cubic-bezier(0.22, 1, 0.36, 1)';
+        if (swipeDx <= -72 && swipeActiveId) {
+          const delId = swipeActiveId;
+          swipeActiveFg.style.transform = 'translate3d(-100%, 0, 0)';
+          hapticTap(18);
+          playUiSound('delete');
+          setTimeout(() => {
+            const day = getDayData(state.currentDate);
+            day.entries = day.entries.filter(item => item.id !== delId);
+            saveState();
+            renderDashboard(false);
+            showToast('Item removed');
+          }, 180);
+        } else {
+          swipeActiveFg.style.transform = 'translate3d(0, 0, 0)';
+        }
+        swipeActiveFg = null;
+        swipeActiveId = null;
+        swipeDx = 0;
+      });
+
+      // Pull-to-Refresh on Today Dashboard
+      let ptrStartY = 0, ptrPulling = false, ptrDist = 0;
+      const ptrEl = document.getElementById('ptr-indicator');
+      const ptrLbl = document.getElementById('ptr-label');
+      document.addEventListener('touchstart', (e) => {
+        if (currentView !== 'dashboard' || window.scrollY > 2 || e.touches.length !== 1) return;
+        ptrStartY = e.touches[0].clientY;
+        ptrPulling = true;
+        ptrDist = 0;
+      }, { passive: true });
+      document.addEventListener('touchmove', (e) => {
+        if (!ptrPulling || e.touches.length !== 1) return;
+        const dy = e.touches[0].clientY - ptrStartY;
+        if (dy > 14 && window.scrollY <= 2) {
+          ptrDist = Math.min(95, dy * 0.55);
+          ptrEl.classList.add('ptr-visible');
+          ptrEl.style.transform = `translate(-50%, ${ptrDist - 40}px)`;
+          ptrLbl.textContent = ptrDist >= 62 ? 'Release to refresh' : 'Pull to refresh';
+        }
+      }, { passive: true });
+      document.addEventListener('touchend', () => {
+        if (!ptrPulling) return;
+        ptrPulling = false;
+        if (ptrDist >= 62) {
+          hapticTap(15);
+          playUiSound('chime');
+          checkMidnightRollover();
+          renderDashboard(true);
+          showToast('Dashboard refreshed');
+        }
+        ptrEl.classList.remove('ptr-visible');
+        ptrEl.style.transform = 'translate(-50%, -60px)';
+        ptrDist = 0;
       });
 
       // Initial render
